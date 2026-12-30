@@ -50,11 +50,11 @@ export default function ConveyancersPage() {
   return (
     <>
       <section className="bg-surface-dark px-6 py-16 text-center">
-        <p className="eyebrow text-white/60">Legal protection</p>
+        <p className="eyebrow text-white/75">Legal protection</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold text-white sm:text-5xl">
           Find a licensed conveyancer
         </h1>
-        <p className="mx-auto mt-4 max-w-xl text-base text-white/65">
+        <p className="mx-auto mt-4 max-w-xl text-base text-white/75">
           Never buy property without independent legal advice. Here is what a
           conveyancer does, what it typically costs, and how to confirm any
           advocate&apos;s licence with the official regulator.
@@ -139,7 +139,7 @@ export default function ConveyancersPage() {
       {/* CTA */}
       <section className="bg-surface-dark py-12 text-center">
         <p className="font-semibold text-white">Need help finding a conveyancer?</p>
-        <p className="mt-1 text-sm text-white/55">
+        <p className="mt-1 text-sm text-white/75">
           Our team can point you to a licensed advocate in your area — always verify their
           licence with the regulator before engaging.
         </p>

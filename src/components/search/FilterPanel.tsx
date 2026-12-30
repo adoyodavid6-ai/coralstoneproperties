@@ -213,7 +213,7 @@ export function FilterPanel({
             ))}
           </select>
         </div>
-        <p className="mt-1 text-xs text-ink-soft/80">
+        <p className="mt-1 text-xs text-ink-soft">
           Listings across markets are compared in your chosen currency.
         </p>
       </fieldset>

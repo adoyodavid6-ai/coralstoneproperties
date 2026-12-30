@@ -22,12 +22,12 @@ export default function DataProtectionPage() {
   return (
     <>
       <section className="bg-surface-dark px-6 py-14 text-center">
-        <p className="eyebrow text-white/60">Privacy</p>
+        <p className="eyebrow text-white/75">Privacy</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold text-white">Data protection</h1>
-        <p className="mx-auto mt-4 max-w-md text-base text-white/65">
+        <p className="mx-auto mt-4 max-w-md text-base text-white/75">
           Your privacy matters. We collect only what we need, store it securely, and never sell it.
         </p>
-        <p className="mt-4 text-xs text-white/40">Last updated: January 2026</p>
+        <p className="mt-4 text-xs text-white/75">Last updated: January 2026</p>
       </section>
 
       <section className="container-page py-14">

@@ -17,7 +17,7 @@ export function MediaPlaceholder({
     <span
       aria-hidden
       className={cn(
-        "relative flex h-full w-full flex-col items-center justify-center gap-2 overflow-hidden bg-surface-muted text-ink-soft/60",
+        "relative flex h-full w-full flex-col items-center justify-center gap-2 overflow-hidden bg-surface-muted text-ink-soft",
         className,
       )}
     >

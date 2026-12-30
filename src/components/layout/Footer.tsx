@@ -8,6 +8,8 @@ import { Logo } from "@/components/ui/Logo";
 import { SubscribeForm } from "./SubscribeForm";
 import { cn } from "@/lib/cn";
 import { SOCIAL_PLATFORMS, type SocialLinks, type SocialPlatform } from "@/lib/social";
+import { LEGAL } from "@/lib/legal";
+import { OfficeContacts } from "@/components/ui/OfficeContacts";
 import { Instagram, LinkedIn, TikTok, YouTube } from "@/components/ui/icons";
 
 const SOCIAL_ICON: Record<SocialPlatform, (p: { className?: string }) => React.ReactNode> = {
@@ -80,6 +82,11 @@ export function Footer({ socials }: { socials: SocialLinks }) {
 
   const activeIndex = Math.max(0, COLUMNS.findIndex((c) => c.title === active));
   const current = COLUMNS[activeIndex];
+  const linked = SOCIAL_PLATFORMS.filter(({ id }) => socials[id]);
+  const registration = [
+    LEGAL.registrationNumber && `Company reg. no. ${LEGAL.registrationNumber}`,
+    LEGAL.odpcRegistrationNumber && `ODPC reg. no. ${LEGAL.odpcRegistrationNumber}`,
+  ].filter(Boolean);
 
   return (
     <footer className="relative mt-20 overflow-hidden bg-surface-dark text-white/80">
@@ -107,36 +114,27 @@ export function Footer({ socials }: { socials: SocialLinks }) {
             {t("footer.tagline")} Our team reviews every listing before it goes live, and
             badges show which extra checks were done.
           </p>
-          {/* Social profiles — URLs are managed at /admin/social. Unset ones stay greyed out. */}
-          <ul aria-label="CoralStones on social media" className="mt-5 flex items-center gap-2.5">
-            {SOCIAL_PLATFORMS.map(({ id, label }) => {
+          <OfficeContacts className="mt-4 space-y-1.5 text-sm text-white/80" linkClassName="text-white hover:text-accent-on-dark" />
+          {/* Social profiles — URLs are managed at /admin/social. Unset ones are hidden. */}
+          {linked.length > 0 && <ul aria-label="CoralStones on social media" className="mt-5 flex items-center gap-2.5">
+            {linked.map(({ id, label }) => {
               const Icon = SOCIAL_ICON[id];
               const href = socials[id];
               return (
                 <li key={id}>
-                  {href ? (
                     <a
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`CoralStones on ${label}`}
-                      className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-accent"
+                      className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-accent hover:text-ink-black"
                     >
                       <Icon className="h-[18px] w-[18px]" />
                     </a>
-                  ) : (
-                    <span
-                      aria-label={`${label} — coming soon`}
-                      title={`${label} — coming soon`}
-                      className="grid h-10 w-10 place-items-center rounded-full bg-white/5 text-white/35"
-                    >
-                      <Icon className="h-[18px] w-[18px]" />
-                    </span>
-                  )}
                 </li>
               );
             })}
-          </ul>
+          </ul>}
         </div>
 
         {/* All four section titles on one line; the hovered (or tapped) section's links show below. */}
@@ -156,9 +154,9 @@ export function Footer({ socials }: { socials: SocialLinks }) {
                   onFocus={() => setActive(col.title)}
                   onClick={() => setActive(col.title)}
                   className={cn(
-                    "relative justify-self-start bg-gradient-to-r from-accent to-[#a9c8dc] bg-clip-text text-left font-sans font-semibold leading-tight text-transparent transition-opacity",
+                    "relative justify-self-start bg-gradient-to-r from-accent-on-dark to-[#a9c8dc] bg-clip-text text-left font-sans font-semibold leading-tight text-transparent transition-opacity",
                     "text-[clamp(14px,4.1vw,24.5px)]",
-                    isActive ? "opacity-100" : "opacity-70 hover:opacity-100",
+                    isActive ? "opacity-100" : "opacity-85 hover:opacity-100",
                   )}
                 >
                   {col.title}
@@ -206,8 +204,9 @@ export function Footer({ socials }: { socials: SocialLinks }) {
       </div>
 
       <div className="relative border-t border-white/10">
-        <div className="container-page flex flex-col items-center justify-between gap-2 py-4 text-xs text-white/60 sm:flex-row">
+        <div className="container-page flex flex-col items-center justify-between gap-2 py-4 text-xs text-white/75 sm:flex-row">
           <p>© {new Date().getFullYear()} CoralStones Properties. {t("footer.rights")}</p>
+          {registration.length > 0 && <p>{registration.join(" · ")}</p>}
           <p className="figure">Nairobi · Mombasa · Kisumu</p>
         </div>
       </div>

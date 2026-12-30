@@ -71,7 +71,7 @@ export function SubscribeForm({
                 "min-w-0 flex-1 rounded-lg border px-3 py-2 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/30",
                 light
                   ? "border-line-strong bg-surface-raised text-primary placeholder:text-ink-soft"
-                  : "border-white/15 bg-white/10 text-white placeholder:text-white/40",
+                  : "border-white/15 bg-white/10 text-white placeholder:text-white/75",
               )}
             />
             {/* Honeypot — visually hidden, ignored by humans. */}
@@ -97,7 +97,7 @@ export function SubscribeForm({
               {message}
             </p>
           )}
-          <p className={cn("mt-2 text-xs", light ? "text-ink-soft" : "text-white/50")}>
+          <p className={cn("mt-2 text-xs", light ? "text-ink-soft" : "text-white/75")}>
             We&apos;ll only email what&apos;s useful. Unsubscribe anytime.
           </p>
         </form>

@@ -127,7 +127,7 @@ export async function Documentation({ property }: { property: Property }) {
               </Link>
               <Link
                 href={`/account/sign-up${nextParam}`}
-                className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+                className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-ink-black transition-colors hover:bg-accent-hover"
               >
                 Create account
               </Link>

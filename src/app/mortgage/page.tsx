@@ -45,11 +45,11 @@ export default function MortgagePage() {
   return (
     <>
       <section className="bg-surface-dark px-6 py-16 text-center">
-        <p className="eyebrow text-white/60">Financial intelligence</p>
+        <p className="eyebrow text-white/75">Financial intelligence</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold text-white sm:text-5xl">
           Mortgage &amp; affordability
         </h1>
-        <p className="mx-auto mt-4 max-w-xl text-base text-white/65">
+        <p className="mx-auto mt-4 max-w-xl text-base text-white/75">
           Calculate your monthly repayments, compare lenders, and understand what you can
           actually afford — before you start viewing properties.
         </p>

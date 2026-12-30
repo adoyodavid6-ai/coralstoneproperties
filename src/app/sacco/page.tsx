@@ -29,11 +29,11 @@ export default function SaccoPage() {
   return (
     <>
       <section className="bg-surface-dark px-6 py-16 text-center">
-        <p className="eyebrow text-white/60">Collective ownership</p>
+        <p className="eyebrow text-white/75">Collective ownership</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold text-white sm:text-5xl">
           SACCO &amp; group-buying
         </h1>
-        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/65">
+        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/75">
           Property ownership does not have to be a solo journey. SACCOs and chamas have been
           financing homes across East Africa for decades. CoralStones connects groups to
           developers and helps them get the deal done safely.
@@ -159,7 +159,7 @@ export default function SaccoPage() {
 
       <section className="bg-surface-dark py-12 text-center">
         <p className="font-semibold text-white">Register your group or SACCO</p>
-        <p className="mt-1 text-sm text-white/55">We will match you with developer block deals and walk you through the legal setup.</p>
+        <p className="mt-1 text-sm text-white/75">We will match you with developer block deals and walk you through the legal setup.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <ButtonLink href="/contact" variant="coral">Register your group</ButtonLink>
           <ButtonLink href="/search?type=off_plan" variant="inverse">Browse off-plan listings</ButtonLink>

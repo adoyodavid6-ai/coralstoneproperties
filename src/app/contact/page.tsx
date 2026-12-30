@@ -6,8 +6,10 @@ import { CheckShield } from "@/components/ui/icons";
 import { ButtonLink } from "@/components/ui/Button";
 import { sendContactLead } from "@/lib/leads/actions";
 import { CONTACT_EMAILS } from "@/lib/contact";
+import { hasOfficeContacts } from "@/lib/contactLinks";
+import { OfficeContacts } from "@/components/ui/OfficeContacts";
 
-const inputCls = "w-full rounded-lg border border-line bg-surface-raised px-3.5 py-2.5 text-sm text-primary placeholder:text-ink-soft/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 transition-colors";
+const inputCls = "w-full rounded-lg border border-line bg-surface-raised px-3.5 py-2.5 text-sm text-primary placeholder:text-ink-soft focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 transition-colors";
 
 export default function ContactPage() {
   const [sent, setSent] = useState(false);
@@ -32,9 +34,9 @@ export default function ContactPage() {
   return (
     <>
       <section className="bg-surface-dark px-6 py-16 text-center">
-        <p className="eyebrow text-white/60">We&apos;re here to help</p>
+        <p className="eyebrow text-white/75">We&apos;re here to help</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold text-white sm:text-5xl">Contact us</h1>
-        <p className="mx-auto mt-4 max-w-md text-base text-white/65">
+        <p className="mx-auto mt-4 max-w-md text-base text-white/75">
           Whether you have a question about a listing, need help with verification, or want
           to list a property — send us a message and we&apos;ll get back to you.
         </p>
@@ -61,17 +63,17 @@ export default function ContactPage() {
               <div className="mt-6 space-y-5">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1.5 block text-sm font-semibold text-primary">Full name</label>
-                    <input className={inputCls} placeholder="Your name" value={form.name} onChange={(e) => set("name", e.target.value)} />
+                    <label htmlFor="contact-name" className="mb-1.5 block text-sm font-semibold text-primary">Full name</label>
+                    <input id="contact-name" autoComplete="name" required className={inputCls} placeholder="Your name" value={form.name} onChange={(e) => set("name", e.target.value)} />
                   </div>
                   <div>
-                    <label className="mb-1.5 block text-sm font-semibold text-primary">Email address</label>
-                    <input className={inputCls} type="email" placeholder="you@example.com" value={form.email} onChange={(e) => set("email", e.target.value)} />
+                    <label htmlFor="contact-email" className="mb-1.5 block text-sm font-semibold text-primary">Email address</label>
+                    <input id="contact-email" autoComplete="email" required className={inputCls} type="email" placeholder="you@example.com" value={form.email} onChange={(e) => set("email", e.target.value)} />
                   </div>
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-sm font-semibold text-primary">Subject</label>
-                  <select className={inputCls} value={form.subject} onChange={(e) => set("subject", e.target.value)}>
+                  <label htmlFor="contact-subject" className="mb-1.5 block text-sm font-semibold text-primary">Subject</label>
+                  <select id="contact-subject" className={inputCls} value={form.subject} onChange={(e) => set("subject", e.target.value)}>
                     <option value="">Select a topic…</option>
                     <option>Question about a listing</option>
                     <option>I want to list a property</option>
@@ -84,8 +86,10 @@ export default function ContactPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-sm font-semibold text-primary">Message</label>
+                  <label htmlFor="contact-message" className="mb-1.5 block text-sm font-semibold text-primary">Message</label>
                   <textarea
+                    id="contact-message"
+                    required
                     className={`${inputCls} min-h-32 resize-y`}
                     placeholder="Tell us how we can help…"
                     value={form.message}
@@ -103,7 +107,7 @@ export default function ContactPage() {
                   className="hidden"
                 />
                 {error && (
-                  <p className="rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger">
+                  <p role="alert" className="rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger">
                     {error}
                   </p>
                 )}
@@ -111,7 +115,7 @@ export default function ContactPage() {
                   type="button"
                   disabled={!ready || pending}
                   onClick={submit}
-                  className={`rounded-full px-8 py-3 text-sm font-semibold transition-all ${ready && !pending ? "bg-accent text-white hover:bg-accent-hover" : "cursor-not-allowed bg-line text-ink-soft"}`}
+                  className={`rounded-full px-8 py-3 text-sm font-semibold transition-all ${ready && !pending ? "bg-accent text-ink-black hover:bg-accent-hover" : "cursor-not-allowed bg-line text-ink-soft"}`}
                 >
                   {pending ? "Sending…" : "Send message"}
                 </button>
@@ -121,6 +125,12 @@ export default function ContactPage() {
 
           {/* Side info — real channels only (the forms deliver directly to our team) */}
           <div className="space-y-6">
+            {hasOfficeContacts() && (
+              <div className="rounded-2xl border border-line bg-surface-raised p-6">
+                <h3 className="font-semibold text-primary">Call, WhatsApp or visit</h3>
+                <OfficeContacts className="mt-3 space-y-2 text-sm text-ink-soft" linkClassName="font-semibold text-accent" />
+              </div>
+            )}
             <div className="rounded-2xl border border-line bg-surface-raised p-6">
               <h3 className="font-semibold text-primary">Email us directly</h3>
               <p className="mt-1 text-sm text-ink-soft">

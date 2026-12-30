@@ -35,9 +35,9 @@ export default function AntiFraudPage() {
   return (
     <>
       <section className="bg-surface-dark px-6 py-18 text-center">
-        <p className="eyebrow text-white/60">Safety first</p>
+        <p className="eyebrow text-white/75">Safety first</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold text-white sm:text-5xl">Anti-fraud policy</h1>
-        <p className="mx-auto mt-4 max-w-xl text-base text-white/65">
+        <p className="mx-auto mt-4 max-w-xl text-base text-white/75">
           Property fraud is one of the biggest financial risks facing East African buyers.
           Here is how we protect you — and how to protect yourself.
         </p>

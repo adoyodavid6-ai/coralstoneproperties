@@ -70,7 +70,7 @@ export function CookieConsent() {
               <button
                 type="button"
                 onClick={() => decide("accepted")}
-                className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+                className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-ink-black transition-colors hover:bg-accent-hover"
               >
                 Accept
               </button>

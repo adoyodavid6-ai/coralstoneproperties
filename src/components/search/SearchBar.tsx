@@ -80,7 +80,7 @@ export function SearchBar({
               : t("search.placeholder")
           }
           aria-label="Search properties"
-          className="min-w-0 flex-1 bg-transparent py-2.5 text-[15px] text-primary placeholder:text-ink-soft/70 focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent py-2.5 text-[15px] text-primary placeholder:text-ink-soft focus:outline-none"
         />
         <button
           type="submit"

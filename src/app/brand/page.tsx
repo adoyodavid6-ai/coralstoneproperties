@@ -28,7 +28,7 @@ function DarkCard({ label, children }: { label: string; children: React.ReactNod
   return (
     <div className="flex flex-col items-center justify-center gap-4 rounded-2xl border border-white/10 bg-surface-dark p-8">
       <div className="grid min-h-16 place-items-center">{children}</div>
-      <span className="figure text-xs text-white/60">{label}</span>
+      <span className="figure text-xs text-white/75">{label}</span>
     </div>
   );
 }
@@ -60,7 +60,7 @@ export default function BrandPage() {
               />
               <p className="mt-2 text-sm font-medium text-primary">{s.name}</p>
               <p className="figure text-xs text-ink-soft">{s.hex}</p>
-              <p className="mt-0.5 text-xs text-ink-soft/80">{s.role}</p>
+              <p className="mt-0.5 text-xs text-ink-soft">{s.role}</p>
             </div>
           ))}
         </div>

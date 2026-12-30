@@ -129,7 +129,7 @@ export default function PricingPage() {
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
       <section className="bg-surface-dark px-6 pb-16 pt-20 text-center sm:pb-20 sm:pt-24">
         <div className="mx-auto max-w-2xl">
-          <p className="eyebrow text-white/60">Pricing</p>
+          <p className="eyebrow text-white/75">Pricing</p>
           <h1 className="mt-4 font-serif text-4xl font-semibold text-white sm:text-5xl">
             Simple, honest pricing
           </h1>
@@ -186,7 +186,7 @@ export default function PricingPage() {
               )}
             >
               {tier.highlight && (
-                <span className="absolute right-5 top-5 rounded-full bg-rose px-3 py-1 text-xs font-semibold text-white">
+                <span className="absolute right-5 top-5 rounded-full bg-rose px-3 py-1 text-xs font-semibold text-ink-black">
                   Most popular
                 </span>
               )}
@@ -197,7 +197,7 @@ export default function PricingPage() {
                 <span className={cn("figure text-3xl font-semibold", tier.highlight ? "text-white" : "text-primary")}>
                   {tier.price}
                 </span>
-                <span className={cn("text-sm", tier.highlight ? "text-white/60" : "text-ink-soft")}>{tier.period}</span>
+                <span className={cn("text-sm", tier.highlight ? "text-white/75" : "text-ink-soft")}>{tier.period}</span>
               </div>
               <p className={cn("mt-2 text-sm leading-relaxed", tier.highlight ? "text-white/70" : "text-ink-soft")}>
                 {tier.blurb}
@@ -207,7 +207,7 @@ export default function PricingPage() {
                 <ButtonLink
                   href="/list"
                   variant={tier.ctaVariant}
-                  className={cn("w-full", tier.highlight && "bg-rose text-white hover:brightness-105")}
+                  className={cn("w-full", tier.highlight && "bg-rose text-ink-black hover:brightness-105")}
                 >
                   {tier.cta}
                 </ButtonLink>
@@ -275,7 +275,7 @@ export default function PricingPage() {
                 )}
               >
                 {plan.highlight && (
-                  <span className="absolute right-5 top-5 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">
+                  <span className="absolute right-5 top-5 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-ink-black">
                     Recommended
                   </span>
                 )}

@@ -170,7 +170,7 @@ export function ListingEditor({ propertyId, onClose }: { propertyId: string; onC
                     onClick={() => setBoost(property.id, tier)}
                     className={cn(
                       "flex-1 rounded-lg border px-3 py-2 text-sm font-medium capitalize transition-colors",
-                      on ? "border-accent bg-accent text-white" : "border-line-strong text-ink-soft hover:border-accent hover:text-accent",
+                      on ? "border-accent bg-accent text-ink-black" : "border-line-strong text-ink-soft hover:border-accent hover:text-accent",
                     )}
                   >
                     {tier ?? "None"}

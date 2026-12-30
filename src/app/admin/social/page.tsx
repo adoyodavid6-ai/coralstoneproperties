@@ -49,7 +49,7 @@ export default async function AdminSocial({
         <h1 className="font-serif text-2xl font-semibold text-primary">Social links</h1>
         <p className="mt-1 text-sm text-ink-soft">
           The TikTok, YouTube, Instagram and LinkedIn icons in the site footer open these links. Leave
-          one blank to show its icon greyed out as &ldquo;coming soon&rdquo;.
+          one blank to hide its icon.
         </p>
       </div>
 
@@ -85,7 +85,7 @@ export default async function AdminSocial({
           <button
             type="submit"
             disabled={!configured}
-            className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-ink-black hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
           >
             Save links
           </button>

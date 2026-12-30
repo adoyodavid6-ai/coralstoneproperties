@@ -11,6 +11,7 @@ import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useClearSpot } from "./useClearSpot";
 
 type ListingSummary = {
   slug: string;
@@ -35,6 +36,10 @@ export function ChatWidget() {
     transport: new DefaultChatTransport({ api: "/api/chat" }),
   });
 
+  // The launcher moves off page controls while the panel is closed.
+  const launcherRef = useRef<HTMLButtonElement>(null);
+  const lift = useClearSpot(launcherRef, !open);
+
   const scrollRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
@@ -53,11 +58,16 @@ export function ChatWidget() {
     <>
       {/* Launcher */}
       <button
+        ref={launcherRef}
         type="button"
         onClick={() => setOpen((o) => !o)}
+        style={{
+          transform: `translateY(-${lift ?? 0}px)`,
+          visibility: lift === null ? "hidden" : "visible",
+        }}
         aria-label={open ? "Close chat assistant" : "Open chat assistant"}
         aria-expanded={open}
-        className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-accent text-white shadow-lg transition hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+        className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-accent text-ink-black shadow-lg transition hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
       >
         {open ? <CloseIcon /> : <ChatIcon />}
       </button>
@@ -141,12 +151,13 @@ export function ChatWidget() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about properties…"
+              aria-label="Your question"
               className="min-w-0 flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-soft focus:border-accent focus:outline-none"
             />
             <button
               type="submit"
               disabled={busy || !input.trim()}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent text-white transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent text-ink-black transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-40"
               aria-label="Send message"
             >
               <SendIcon />

@@ -29,7 +29,7 @@ export default async function HostMessages() {
               <p className="text-xs text-ink-soft">Updated {fmt(t.last_message_at)}</p>
             </div>
             {t.owner_unread > 0 && (
-              <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-[11px] font-semibold text-white">
+              <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-[11px] font-semibold text-ink-black">
                 {t.owner_unread} new
               </span>
             )}

@@ -130,7 +130,7 @@ function Field({
 }
 
 const inputCls =
-  "w-full rounded-lg border border-line bg-surface-raised px-3.5 py-2.5 text-sm text-primary placeholder:text-ink-soft/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 transition-colors";
+  "w-full rounded-lg border border-line bg-surface-raised px-3.5 py-2.5 text-sm text-primary placeholder:text-ink-soft focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 transition-colors";
 
 // ── Progress bar ──────────────────────────────────────────────────────────────
 const STEPS = ["Listing type", "Property details", "Description & photos", "Contact & review"];
@@ -245,12 +245,12 @@ export default function ListPropertyPage() {
     <>
       {/* ── Hero ──────────────────────────────────────────────────────────── */}
       <section className="bg-surface-dark px-6 py-14 text-center">
-        <p className="eyebrow text-white/60">CoralStones Properties Listings</p>
+        <p className="eyebrow text-white/75">CoralStones Properties Listings</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold text-white sm:text-5xl">
           List on East Africa&apos;s<br />
           <span className="text-rose">trust-first</span> platform
         </h1>
-        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/65">
+        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/75">
           Put your property in front of serious buyers and tenants across
           Kenya. Every listing gets a free review, and paid checks can add
           verified badges.
@@ -536,7 +536,7 @@ export default function ListPropertyPage() {
                       )}
                     >
                       {t.highlight && (
-                        <span className="absolute right-3 top-3 rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold text-white">
+                        <span className="absolute right-3 top-3 rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold text-ink-black">
                           Popular
                         </span>
                       )}
@@ -582,7 +582,7 @@ export default function ListPropertyPage() {
                 className={cn(
                   "flex items-center gap-2 rounded-full px-7 py-2.5 text-sm font-semibold transition-all",
                   canAdvance()
-                    ? "bg-accent text-white hover:bg-accent-hover"
+                    ? "bg-accent text-ink-black hover:bg-accent-hover"
                     : "cursor-not-allowed bg-line text-ink-soft",
                 )}
               >
@@ -597,7 +597,7 @@ export default function ListPropertyPage() {
                 className={cn(
                   "flex items-center gap-2 rounded-full px-7 py-2.5 text-sm font-semibold transition-all",
                   canAdvance() && !pending
-                    ? "bg-accent text-white hover:bg-accent-hover"
+                    ? "bg-accent text-ink-black hover:bg-accent-hover"
                     : "cursor-not-allowed bg-line text-ink-soft",
                 )}
               >
@@ -680,7 +680,7 @@ export default function ListPropertyPage() {
       {/* ── Bottom CTA ────────────────────────────────────────────────────── */}
       <section className="bg-surface-dark py-12 text-center">
         <p className="font-semibold text-white">Need help listing or want a managed service?</p>
-        <p className="mt-1 text-sm text-white/55">
+        <p className="mt-1 text-sm text-white/75">
           Talk to our team — we&apos;ll handle the whole process for you.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">

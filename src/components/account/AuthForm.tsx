@@ -124,7 +124,7 @@ export function AuthForm({ mode, next }: { mode: "sign-in" | "sign-up"; next: st
       <button
         type="submit"
         disabled={pending || mismatch}
-        className="w-full rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-60"
+        className="w-full rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-ink-black transition-colors hover:bg-accent-hover disabled:opacity-60"
       >
         {pending ? "Please wait…" : isSignUp ? "Create account" : "Sign in"}
       </button>

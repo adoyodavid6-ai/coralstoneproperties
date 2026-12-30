@@ -95,7 +95,7 @@ export default async function AccountPage() {
             </p>
             <Link
               href="/search"
-              className="mt-4 inline-flex rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white hover:bg-accent-hover"
+              className="mt-4 inline-flex rounded-full bg-accent px-5 py-2 text-sm font-semibold text-ink-black hover:bg-accent-hover"
             >
               Browse properties
             </Link>

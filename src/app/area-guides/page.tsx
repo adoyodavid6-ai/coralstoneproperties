@@ -64,9 +64,9 @@ export default function AreaGuidesPage() {
   return (
     <>
       <section className="bg-surface-dark px-6 py-16 text-center">
-        <p className="eyebrow text-white/60">Know your market</p>
+        <p className="eyebrow text-white/75">Know your market</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold text-white sm:text-5xl">Area guides</h1>
-        <p className="mx-auto mt-4 max-w-xl text-base text-white/65">
+        <p className="mx-auto mt-4 max-w-xl text-base text-white/75">
           Neighbourhood breakdowns for East Africa&apos;s top property markets —
           vibe, property types and what makes each area tick.
         </p>
@@ -131,7 +131,7 @@ export default function AreaGuidesPage() {
 
       <section className="bg-surface-dark py-12 text-center">
         <p className="font-semibold text-white">Not sure which area suits you?</p>
-        <p className="mt-1 text-sm text-white/55">Our team can match you with the right neighbourhood for your budget and lifestyle.</p>
+        <p className="mt-1 text-sm text-white/75">Our team can match you with the right neighbourhood for your budget and lifestyle.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <ButtonLink href="/contact" variant="coral">Talk to an advisor</ButtonLink>
           <ButtonLink href="/search" variant="inverse">Browse all listings</ButtonLink>

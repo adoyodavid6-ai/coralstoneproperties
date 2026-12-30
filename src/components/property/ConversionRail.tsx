@@ -10,6 +10,7 @@ import { Price } from "@/components/ui/Price";
 import { SaveButton } from "@/components/ui/SaveButton";
 import { Avatar } from "@/components/ui/Avatar";
 import { VerifiedStrip } from "@/components/ui/VerifiedBadge";
+import { OfficeContacts } from "@/components/ui/OfficeContacts";
 import { MessageHostModal } from "@/components/property/MessageHostModal";
 import {
   Calendar,
@@ -98,7 +99,7 @@ export function ConversionRail({ property }: { property: Property }) {
         <div className={cn("grid gap-2.5", forSale && "grid-cols-2")}>
           <button
             onClick={() => open("reserve")}
-            className="h-11 rounded-full bg-accent text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+            className="h-11 rounded-full bg-accent text-sm font-medium text-ink-black transition-colors hover:bg-accent-hover"
           >
             {t("pdp.reserve")}
           </button>
@@ -112,6 +113,13 @@ export function ConversionRail({ property }: { property: Property }) {
           )}
         </div>
       </div>
+
+      <OfficeContacts
+        about={property.title}
+        className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-soft"
+        linkClassName="font-medium text-accent"
+        withAddress={false}
+      />
 
       <p className="mt-3 flex items-center gap-1.5 text-xs text-ink-soft">
         <CheckShield className="h-3.5 w-3.5 text-verified" />

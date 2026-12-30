@@ -100,7 +100,7 @@ export default async function ProjectsPage({
     cn(
       "rounded-full border px-4 py-1.5 text-sm font-medium transition-colors",
       active
-        ? "border-accent bg-accent text-white"
+        ? "border-accent bg-accent text-ink-black"
         : "border-line text-ink-soft hover:border-accent hover:text-accent",
     );
 
@@ -109,7 +109,7 @@ export default async function ProjectsPage({
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
       <section className="bg-surface-dark px-6 pb-14 pt-20 text-center sm:pb-16 sm:pt-24">
         <div className="mx-auto max-w-2xl">
-          <p className="eyebrow text-white/60">Developer projects</p>
+          <p className="eyebrow text-white/75">Developer projects</p>
           <h1 className="mt-4 font-serif text-4xl font-semibold text-white sm:text-5xl">
             {activeDeveloper ? activeDeveloper.name : "Ongoing developments across East Africa"}
           </h1>

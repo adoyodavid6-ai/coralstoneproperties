@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { CheckShield } from "@/components/ui/icons";
 import { sendValuationLead } from "@/lib/leads/actions";
 
-const inputCls = "w-full rounded-lg border border-line bg-surface-raised px-3.5 py-2.5 text-sm text-primary placeholder:text-ink-soft/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 transition-colors";
+const inputCls = "w-full rounded-lg border border-line bg-surface-raised px-3.5 py-2.5 text-sm text-primary placeholder:text-ink-soft focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 transition-colors";
 
 const FACTORS = [
   { title: "Location", body: "The single biggest driver of value. Proximity to CBD, schools, transport and amenities can double or halve the price per sq m within a 5km radius." },
@@ -55,11 +55,11 @@ export default function ValuationPage() {
   return (
     <>
       <section className="bg-surface-dark px-6 py-16 text-center">
-        <p className="eyebrow text-white/60">Property intelligence</p>
+        <p className="eyebrow text-white/75">Property intelligence</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold text-white sm:text-5xl">
           What&apos;s my property worth?
         </h1>
-        <p className="mx-auto mt-4 max-w-xl text-base text-white/65">
+        <p className="mx-auto mt-4 max-w-xl text-base text-white/75">
           Get a free indicative valuation from our valuation team — and understand
           the key factors driving values in your area.
         </p>
@@ -202,7 +202,7 @@ export default function ValuationPage() {
                       type="button"
                       disabled={!ready || pending}
                       onClick={submit}
-                      className={`w-full rounded-full py-3 text-sm font-semibold transition-all ${ready && !pending ? "bg-accent text-white hover:bg-accent-hover" : "cursor-not-allowed bg-line text-ink-soft"}`}
+                      className={`w-full rounded-full py-3 text-sm font-semibold transition-all ${ready && !pending ? "bg-accent text-ink-black hover:bg-accent-hover" : "cursor-not-allowed bg-line text-ink-soft"}`}
                     >
                       {pending ? "Sending…" : "Request valuation"}
                     </button>

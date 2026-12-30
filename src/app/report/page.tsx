@@ -16,7 +16,7 @@ const REASONS = [
   "Other",
 ];
 
-const inputCls = "w-full rounded-lg border border-line bg-surface-raised px-3.5 py-2.5 text-sm text-primary placeholder:text-ink-soft/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 transition-colors";
+const inputCls = "w-full rounded-lg border border-line bg-surface-raised px-3.5 py-2.5 text-sm text-primary placeholder:text-ink-soft focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 transition-colors";
 
 export default function ReportPage() {
   const [done, setDone] = useState(false);
@@ -59,9 +59,9 @@ export default function ReportPage() {
   return (
     <>
       <section className="bg-surface-dark px-6 py-14 text-center">
-        <p className="eyebrow text-white/60">Help keep the platform safe</p>
+        <p className="eyebrow text-white/75">Help keep the platform safe</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold text-white">Report a listing</h1>
-        <p className="mx-auto mt-4 max-w-md text-base text-white/65">
+        <p className="mx-auto mt-4 max-w-md text-base text-white/75">
           If you encounter a suspicious listing, fake agent or fraudulent activity, report it here.
           We investigate every report as quickly as we can.
         </p>
@@ -158,7 +158,7 @@ export default function ReportPage() {
               type="button"
               disabled={!ready || pending}
               onClick={submit}
-              className={`flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold transition-all ${ready && !pending ? "bg-accent text-white hover:bg-accent-hover" : "cursor-not-allowed bg-line text-ink-soft"}`}
+              className={`flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold transition-all ${ready && !pending ? "bg-accent text-ink-black hover:bg-accent-hover" : "cursor-not-allowed bg-line text-ink-soft"}`}
             >
               <Flag className="h-4 w-4" />
               {pending ? "Submitting…" : "Submit report"}

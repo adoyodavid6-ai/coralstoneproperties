@@ -21,13 +21,13 @@ export default function TermsPage() {
   return (
     <>
       <section className="bg-surface-dark px-6 py-14 text-center">
-        <p className="eyebrow text-white/60">Legal</p>
+        <p className="eyebrow text-white/75">Legal</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold text-white">Terms &amp; privacy</h1>
-        <p className="mx-auto mt-4 max-w-md text-white/65">
+        <p className="mx-auto mt-4 max-w-md text-white/75">
           By using CoralStones Properties Listings, you agree to these terms.
           They are written in plain language — not legalese.
         </p>
-        <p className="mt-4 text-xs text-white/40">Effective date: 1 January 2026</p>
+        <p className="mt-4 text-xs text-white/75">Effective date: 1 January 2026</p>
       </section>
 
       {/* Quick nav */}

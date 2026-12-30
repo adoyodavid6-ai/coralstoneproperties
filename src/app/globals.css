@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
-  CoralStones Properties Listings — design system
+  CoralStones Properties — design system
   Palette: #f3f4f2 (light surface) · #16425b (navy-teal sections) · #d9dcd6 (sage grey blend) · #ff8559 (coral interactive).
 */
 
@@ -27,7 +27,7 @@
   --color-primary: #16425b;
   --color-primary-hover: #0f2f43;
   --color-ink: #16425b;
-  --color-ink-soft: #5c7f96;         /* muted teal-grey — secondary copy */
+  --color-ink-soft: #456378;         /* muted teal-grey — secondary copy */
   --color-ink-black: #0a1f2e;        /* near-black teal — filled buttons */
 
   /* ── Accent = coral (all interactive: links, tabs, CTAs, focus) ──────── */
@@ -35,6 +35,12 @@
   --color-accent-hover: #e86d40;
   --color-accent-soft: #fff0ea;
   --color-accent-on-dark: #ffaa88;   /* lighter coral on dark surfaces */
+
+  /* Coral TEXT only. #ff8559 is 2.4:1 on white, so small text uses a deeper
+     coral (4.6:1 or better on every light surface). Fills, borders and rings
+     keep the brand coral. Dark surfaces switch it to the lighter coral below. */
+  --text-color-accent: #a83c16;
+  --text-color-rose: #a83c16;
 
   /* ── Lines — d9dcd6 family ───────────────────────────────────────────── */
   --color-line: #d9dcd6;             /* sage-grey dividers */
@@ -44,7 +50,7 @@
   /* ── Semantic ─────────────────────────────────────────────────────────── */
   --color-verified: #16425b;
   --color-verified-soft: #dde8ef;
-  --color-warning: #8a6d2e;
+  --color-warning: #705619;
   --color-warning-soft: #efe9da;
   --color-danger: #9a4636;
   --color-danger-soft: #efe0dc;
@@ -109,6 +115,29 @@
     --shadow-float: 0 0 0 1px rgb(30 90 126 / 0.18),
       0 30px 70px -20px rgb(0 0 0 / 0.9),
       0 0 40px -12px rgb(30 90 126 / 0.28);
+  }
+
+  /* Coral text on dark surfaces, and back again on light cards inside them. */
+  .bg-surface-dark,
+  .bg-header,
+  .bg-ink-black,
+  .theme-dark {
+    --text-color-accent: #ffaa88;
+    --text-color-rose: #ffaa88;
+  }
+  .bg-surface-raised,
+  .bg-surface,
+  .bg-white,
+  .bg-accent-soft {
+    --text-color-accent: #a83c16;
+    --text-color-rose: #a83c16;
+  }
+  .theme-dark .bg-surface-raised,
+  .theme-dark .bg-surface,
+  .theme-dark.bg-surface,
+  .theme-dark .bg-accent-soft {
+    --text-color-accent: #ffaa88;
+    --text-color-rose: #ffaa88;
   }
 
   html {
@@ -177,7 +206,7 @@
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.22em;
-    color: var(--color-accent);
+    color: var(--text-color-accent);
   }
   /* On the dark landing, eyebrows step up to the lighter slate for contrast */
   .theme-dark .eyebrow {

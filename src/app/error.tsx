@@ -36,7 +36,7 @@ export default function Error({
           listings.
         </p>
         {error.digest && (
-          <p className="mt-3 text-xs text-ink-soft/70">
+          <p className="mt-3 text-xs text-ink-soft">
             Reference: <span className="figure">{error.digest}</span>
           </p>
         )}

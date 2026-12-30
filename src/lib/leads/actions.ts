@@ -13,8 +13,8 @@
  *                      Once you verify a domain, set e.g.
  *                      "CoralStones <leads@yourdomain.com>".
  *
- * If the keys are absent (e.g. before setup) the lead is logged server-side
- * and the visitor still sees success — no lead is silently lost.
+ * If neither channel is configured, the visitor is told to email instead
+ * (in development the form still reports success).
  */
 
 import { getSupabaseAdmin } from "@/lib/supabase/server";
@@ -27,7 +27,7 @@ const DEFAULT_LEADS_EMAIL = "info@coralstonesproperties.co.ke";
 export type LeadResult = { ok: boolean; error?: string };
 
 const GENERIC_ERROR =
-  "Sorry — we couldn't send your message just now. Please try WhatsApp or email us directly.";
+  "Sorry — we couldn't send your message just now. Please email us at info@coralstonesproperties.co.ke instead.";
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -156,12 +156,15 @@ async function dispatch(
 ): Promise<LeadResult> {
   const [saved, emailed] = await Promise.all([saveLead(record), emailLead(emailOpts)]);
 
-  // Nothing configured yet — don't block the visitor or lose the lead.
+  // Nothing is configured, so nothing was kept. Say so in production, rather
+  // than telling the visitor a lost message was sent.
   if (saved === null && emailed === null) {
     console.warn(
       `[leads] No delivery channel configured (Supabase/Resend) — lead not stored.\nSubject: ${emailOpts.subject}`,
     );
-    return { ok: true };
+    return process.env.NODE_ENV === "production"
+      ? { ok: false, error: GENERIC_ERROR }
+      : { ok: true };
   }
 
   // Captured by at least one channel → success.

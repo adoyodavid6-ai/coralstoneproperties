@@ -124,7 +124,7 @@ export default async function SearchPage({
                       key={label}
                       aria-disabled
                       title="Coming soon"
-                      className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-full border border-dashed border-line-strong bg-surface-raised px-4 py-1.5 text-sm font-medium text-ink-soft/60"
+                      className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-full border border-dashed border-line-strong bg-surface-raised px-4 py-1.5 text-sm font-medium text-ink-soft"
                     >
                       {flag && <span className="grayscale">{flag}</span>}
                       {label}
@@ -149,7 +149,7 @@ export default async function SearchPage({
                     className={cn(
                       "inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
                       active
-                        ? "bg-accent text-white"
+                        ? "bg-accent text-ink-black"
                         : "border border-line-strong bg-surface-raised text-ink-soft hover:border-accent hover:text-accent",
                     )}
                   >
