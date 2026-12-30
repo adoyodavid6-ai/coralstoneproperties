@@ -3,6 +3,7 @@ import { INTENT_LABEL, TYPE_LABEL } from "@/lib/labels";
 import { LEGAL } from "@/lib/legal";
 import { listingPhotos } from "@/lib/media";
 import { SITE_URL } from "@/lib/site";
+import type { Guide } from "@/lib/guides";
 import type { ListingIntent, Property, PropertyType } from "@/lib/types";
 
 export const SITE_NAME = "CoralStones Properties";
@@ -84,7 +85,8 @@ export function searchCanonical(sp: Record<string, string | string[] | undefined
 
 // ── Structured data ──────────────────────────────────────────────────────────
 
-export function organizationJsonLd() {
+/** `profiles` are the confirmed social pages, which tie them to this site. */
+export function organizationJsonLd(profiles: string[] = []) {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -94,10 +96,58 @@ export function organizationJsonLd() {
     logo: `${SITE_URL}/icon.svg`,
     email: "info@coralstonesproperties.co.ke",
     areaServed: { "@type": "Country", name: "Kenya" },
+    ...(profiles.length ? { sameAs: profiles } : {}),
     ...(LEGAL.phone ? { telephone: LEGAL.phone } : {}),
     ...(LEGAL.address
       ? { address: { "@type": "PostalAddress", streetAddress: LEGAL.address, addressCountry: "KE" } }
       : {}),
+  };
+}
+
+/** Names the site in search results. Home page only. */
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: SITE_NAME,
+    alternateName: "CoralStones",
+    url: `${SITE_URL}/`,
+    inLanguage: "en-KE",
+    publisher: { "@id": `${SITE_URL}/#organization` },
+  };
+}
+
+export function articleJsonLd(g: Guide) {
+  const url = `${SITE_URL}/guides/${g.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: g.title,
+    description: g.description,
+    url,
+    mainEntityOfPage: url,
+    image: `${SITE_URL}${SHARE_IMAGE.url}`,
+    datePublished: g.published,
+    dateModified: g.updated,
+    inLanguage: "en-KE",
+    author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    citation: g.sources.map((s) => s.url),
+  };
+}
+
+export function itemListJsonLd(name: string, listings: Property[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    itemListElement: listings.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: p.title,
+      url: `${SITE_URL}/property/${p.slug}`,
+    })),
   };
 }
 

@@ -1,9 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { assertAdmin } from "@/lib/admin/guard";
 import { getSubmissions, listingIdFor } from "@/lib/admin/submissions";
 import { readPublishForm, slugFor } from "@/lib/admin/publishInput";
+import { notifySearchEngines } from "@/lib/indexnow";
 import { nairobiToday } from "@/lib/format";
 import { LIVE_BUCKET, SUBMITTED_BUCKET } from "@/lib/listingPhotos/rules";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
@@ -96,6 +98,7 @@ export async function publishSubmission(_prev: PublishState, form: FormData): Pr
   }
   await sb.from("leads").update({ status: "closed" }).eq("id", id);
   revalidatePath("/", "layout");
+  after(() => notifySearchEngines([`/property/${slug}`, "/search"]));
   return { slug };
 }
 

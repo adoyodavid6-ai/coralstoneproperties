@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, websiteJsonLd } from "@/lib/seo";
+import { GuideCards } from "@/components/seo/GuideCards";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { GUIDES } from "@/lib/guides";
+import { landingPages } from "@/lib/landing";
 import type { ComponentType } from "react";
 import Link from "next/link";
 import { PropertyCard } from "@/components/ui/PropertyCard";
@@ -7,7 +11,7 @@ import { LaunchState } from "@/components/ui/LaunchState";
 import { ButtonLink } from "@/components/ui/Button";
 import { SplitHeading } from "@/lib/motion/SplitHeading";
 import { Magnetic } from "@/lib/motion/Magnetic";
-import { getFeatured, getNewest } from "@/lib/data/listings";
+import { getActiveListings, getFeatured, getNewest } from "@/lib/data/listings";
 import { Chevron, Calendar, Users, Bed, Star, Area, Cube } from "@/components/ui/icons";
 import { HeroSlideshow } from "@/components/home/HeroSlideshow";
 
@@ -83,8 +87,13 @@ export default async function HomePage() {
       : [];
   const featured = [...boosted, ...topUp].slice(0, 16);
 
+  const areas = landingPages(await getActiveListings())
+    .sort((a, b) => b.listings.length - a.listings.length)
+    .slice(0, 12);
+
   return (
     <>
+      <JsonLd data={websiteJsonLd()} />
       {/* Hero — crossfading verified-property photos behind the copy */}
       <section className="relative flex min-h-[72svh] items-center overflow-hidden bg-surface-dark">
         <div aria-hidden className="absolute inset-0">
@@ -215,6 +224,29 @@ export default async function HomePage() {
             </div>
           </>
         )}
+      </section>
+
+      {/* Area pages, once enough real listings exist to fill them */}
+      {areas.length > 0 && (
+        <section className="container-page pb-14">
+          <h2 className="font-serif text-2xl font-semibold text-primary">Browse by area</h2>
+          <ul className="mt-4 flex flex-wrap gap-2.5">
+            {areas.map((a) => (
+              <li key={a.slug}>
+                <Link href={`/kenya/${a.slug}`} className="inline-block rounded-full border border-line-strong bg-surface-raised px-4 py-2 text-sm text-primary hover:border-accent hover:text-accent">{a.heading}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* Guides */}
+      <section className="container-page pb-14 sm:pb-18">
+        <div className="mb-6 flex items-end justify-between gap-4">
+          <h2 className="font-serif text-2xl font-semibold text-primary sm:text-3xl">Property guides</h2>
+          <Link href="/guides" className="whitespace-nowrap text-sm font-semibold text-accent hover:brightness-90">All guides</Link>
+        </div>
+        <GuideCards guides={GUIDES.slice(0, 6)} />
       </section>
 
       {/* CTA — compact dark bar */}

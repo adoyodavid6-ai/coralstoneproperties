@@ -32,7 +32,7 @@ export default function DiasporaPage() {
       <section className="bg-surface-dark px-6 py-16 text-center">
         <p className="eyebrow text-white/75">Buying from abroad</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold text-white sm:text-5xl">
-          Diaspora hub
+          Buying property in Kenya from abroad
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/75">
           Everything you need to buy, invest in, or rent out property across East Africa —
@@ -89,15 +89,16 @@ export default function DiasporaPage() {
           <div className="mt-6 space-y-4 text-sm leading-relaxed text-ink-soft">
             <p>
               <strong className="text-primary">Can foreigners own property in Kenya?</strong> Yes,
-              with some restrictions. Foreigners can hold long-term leases of up to 99 years and can own
-              apartments (sectional titles) outright; agricultural land is reserved for citizens. Always
-              consult a licensed conveyancer for advice specific to your situation.
+              on a lease of up to 99 years, which includes apartments. Freehold is for citizens, and
+              agricultural land is largely closed to foreigners. Dual citizens count as citizens.{" "}
+              <Link href="/guides/can-foreigners-buy-property-in-kenya" className="font-semibold text-accent hover:brightness-90">Read the rules for foreign buyers</Link>.
             </p>
             <p>
               <strong className="text-primary">Power of Attorney (POA)</strong> allows a trusted individual
-              in-country — often your conveyancer — to sign documents on your behalf. Your POA must be
-              notarised in your country of residence and apostilled (or legalised at the relevant East
-              African high commission) before it is valid locally.
+              in Kenya, often your conveyancer, to sign documents on your behalf. Sign it before a notary
+              public or at a Kenyan embassy or high commission, then have it stamped and registered in
+              Kenya.{" "}
+              <Link href="/guides/power-of-attorney-kenya-property" className="font-semibold text-accent hover:brightness-90">See how to do it, step by step</Link>.
             </p>
             <p>
               <strong className="text-primary">Proof of funds</strong> is required for all property

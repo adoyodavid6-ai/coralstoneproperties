@@ -19,7 +19,7 @@ const CONVEYANCERS = [
     flag: "🇰🇪",
     regulator: "Law Society of Kenya (LSK)",
     regulatorUrl: "https://www.lsk.or.ke",
-    fee: "1–1.5% of property value (government-regulated scale)",
+    fee: "By law, 2% of the first KSh 5 million (at least KSh 35,000), then 1.5% up to KSh 100 million, plus VAT",
     timeline: "4–8 weeks for a residential transfer",
   },
   {

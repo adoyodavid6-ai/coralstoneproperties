@@ -28,6 +28,12 @@ export const metadata: Metadata = {
     "Property for sale and rent in Kenya. Our team reviews every listing before it goes live, and badges show which extra checks were done.",
   openGraph: { siteName: SITE_NAME, type: "website", locale: "en_KE", images: [SHARE_IMAGE] },
   twitter: { card: "summary_large_image", images: [SHARE_IMAGE] },
+  // Proof of ownership for Google Search Console and Bing Webmaster Tools.
+  // Unset values add no tag.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+  },
 };
 
 export default async function RootLayout({
@@ -40,7 +46,7 @@ export default async function RootLayout({
       className={`${poppins.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-surface text-ink antialiased">
-        <JsonLd data={organizationJsonLd()} />
+        <JsonLd data={organizationJsonLd(Object.values(socials).filter(Boolean))} />
         <LocaleProvider>
           <CompareProvider>
             <BookingProvider>
