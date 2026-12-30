@@ -5,7 +5,8 @@ Corrections masterplan. Each entry names its stage.
 ## Organic search growth (after the masterplan)
 
 - **Links search engines can follow:** the footer only put one of its four link lists in the page, so guides, mortgage, diaspora, verification and other pages had almost no links to them. All four are now in the page. It looks the same.
-- **Property guides:** seven guides at `/guides`, on buying, title searches, costs, foreign buyers, power of attorney, selling and tax on rent. Each lists its sources and the date they were checked.
+- **Property guides:** nine guides at `/guides`, on buying, title searches, costs, foreign buyers, power of attorney, selling and tax on rent. Each lists its sources and the date they were checked.
+- **Off-plan and developers:** two more guides, one for off-plan buyers and one for developers. The projects and diaspora pages now speak to buyers of Kenyan property anywhere in the world, and no longer suggest listings across East Africa.
 - **Area pages:** pages such as "Apartments to rent in Kilimani" appear at `/kenya/...` by themselves once three real listings match, and disappear when fewer do.
 - **Corrections:** the diaspora page said foreigners can own apartments outright and that an apostille makes a power of attorney valid. The conveyancer page understated legal fees.
 - **Clearer titles** on pricing, listing, valuation, scams and diaspora pages.

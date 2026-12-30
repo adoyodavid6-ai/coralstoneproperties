@@ -27,6 +27,7 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
       { label: "Rent", href: "/search?intent=rent" },
       { label: "Land & plots", href: "/search?type=land" },
       { label: "Off-plan", href: "/search?type=off_plan" },
+      { label: "Developer projects", href: "/projects" },
       { label: "Short-lets", href: "/search?intent=short_let" },
       { label: "List a property", href: "/list" },
       { label: "My trips", href: "/bookings" },

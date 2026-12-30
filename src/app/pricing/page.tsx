@@ -334,6 +334,9 @@ export default function PricingPage() {
             <ButtonLink href="/projects#developers" variant="outline">
               See projects we market
             </ButtonLink>
+            <ButtonLink href="/guides/selling-off-plan-in-kenya-developers" variant="outline">
+              Checklist for selling off-plan
+            </ButtonLink>
           </div>
         </div>
       </section>

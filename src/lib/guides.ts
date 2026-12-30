@@ -47,6 +47,11 @@ const SRC = {
   costs: { label: "Peter Maina & Co Advocates: what it costs to buy, 2026", url: "https://pmlaw.co.ke/insights/cost-of-buying-land-in-kenya" },
   poa: { label: "Peter Maina & Co Advocates: power of attorney signed abroad, 2026", url: "https://pmlaw.co.ke/insights/power-of-attorney-kenya-from-abroad" },
   poa2: { label: "Mwangi Kiai Advocates: power of attorney in Kenya", url: "https://mwangikiai.com/practice-areas/power-of-attorney" },
+  sectional: { label: "Sectional Properties Act, 2020, Kenya Law", url: "https://new.kenyalaw.org/akn/ke/act/2020/21/eng@2022-12-31" },
+  ncaSearch: { label: "National Construction Authority: approved projects search", url: "https://www.nca.go.ke/approved-projects" },
+  ncaReg: { label: "National Construction Authority: project registration", url: "https://www.nca.go.ke/project-registration" },
+  offPlan: { label: "Peter Maina & Co Advocates: selling off-plan, 2026", url: "https://pmlaw.co.ke/insights/selling-off-plan-kenya-developer" },
+  offPlanBuyer: { label: "MTM Advocates: buying off-plan", url: "https://mtmadvocates.com/insights/buying-off-plan-property-kenya" },
   controlled: { label: "Ben Manani & Co Advocates: foreigners and leasehold", url: "https://mananiadvocates.com/can-foreigners-own-land-in-kenya-leasehold-rules" },
 };
 
@@ -106,6 +111,72 @@ export const GUIDES: Guide[] = [
     sources: [SRC.search, SRC.transfer, SRC.lcAct, SRC.lcb, SRC.charter, SRC.costs],
     related: ["title-deed-search-kenya", "cost-of-buying-property-in-kenya", "power-of-attorney-kenya-property"],
     next: { label: "See property for sale", href: "/search?intent=sale" },
+  },
+  {
+    slug: "buying-off-plan-property-in-kenya",
+    title: "How to buy off-plan property in Kenya safely",
+    short: "Buying off-plan",
+    description:
+      "Kenya has no law that protects off-plan deposits. What to check on the developer, land and approvals, and what your sale agreement should say.",
+    answer:
+      "Check the land, the approvals and any bank loan before you pay, and have your own advocate agree where your money is held. No law in Kenya makes a developer keep off-plan deposits in a separate account, so your protection is what the sale agreement says.",
+    published: CHECKED,
+    updated: CHECKED,
+    sections: [
+      {
+        heading: "What the developer must give you first",
+        paragraphs: [
+          "Section 43 of the Sectional Properties Act covers apartments and other units. The developer may not sell you a unit, or agree to, before handing over copies of these:",
+        ],
+        items: [
+          "The purchase agreement",
+          "The by-laws, or the proposed ones",
+          "Any management or recreational agreement",
+          "The title or lease of the land",
+          "The sectional plan, or the proposed one",
+          "Any loan secured on the property, or a written notice of its terms",
+        ],
+      },
+      {
+        heading: "Checks to make before you pay",
+        ordered: true,
+        items: [
+          "Search the title of the land the project stands on. The owner should be the developer, or a landowner who has agreed in writing to the sales.",
+          "Look for a charge, which is a bank's claim on the land. Ask for the bank's written undertaking to release your unit once you have paid for it.",
+          "Ask for the county's development permission, the approved drawings and the environmental licence from NEMA. They should match the number of floors and units on sale.",
+          "Look the project up on the National Construction Authority's approved-projects search. It names the developer, contractor, architect and engineer.",
+          "Visit something the developer has finished, and speak to people who bought there.",
+        ],
+      },
+      {
+        heading: "What the sale agreement should settle",
+        items: [
+          "Where your money is held. Ask for an advocate's client account or a bank escrow account, not the developer's own account.",
+          "When each instalment falls due. Tie it to a building stage that the project's architect has certified.",
+          "The completion date, how far it can move, and what you are paid for delay",
+          "Your refund, with interest, if the project is not finished",
+          "The exact unit, its size and its finishes. A pool in the brochure counts only if it is in the agreement.",
+          "When you get the title for your unit. Try to hold back the last payment until then.",
+        ],
+      },
+      {
+        heading: "A reservation form is not a sale",
+        paragraphs: [
+          "A contract for land can be enforced in court only if it is in writing, signed and witnessed. If you pay on a reservation form alone, the developer may owe you the money but not the home.",
+          "A bill that would make developers keep 70% of buyers' money in a separate account has been in the Senate since 2023. It had not become law when we checked.",
+        ],
+      },
+      {
+        heading: "Buying off-plan from abroad",
+        paragraphs: [
+          "You can buy without travelling, through your own advocate and a registered power of attorney. Do not use the developer's advocate. Ask someone you trust to visit the site before each large payment.",
+          "If you are not a Kenyan citizen, you can own the unit on a lease of up to 99 years. Ask how many years are left on the land's lease.",
+        ],
+      },
+    ],
+    sources: [SRC.sectional, SRC.ncaSearch, SRC.ncaReg, SRC.offPlan, SRC.offPlanBuyer, SRC.art65],
+    related: ["cost-of-buying-property-in-kenya", "can-foreigners-buy-property-in-kenya", "power-of-attorney-kenya-property"],
+    next: { label: "See developer projects", href: "/projects" },
   },
   {
     slug: "title-deed-search-kenya",
@@ -395,6 +466,65 @@ export const GUIDES: Guide[] = [
     sources: [SRC.cgt, SRC.transfer, SRC.charter, SRC.lcAct],
     related: ["cost-of-buying-property-in-kenya", "title-deed-search-kenya", "rental-income-tax-kenya"],
     next: { label: "List your property for free", href: "/list" },
+  },
+  {
+    slug: "selling-off-plan-in-kenya-developers",
+    title: "Selling off-plan in Kenya: a checklist for developers",
+    short: "Selling off-plan (developers)",
+    description:
+      "What Kenyan law asks of a developer before the first off-plan sale, and what buyers' advocates, at home and abroad, will want to see.",
+    answer:
+      "Before you sell a unit, you must give the buyer the agreement, by-laws, title, sectional plan and details of any loan on the land. Failing to is an offence, with a fine of up to KSh 20 million or a year in prison. Buyers will also expect approvals and a safe place for their deposit.",
+    published: CHECKED,
+    updated: CHECKED,
+    sections: [
+      {
+        heading: "What the law requires",
+        table: {
+          head: ["Duty", "Where it comes from"],
+          rows: [
+            ["Give each buyer the disclosure documents before you sell", "Sectional Properties Act, section 43"],
+            ["Insure the units and common areas if you sell before the sectional plan is registered", "Sectional Properties Act, section 38"],
+            ["Register the project within 30 days of awarding the building contract", "National Construction Authority Regulations, 2014"],
+            ["Call the owners' first meeting within 90 days of selling half the units, or 180 days of the first sale, whichever is sooner", "Sectional Properties Act, section 27"],
+          ],
+        },
+        paragraphs: [
+          "The owners' meeting applies once the sectional plan is registered. A buyer cannot sign these rights away: section 58 makes any waiver void.",
+        ],
+      },
+      {
+        heading: "Have these ready before you launch",
+        ordered: true,
+        items: [
+          "A clean title in the project company's name, or a written agreement with the landowner that lets you sell",
+          "Development permission and approved drawings from the county",
+          "The NEMA licence and the NCA project registration. NCA registration is currently free.",
+          "Your lender's written terms for releasing each unit from the loan",
+          "A proposed sectional plan and by-laws",
+          "A sale agreement with a completion date, terms for delay and refunds, and a schedule of building stages",
+        ],
+      },
+      {
+        heading: "Where to hold deposits",
+        paragraphs: [
+          "No law requires escrow. Buyers' advocates now ask for it anyway, so offering an advocate's client account or a bank escrow account removes a common reason to walk away.",
+          "The Real Estate Regulation Bill, 2023 would put 70% of buyers' money in a separate account and cap deposits at 10%. It had not become law when we checked.",
+        ],
+      },
+      {
+        heading: "Selling to buyers abroad",
+        items: [
+          "Put the approvals, title and draft agreement in one shared folder that a buyer's advocate can check from anywhere.",
+          "Say how many years are left on the land's lease. Buyers who are not Kenyan citizens can own on a lease only, for up to 99 years.",
+          "Post dated photos of progress at each stage.",
+          "Check every image and promise against the approved drawings. Misleading claims can break competition and consumer law.",
+        ],
+      },
+    ],
+    sources: [SRC.sectional, SRC.ncaReg, SRC.offPlan, SRC.art65],
+    related: ["buying-off-plan-property-in-kenya", "how-to-sell-property-in-kenya", "can-foreigners-buy-property-in-kenya"],
+    next: { label: "Market your development", href: "/pricing#developers" },
   },
   {
     slug: "rental-income-tax-kenya",
