@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getListingBySlug, getSimilar } from "@/lib/data/listings";
+import { getActiveListings, getListingBySlug, getSimilar } from "@/lib/data/listings";
+import { landingPages } from "@/lib/landing";
 import { INTENT_LABEL, TYPE_LABEL } from "@/lib/labels";
 import { daysOnMarket, formatNumber, priceLabel } from "@/lib/format";
 import { listingPhotos } from "@/lib/media";
@@ -92,6 +93,10 @@ export default async function PropertyPage({
   if (!property) notFound();
 
   const similar = await getSimilar(property, 3);
+  // Area pages this listing is on, most local first.
+  const areas = landingPages(await getActiveListings())
+    .filter((a) => a.listings.some((l) => l.id === property.id))
+    .sort((a) => (a.place === property.area ? -1 : 1));
   const dom = daysOnMarket(property.listedOn);
   // Booked by the night or day: the booking box shows the costs, so no monthly sums.
   const isStay = property.intent === "short_let" || property.type === "venue";
@@ -252,6 +257,16 @@ export default async function PropertyPage({
           </div>
         </aside>
       </div>
+
+      {areas.length > 0 && (
+        <nav aria-label="More in this area" className="mt-12 flex flex-wrap gap-2.5">
+          {areas.map((a) => (
+            <Link key={a.slug} href={`/kenya/${a.slug}`} className="rounded-full border border-line-strong bg-surface-raised px-4 py-2 text-sm text-primary hover:border-accent hover:text-accent">
+              {a.heading}
+            </Link>
+          ))}
+        </nav>
+      )}
 
       {/* Similar */}
       {similar.length > 0 && (

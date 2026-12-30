@@ -2,6 +2,15 @@
 
 Corrections masterplan. Each entry names its stage.
 
+## Organic search growth (after the masterplan)
+
+- **Links search engines can follow:** the footer only put one of its four link lists in the page, so guides, mortgage, diaspora, verification and other pages had almost no links to them. All four are now in the page. It looks the same.
+- **Property guides:** seven guides at `/guides`, on buying, title searches, costs, foreign buyers, power of attorney, selling and tax on rent. Each lists its sources and the date they were checked.
+- **Area pages:** pages such as "Apartments to rent in Kilimani" appear at `/kenya/...` by themselves once three real listings match, and disappear when fewer do.
+- **Corrections:** the diaspora page said foreigners can own apartments outright and that an apostille makes a power of attorney valid. The conveyancer page understated legal fees.
+- **Clearer titles** on pricing, listing, valuation, scams and diaspora pages.
+- **Search engine tools:** ownership tags for Google and Bing (`GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`), social profiles in the site data, and an instant notice to Bing and others when a listing goes live.
+
 ## Stage 1: Truth and trust
 
 - **Sample listings (1.1):** a listing now appears only if it is active and has a completed basic review on record. That hides every sample on the home page, search, projects, similar homes, compare, chat, sitemap and structured data. An honest launch message with *List a property* and *Notify me* shows instead. The sample database file now loads drafts with no badges or figures. Bookings are refused for listings that aren't live.

@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 import type { VerificationKind } from "@/lib/types";
 
 export const metadata: Metadata = pageMeta({
-  title: "Pricing",
+  title: "List property in Kenya for free: plans and pricing",
   description:
     "Free to list and free to search. Pay only for extra visibility, for verification checks, or when a sale completes.",
   path: "/pricing",

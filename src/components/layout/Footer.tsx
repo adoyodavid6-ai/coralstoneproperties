@@ -38,6 +38,7 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
     links: [
       { label: "Mortgage & affordability", href: "/mortgage" },
       { label: "What's my property worth?", href: "/valuation" },
+      { label: "Property guides", href: "/guides" },
       { label: "Area guides", href: "/area-guides" },
       { label: "Diaspora hub", href: "/diaspora" },
       { label: "SACCO & group-buying", href: "/sacco" },
@@ -80,8 +81,7 @@ export function Footer({ socials }: { socials: SocialLinks }) {
   // The admin console runs its own chrome — hide the public footer there.
   if (pathname?.startsWith("/admin")) return null;
 
-  const activeIndex = Math.max(0, COLUMNS.findIndex((c) => c.title === active));
-  const current = COLUMNS[activeIndex];
+  const current = COLUMNS.find((c) => c.title === active) ?? COLUMNS[0];
   const linked = SOCIAL_PLATFORMS.filter(({ id }) => socials[id]);
   const registration = [
     LEGAL.registrationNumber && `Company reg. no. ${LEGAL.registrationNumber}`,
@@ -149,7 +149,7 @@ export function Footer({ socials }: { socials: SocialLinks }) {
                   role="tab"
                   id={`footer-tab-${col.title}`}
                   aria-selected={isActive}
-                  aria-controls="footer-links"
+                  aria-controls={`footer-links-${col.title}`}
                   onMouseEnter={() => setActive(col.title)}
                   onFocus={() => setActive(col.title)}
                   onClick={() => setActive(col.title)}
@@ -174,22 +174,27 @@ export function Footer({ socials }: { socials: SocialLinks }) {
 
           {/* Links stack vertically under the active section's title (full width on phones).
               The min height fits the longest list so the footer doesn't jump while hovering. */}
-          <div
-            id="footer-links"
-            role="tabpanel"
-            aria-labelledby={`footer-tab-${current.title}`}
-            className="grid grid-cols-4 gap-3 pt-4"
-            style={{ minHeight: `${MAX_LINKS * 1.75 + 1}rem` }}
-          >
-            <ul className={cn("col-span-4 flex flex-col gap-2 text-sm md:col-span-1", COL_START[activeIndex])}>
-              {current.links.map((l) => (
-                <li key={l.label}>
-                  <Link href={l.href} className="text-white/75 transition-colors hover:text-accent-on-dark">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          {/* Every section is in the page, with the others hidden, so search engines can follow all the links. */}
+          <div style={{ minHeight: `${MAX_LINKS * 1.75 + 1}rem` }}>
+            {COLUMNS.map((col, i) => (
+              <div
+                key={col.title}
+                id={`footer-links-${col.title}`}
+                role="tabpanel"
+                aria-labelledby={`footer-tab-${col.title}`}
+                className={cn("grid-cols-4 gap-3 pt-4", col.title === current.title ? "grid" : "hidden")}
+              >
+                <ul className={cn("col-span-4 flex flex-col gap-2 text-sm md:col-span-1", COL_START[i])}>
+                  {col.links.map((l) => (
+                    <li key={l.label}>
+                      <Link href={l.href} className="text-white/75 transition-colors hover:text-accent-on-dark">
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </div>
