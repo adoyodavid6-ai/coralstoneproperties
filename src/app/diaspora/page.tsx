@@ -9,12 +9,12 @@ export const metadata: Metadata = {
 };
 
 const STEPS = [
-  { n: "01", title: "Identify the property", detail: "Browse verified listings on CoralStones. All listings show USD and GBP equivalents in addition to local currency." },
+  { n: "01", title: "Identify the property", detail: "Browse listings on CoralStones. All listings show USD and GBP equivalents in addition to local currency." },
   { n: "02", title: "Appoint a local representative", detail: "Grant Power of Attorney (POA) to a trusted person or your conveyancer in-country. They can attend viewings, sign documents and lodge title transfers on your behalf. Your conveyancer can prepare the POA for you to sign abroad." },
-  { n: "03", title: "Conduct due diligence", detail: "Your appointed conveyancer will search the title, confirm ownership and check for encumbrances. CoralStones' Full Title verification adds a second layer of independent confirmation." },
+  { n: "03", title: "Conduct due diligence", detail: "Your appointed conveyancer will search the title, confirm ownership and check for encumbrances. CoralStones' paid Full Title verification adds a second check where the lister has ordered it." },
   { n: "04", title: "Transfer funds through official channels", detail: "Use your bank's international wire transfer or a regulated FX provider (not informal channels). Retain proof of transfer — it is required for future title resales and to prove legitimate acquisition." },
   { n: "05", title: "Complete the transaction", detail: "Your POA holder signs the sale agreement and lodge the transfer with the Lands Registry. Allow 4–12 weeks depending on the country. Your name appears on the new title deed." },
-  { n: "06", title: "Manage your property remotely", detail: "CoralStones can connect you with verified property managers and letting agents in each country for ongoing management, rental income collection and maintenance." },
+  { n: "06", title: "Manage your property remotely", detail: "CoralStones can introduce you to property managers and letting agents in each country for ongoing management, rental income collection and maintenance." },
 ];
 
 const CURRENCIES = [
@@ -104,7 +104,7 @@ export default function DiasporaPage() {
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/conveyancers" className="text-sm font-semibold text-accent hover:brightness-90">
-              Find a verified conveyancer →
+              Find a licensed conveyancer →
             </Link>
           </div>
         </div>
@@ -117,7 +117,7 @@ export default function DiasporaPage() {
           <div className="mt-8 grid gap-5 sm:grid-cols-3">
             {[
               { icon: <Globe className="h-6 w-6 text-accent" />, title: "USD & GBP pricing", body: "All listings show USD and GBP equivalents alongside local currency — no guesswork." },
-              { icon: <CheckShield className="h-6 w-6 text-accent" />, title: "Remote verification", body: "Full Title verification confirms ownership without you needing to be in the country." },
+              { icon: <CheckShield className="h-6 w-6 text-accent" />, title: "Remote verification", body: "Look for the Title verified badge: it means a title search was done, without you needing to be in the country." },
               { icon: <Phone className="h-6 w-6 text-accent" />, title: "Remote-friendly enquiries", body: "Enquire, ask questions and arrange viewings through a local representative — all without being in the country." },
             ].map((s) => (
               <div key={s.title} className="rounded-2xl border border-white/10 bg-white/5 p-6">
@@ -128,7 +128,7 @@ export default function DiasporaPage() {
             ))}
           </div>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <ButtonLink href="/search" variant="coral">Browse verified listings</ButtonLink>
+            <ButtonLink href="/search" variant="coral">Browse listings</ButtonLink>
             <ButtonLink href="/contact" variant="inverse">Speak to our diaspora team</ButtonLink>
           </div>
         </div>

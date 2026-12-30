@@ -111,7 +111,7 @@ export default function AdminBranding() {
   const [logoError, setLogoError] = useState<string | null>(null);
 
   const selected = projectBrands.find((b) => b.id === selectedId) ?? projectBrands[0];
-  const developers = agents.filter((a) => a.verified.includes("developer"));
+  const developers = agents;
   const set = (patch: Partial<ProjectBrand>) => selected && updateProjectBrand(selected.id, patch);
 
   async function onLogo(file: File | undefined) {

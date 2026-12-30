@@ -85,7 +85,7 @@ export function ChatWidget() {
             {messages.length === 0 && (
               <div className="space-y-3">
                 <p className="text-sm text-ink-soft">
-                  Hi! I can help you find verified properties or explain how CoralStones works. Try:
+                  Hi! I can help you find properties or explain how CoralStones works. Try:
                 </p>
                 <div className="flex flex-col gap-2">
                   {SUGGESTIONS.map((s) => (

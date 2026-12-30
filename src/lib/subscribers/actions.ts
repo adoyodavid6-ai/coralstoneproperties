@@ -110,7 +110,7 @@ export async function subscribe(input: SubscribeInput): Promise<SubscribeResult>
     subject: "Confirm your CoralStones subscription",
     html: renderEmail({
       heading: "One quick step",
-      bodyHtml: `<p>Thanks for signing up for CoralStones property updates. Please confirm your email address to start receiving new verified listings and market insight.</p>`,
+      bodyHtml: `<p>Thanks for signing up for CoralStones property updates. Please confirm your email address to start receiving new listings and market insight.</p>`,
       cta: { label: "Confirm my subscription", href: confirmUrl },
       footerHtml: `If you didn't request this, you can safely ignore this email — no messages will be sent until you confirm.`,
     }),

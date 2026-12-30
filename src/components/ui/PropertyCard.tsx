@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Property } from "@/lib/types";
 import { INTENT_LABEL, TYPE_LABEL } from "@/lib/labels";
-import { relativeDays, daysOnMarket, formatNumber } from "@/lib/format";
+import { relativeDays, isNewListing, formatNumber } from "@/lib/format";
 import { SmartImage } from "./SmartImage";
 import { SaveButton } from "./SaveButton";
 import { CompareButton } from "./CompareButton";
@@ -33,13 +33,13 @@ export function PropertyCard({
   property: Property;
   priority?: boolean;
 }) {
-  const isNew = daysOnMarket(property.listedOn) <= 7;
+  const isNew = isNewListing(property.listedOn);
   const reduced = Boolean(property.previousPrice);
   // Card shows only the two headline guarantees — Title on top, Listing below —
   // each on its own line. Keeps the card scannable instead of a busy pill cluster;
   // the full set of verifications lives on the property page.
-  const cardBadges = (["title", "listing"] as const).filter((k) =>
-    property.verified.some((v) => v.kind === k),
+  const cardBadges = (["title", "listing"] as const).flatMap((k) =>
+    property.verified.filter((v) => v.kind === k),
   );
 
   return (
@@ -146,11 +146,14 @@ export function PropertyCard({
         </div>
 
         <div className={cn("mt-auto flex flex-col gap-3 pt-2")}>
-          {cardBadges.length > 0 && (
+          {(cardBadges.length > 0 || property.reviewedOn) && (
             <div className="flex flex-wrap items-center gap-2">
-              {cardBadges.map((k) => (
-                <VerifiedBadge key={k} kind={k} size="sm" />
+              {cardBadges.map((b) => (
+                <VerifiedBadge key={b.kind} kind={b.kind} checkedOn={b.verifiedOn} size="sm" />
               ))}
+              {cardBadges.length === 0 && (
+                <VerifiedBadge kind="reviewed" checkedOn={property.reviewedOn} size="sm" />
+              )}
             </div>
           )}
           <div className="flex items-center justify-end">

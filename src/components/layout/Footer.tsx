@@ -91,7 +91,7 @@ export function Footer({ socials }: { socials: SocialLinks }) {
           <div className="max-w-md">
             <h3 className="font-sans text-base font-semibold text-white">Stay in the loop</h3>
             <p className="mt-1 text-sm leading-relaxed text-white/70">
-              New verified listings and East African market insight — straight to your inbox.
+              New listings and East African market insight — straight to your inbox.
             </p>
           </div>
           <div className="w-full sm:w-auto sm:min-w-[22rem]">
@@ -104,8 +104,8 @@ export function Footer({ socials }: { socials: SocialLinks }) {
         <div>
           <Logo variant="full-dark" />
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/70">
-            {t("footer.tagline")} We check the agent, the agency, the listing and
-            the title — so East Africa can buy, rent and invest without fear.
+            {t("footer.tagline")} Our team reviews every listing before it goes live, and
+            badges show which extra checks were done.
           </p>
           {/* Social profiles — URLs are managed at /admin/social. Unset ones stay greyed out. */}
           <ul aria-label="CoralStones on social media" className="mt-5 flex items-center gap-2.5">

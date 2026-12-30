@@ -7,9 +7,6 @@
       "name": "Jane Wanjiru",
       "agency": "CoralStones Verified Partner",
       "avatarUrl": "",
-      "verified": ["agent"],
-      "responseMins": 20,
-      "completedDeals": 0,
       "phone": "+254700000000",
       "whatsapp": "+254700000000"
     }
@@ -42,7 +39,6 @@
       "amenities": ["Borehole", "Solar backup", "DSQ", "Gated community"],
       "lifestyle": [],
       "images": [],
-      "verified": [],
 
       "description": "Replace with the real listing description.",
       "agentId": "ag_example_partner",

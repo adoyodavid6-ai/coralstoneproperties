@@ -5,7 +5,7 @@ import { CheckShield, Check } from "@/components/ui/icons";
 
 export const metadata: Metadata = {
   title: "How verification works — CoralStones",
-  description: "Every listing on CoralStones is human-verified before it goes live. Here is exactly how we do it.",
+  description: "Every listing on CoralStones gets a free human review before it goes live. Paid checks add verified badges.",
 };
 
 const STAGES = [
@@ -55,15 +55,15 @@ const STAGES = [
       "Ownership chain confirmed — no disputed transfers",
       "Encumbrances, caveats and charges disclosed to buyer",
       "Boundary survey results reviewed where available",
-      "Required for all land and off-plan listings",
+      "Recommended for all land and off-plan listings",
     ],
     badge: "Title verified",
   },
 ];
 
 const TIERS = [
-  { label: "Basic", price: "KSh 1,000", covers: "Listing photos, location and property details" },
-  { label: "Standard", price: "KSh 2,500", covers: "Basic + agent identity and licence", highlight: true },
+  { label: "Listing", price: "KSh 1,000", covers: "Listing photos, location and property details" },
+  { label: "Standard", price: "KSh 2,500", covers: "Listing + agent identity and licence", highlight: true },
   { label: "Full Title", price: "KSh 5,000", covers: "Everything + title deed search and ownership" },
 ];
 
@@ -76,8 +76,8 @@ export default function VerificationPage() {
           How verification works
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/65">
-          Every listing on CoralStones passes through up to four human-reviewed verification
-          stages before a buyer ever sees it. Here is exactly what we check and why.
+          Our team reviews every listing for free before it goes live, and marks it
+          &ldquo;Reviewed&rdquo;. That is not a verified badge. Badges come only from the four checks below.
         </p>
       </section>
 
@@ -86,17 +86,17 @@ export default function VerificationPage() {
         <div className="container-page py-10">
           <p className="mx-auto max-w-2xl text-center text-sm leading-relaxed text-ink-soft">
             Ghost listings, fake agents and forged titles are a real risk in East
-            African property. Our answer is simple: as a standard policy, every
-            listing is reviewed by a human before it goes live.
+            African property. Every listing is reviewed by a person before it goes
+            live, and a badge appears only when that check is complete.
           </p>
         </div>
       </section>
 
       {/* Verification stages */}
       <section className="container-page py-16 sm:py-20">
-        <p className="eyebrow">The four stages</p>
+        <p className="eyebrow">The four checks</p>
         <h2 className="mt-3 font-serif text-3xl font-semibold text-primary sm:text-4xl">
-          What we check at every step
+          What each badge means
         </h2>
         <p className="mt-3 max-w-2xl text-sm text-ink-soft">
           Timelines below are typical targets, not guarantees — they may take longer during
@@ -172,7 +172,7 @@ export default function VerificationPage() {
         <p className="mt-1 text-sm text-white/55">A verified badge builds buyer trust before the first enquiry.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <ButtonLink href="/list" variant="coral">List a property</ButtonLink>
-          <ButtonLink href="/search" variant="inverse">Browse verified listings</ButtonLink>
+          <ButtonLink href="/search" variant="inverse">Browse listings</ButtonLink>
         </div>
       </section>
     </>

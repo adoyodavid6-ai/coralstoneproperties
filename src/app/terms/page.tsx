@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LEGAL, LEGAL_ADDRESS_ONELINE } from "@/lib/legal";
+import { LEGAL } from "@/lib/legal";
+import { LegalRow } from "@/components/ui/LegalRow";
 
 export const metadata: Metadata = {
   title: "Terms of service & privacy — CoralStones",
@@ -50,13 +51,13 @@ export default function TermsPage() {
         <div className="mx-auto max-w-2xl space-y-10">
 
           <Section id="using" title="1. Using the platform">
-            <p>CoralStones Properties Listings (&quot;CoralStones&quot;, &quot;we&quot;, &quot;us&quot;) is a property marketplace operating in Kenya. We connect buyers, tenants and investors with verified agents and property owners.</p>
+            <p>CoralStones Properties Listings (&quot;CoralStones&quot;, &quot;we&quot;, &quot;us&quot;) is a property marketplace operating in Kenya. We connect buyers, tenants and investors with agents and property owners.</p>
             <p>You must be at least 18 years old to use the platform. By registering or making an enquiry, you confirm you are acting in your own right or with proper authority on behalf of another person.</p>
             <p>You agree not to use the platform to post fraudulent listings, impersonate agents, scrape data, or engage in any activity that harms other users or the integrity of the platform.</p>
           </Section>
 
           <Section id="listings" title="2. Listings and agents">
-            <p>All listings on CoralStones are provided by licensed agents or property owners. We verify listings before publication, but we do not guarantee the accuracy of every detail — especially for information that can change (price, availability).</p>
+            <p>All listings on CoralStones are provided by licensed agents or property owners. We carry out a basic review of every listing before publication, and paid checks are shown as badges, but we do not guarantee the accuracy of every detail — especially for information that can change (price, availability).</p>
             <p>CoralStones is not a party to any property transaction. We facilitate the connection between buyer and agent; the contract is between those two parties.</p>
             <p>Agents are responsible for ensuring their listings are accurate and that they have proper authority to list the property. Misrepresentation is grounds for immediate removal and permanent ban.</p>
             <p>Buyers should conduct their own due diligence, including a title search, before proceeding to any transaction. CoralStones&apos; verification reduces — but does not eliminate — risk.</p>
@@ -97,13 +98,13 @@ export default function TermsPage() {
           </Section>
 
           <Section id="legal" title="9. Legal identity & contact">
-            <p>{LEGAL.entity} is the operator of CoralStones Properties Listings, registered in {LEGAL.address.country}.</p>
+            <p>{LEGAL.entity} is the operator of CoralStones Properties Listings, registered in {LEGAL.country}.</p>
             <ul className="list-disc space-y-1.5 pl-4">
-              <li><strong className="text-primary">Company registration no.:</strong> {LEGAL.registrationNumber}</li>
-              <li><strong className="text-primary">KRA PIN:</strong> {LEGAL.kraPin}</li>
-              <li><strong className="text-primary">Data controller (ODPC) registration no.:</strong> {LEGAL.odpcRegistrationNumber}</li>
-              <li><strong className="text-primary">Registered office:</strong> {LEGAL_ADDRESS_ONELINE}</li>
-              <li><strong className="text-primary">Phone:</strong> {LEGAL.phone}</li>
+              <LegalRow label="Company registration no." value={LEGAL.registrationNumber} />
+              <LegalRow label="KRA PIN" value={LEGAL.kraPin} />
+              <LegalRow label="Data controller (ODPC) registration no." value={LEGAL.odpcRegistrationNumber} />
+              <LegalRow label="Registered office" value={LEGAL.address} />
+              <LegalRow label="Phone" value={LEGAL.phone} />
               <li><strong className="text-primary">Email:</strong> <a href="mailto:info@coralstonesproperties.co.ke" className="text-accent hover:brightness-90">info@coralstonesproperties.co.ke</a></li>
             </ul>
           </Section>

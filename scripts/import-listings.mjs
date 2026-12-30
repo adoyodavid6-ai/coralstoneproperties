@@ -82,19 +82,19 @@ const KEY_MAP = {
   agentId: "agent_id",
   areaGuide: "area_guide",
   listedOn: "listed_on",
-  viewCount: "view_count",
-  saveCount: "save_count",
   completionPercent: "completion_percent",
   handoverDate: "handover_date",
   avatarUrl: "avatar_url",
-  responseMins: "response_mins",
-  completedDeals: "completed_deals",
 };
+
+// Badges come from verification_records and figures from real events, so an
+// import file can set neither.
+const IGNORED = new Set(["_readme", "verified", "viewCount", "saveCount", "responseMins", "completedDeals"]);
 
 function toRow(obj) {
   const out = {};
   for (const [k, v] of Object.entries(obj)) {
-    if (k === "_readme" || v === undefined) continue;
+    if (IGNORED.has(k) || v === undefined) continue;
     out[KEY_MAP[k] ?? k] = v;
   }
   return out;

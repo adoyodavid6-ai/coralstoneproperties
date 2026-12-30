@@ -70,7 +70,7 @@ export default function ComparePage() {
     { label: "Internal size", render: (p) => (p.size ? `${formatNumber(p.size)} ${p.sizeUnit}` : "—") },
     { label: "Plot size", render: (p) => (p.plotSize ? `${p.plotSize} ${p.plotSizeUnit}` : "—") },
     { label: "Service charge", render: (p) => (p.serviceCharge ? `${money(p.serviceCharge, p.currency)}/mo` : "—") },
-    { label: "Verified", render: (p) => <VerifiedStrip kinds={p.verified.map((v) => v.kind)} size="sm" max={3} /> },
+    { label: "Verified", render: (p) => <VerifiedStrip badges={p.verified} size="sm" max={3} /> },
     { label: "Amenities", render: (p) => p.amenities.slice(0, 6).join(", ") },
   ];
 

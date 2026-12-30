@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { useAdmin } from "@/lib/admin/AdminStore";
-import type { Currency, PricePeriod, PropertyStatus, VerificationKind } from "@/lib/types";
-import { INTENT_LABEL, TYPE_LABEL, VERIFICATION_META } from "@/lib/labels";
+import type { Currency, PricePeriod, PropertyStatus } from "@/lib/types";
+import { INTENT_LABEL, TYPE_LABEL } from "@/lib/labels";
 import { STATUS_META } from "@/lib/admin/types";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { Button } from "@/components/ui/Button";
@@ -23,10 +23,9 @@ const STATUSES: PropertyStatus[] = [
   "let",
   "withdrawn",
 ];
-const KINDS: VerificationKind[] = ["listing", "agent", "agency", "title", "developer"];
 
 export function ListingEditor({ propertyId, onClose }: { propertyId: string; onClose: () => void }) {
-  const { properties, updateListing, setStatus, setBoost, toggleVerification, deleteListing } =
+  const { properties, updateListing, setStatus, setBoost, deleteListing } =
     useAdmin();
   const property = properties.find((p) => p.id === propertyId);
 
@@ -184,25 +183,10 @@ export function ListingEditor({ propertyId, onClose }: { propertyId: string; onC
           {/* Verification */}
           <div>
             <p className="mb-2 text-xs font-medium uppercase tracking-wide text-ink-soft">Verification badges</p>
-            <div className="space-y-2">
-              {KINDS.map((kind) => {
-                const on = property.verified.some((v) => v.kind === kind);
-                return (
-                  <label key={kind} className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-line px-3 py-2">
-                    <span>
-                      <span className="text-sm font-medium text-primary">{VERIFICATION_META[kind].label}</span>
-                      <span className="block text-xs text-ink-soft">{VERIFICATION_META[kind].guarantee.slice(0, 64)}…</span>
-                    </span>
-                    <input
-                      type="checkbox"
-                      checked={on}
-                      onChange={() => toggleVerification(property.id, kind)}
-                      className="h-5 w-5 shrink-0 accent-[var(--color-verified)]"
-                    />
-                  </label>
-                );
-              })}
-            </div>
+            <p className="text-sm text-ink-soft">
+              Badges can&apos;t be switched on here. Each one comes from a completed verification record
+              with a date, reviewer and evidence.
+            </p>
           </div>
 
           <hr className="border-line" />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PropertyCard } from "@/components/ui/PropertyCard";
+import { LaunchState } from "@/components/ui/LaunchState";
 import { ButtonLink } from "@/components/ui/Button";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { getActiveListings } from "@/lib/data/listings";
@@ -11,7 +12,7 @@ import { cn } from "@/lib/cn";
 export const metadata: Metadata = {
   title: "Developer projects",
   description:
-    "Ongoing developments marketed by CoralStones — buy or rent in verified projects, from off-plan launches to ready-to-move-in homes.",
+    "Ongoing developments marketed by CoralStones — buy or rent in new projects, from off-plan launches to ready-to-move-in homes.",
 };
 
 /** A listing belongs to a developer project when it is off-plan or carries a verified-developer badge. */
@@ -42,13 +43,13 @@ const STAGE_TABS: { label: string; stage?: Stage }[] = [
 const WHY = [
   {
     icon: CheckShield,
-    t: "Verified developers",
-    p: "Every developer is checked for registration, approvals and title before a project goes live.",
+    t: "Reviewed before publication",
+    p: "Our team reviews every project listing before it goes live. A Developer verified badge appears only when that check is complete.",
   },
   {
     icon: Calendar,
     t: "Track construction",
-    p: "Completion progress and handover dates are shown on each listing and updated as milestones land.",
+    p: "Completion progress and handover dates are shown on each listing, as reported by the developer.",
   },
   {
     icon: Trend,
@@ -68,7 +69,8 @@ export default async function ProjectsPage({
   const stage = one(sp.stage) as Stage | undefined;
   const developerId = one(sp.developer);
 
-  const projects = (await getActiveListings()).filter(isProject);
+  const all = await getActiveListings();
+  const projects = all.filter(isProject);
 
   // One showcase card per developer, with their live project count.
   const developers = new Map<string, { agent: Agent; count: number; cover?: string }>();
@@ -113,8 +115,8 @@ export default async function ProjectsPage({
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-white/75">
             {activeDeveloper
-              ? `Every live project from ${activeDeveloper.agency || activeDeveloper.name}, verified by CoralStones.`
-              : "Buy or rent in verified projects — from off-plan launches at early-bird prices to completed homes ready to move into."}
+              ? `Every live project from ${activeDeveloper.agency || activeDeveloper.name}.`
+              : "Buy or rent in new developments — from off-plan launches at early-bird prices to completed homes ready to move into."}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <ButtonLink href="#listings" size="lg" variant="coral">
@@ -168,6 +170,10 @@ export default async function ProjectsPage({
             {results.map((p, i) => (
               <PropertyCard key={p.id} property={p} priority={i < 3} />
             ))}
+          </div>
+        ) : all.length === 0 ? (
+          <div className="mt-6">
+            <LaunchState />
           </div>
         ) : (
           <div className="mt-6 rounded-2xl border border-dashed border-line-strong bg-surface-raised p-10 text-center">

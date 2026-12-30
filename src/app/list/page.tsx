@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
-import { CheckShield, Check, Pin, Camera, Phone, Users, Sparkle, Chevron } from "@/components/ui/icons";
+import { CheckShield, Pin, Camera, Phone, Users, Sparkle, Chevron } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 import { sendListingLead } from "@/lib/leads/actions";
 import { startVerificationPayment } from "@/lib/payment/actions";
@@ -13,7 +13,7 @@ type Intent = "sale" | "rent" | "short_let";
 type PropertyType = "house" | "apartment" | "land" | "commercial" | "off_plan";
 type Country = "Kenya" | "Uganda" | "Tanzania" | "Rwanda";
 type OwnerType = "owner" | "agent" | "developer";
-type VerifTier = "basic" | "standard" | "title";
+type VerifTier = "free" | "basic" | "standard" | "title";
 type Currency = "KES" | "USD" | "GBP";
 
 type FormData = {
@@ -32,7 +32,7 @@ type FormData = {
   name: string;
   email: string;
   phone: string;
-  verifTier: VerifTier | "";
+  verifTier: VerifTier;
 };
 
 const EMPTY: FormData = {
@@ -40,7 +40,7 @@ const EMPTY: FormData = {
   title: "", city: "", price: "", currency: "KES",
   beds: "", baths: "", size: "",
   description: "",
-  ownerType: "", name: "", email: "", phone: "", verifTier: "",
+  ownerType: "", name: "", email: "", phone: "", verifTier: "free",
 };
 
 // ── Static data ───────────────────────────────────────────────────────────────
@@ -73,8 +73,9 @@ const OWNER_TYPES: { value: OwnerType; label: string; sub: string }[] = [
 ];
 
 const VERIF_TIERS: { value: VerifTier; label: string; price: string; amount: number; sub: string; highlight?: boolean }[] = [
-  { value: "basic",    label: "Basic",      price: "KSh 1,000", amount: 1000, sub: "Listing photos, location and details confirmed." },
-  { value: "standard", label: "Standard",   price: "KSh 2,500", amount: 2500, sub: "Basic + agent identity & licence checked.", highlight: true },
+  { value: "free",     label: "Free review", price: "KSh 0",  amount: 0,    sub: "Our team reviews your listing. Shown as Reviewed, with no verified badge." },
+  { value: "basic",    label: "Listing",    price: "KSh 1,000", amount: 1000, sub: "Listing photos, location and details confirmed." },
+  { value: "standard", label: "Standard",   price: "KSh 2,500", amount: 2500, sub: "Listing + agent identity & licence checked.", highlight: true },
   { value: "title",    label: "Full Title", price: "KSh 5,000", amount: 5000, sub: "Title deed search + full ownership confirmation." },
 ];
 
@@ -132,7 +133,7 @@ const inputCls =
   "w-full rounded-lg border border-line bg-surface-raised px-3.5 py-2.5 text-sm text-primary placeholder:text-ink-soft/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 transition-colors";
 
 // ── Progress bar ──────────────────────────────────────────────────────────────
-const STEPS = ["Listing type", "Property details", "Photos & description", "Contact & verify"];
+const STEPS = ["Listing type", "Property details", "Description & photos", "Contact & review"];
 
 function ProgressBar({ step }: { step: number }) {
   return (
@@ -178,20 +179,25 @@ export default function ListPropertyPage() {
       return;
     }
 
-    // 2) Collect the verification fee for the chosen tier (Flutterwave).
+    // 2) The free review has nothing to pay. Paid checks go to Paystack.
     const tier = VERIF_TIERS.find((t) => t.value === data.verifTier);
+    if (!tier || tier.amount === 0) {
+      setPending(false);
+      setSubmit(true);
+      return;
+    }
     const pay = await startVerificationPayment({
       listingTitle: data.title,
-      tier: data.verifTier || "basic",
-      tierLabel: tier?.label ?? "Verification",
-      amount: tier?.amount ?? 0,
+      tier: tier.value,
+      tierLabel: tier.label,
+      amount: tier.amount,
       currency: "KES",
       name: data.name,
       email: data.email,
     });
 
     if (pay.ok && "paymentUrl" in pay) {
-      window.location.href = pay.paymentUrl; // → Flutterwave hosted checkout
+      window.location.assign(pay.paymentUrl); // → Paystack hosted checkout
       return;
     }
 
@@ -206,7 +212,7 @@ export default function ListPropertyPage() {
     if (step === 1) return data.intent && data.propertyType && data.country;
     if (step === 2) return data.title && data.city && data.price;
     if (step === 3) return data.description.length >= 20;
-    if (step === 4) return data.ownerType && data.name && data.email && data.phone && data.verifTier;
+    if (step === 4) return data.ownerType && data.name && data.email && data.phone;
     return true;
   }
 
@@ -224,7 +230,7 @@ export default function ListPropertyPage() {
           Listing submitted!
         </h1>
         <p className="mt-3 max-w-sm text-ink-soft">
-          Our team will review your listing as quickly as we can. Once verified, it goes
+          Our team will review your listing as quickly as we can. Once it passes, it goes
           live across the platform.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -242,12 +248,12 @@ export default function ListPropertyPage() {
         <p className="eyebrow text-white/60">CoralStones Properties Listings</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold text-white sm:text-5xl">
           List on East Africa&apos;s<br />
-          <span className="text-rose">verified</span> platform
+          <span className="text-rose">trust-first</span> platform
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/65">
           Put your property in front of serious buyers and tenants across
-          Kenya — with a verified badge that builds trust before the first
-          enquiry.
+          Kenya. Every listing gets a free review, and paid checks can add
+          verified badges.
         </p>
       </section>
 
@@ -255,7 +261,7 @@ export default function ListPropertyPage() {
       <section className="border-b border-line bg-surface-muted">
         <div className="container-page grid divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {[
-            { icon: <CheckShield className="h-5 w-5 text-accent" />, label: "Verified badge", sub: "Builds buyer trust instantly" },
+            { icon: <CheckShield className="h-5 w-5 text-accent" />, label: "Free review", sub: "Before every listing goes live" },
             { icon: <Sparkle className="h-5 w-5 text-accent" />,     label: "Fast to go live",  sub: "After our review" },
             { icon: <Users className="h-5 w-5 text-accent" />,        label: "Direct enquiries", sub: "Buyers contact you directly" },
           ].map((t) => (
@@ -437,25 +443,14 @@ export default function ListPropertyPage() {
                 </p>
               </Field>
 
-              {/* Photo upload zone — UI only in V1 */}
-              <Field label="Photos" hint="up to 20 photos · JPG, PNG, WEBP">
-                <div className="mt-1 flex min-h-40 cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-line-strong bg-surface px-6 py-10 text-center transition-colors hover:border-accent hover:bg-accent-soft/30">
-                  <Camera className="h-8 w-8 text-ink-soft" />
-                  <div>
-                    <p className="text-sm font-semibold text-primary">Drag photos here or click to upload</p>
-                    <p className="mt-0.5 text-xs text-ink-soft">
-                      High-quality photos attract{" "}
-                      <span className="font-semibold text-accent">far more enquiries</span>
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    className="rounded-full border border-line px-4 py-1.5 text-xs font-semibold text-ink-soft transition-colors hover:border-accent hover:text-accent"
-                  >
-                    Choose files
-                  </button>
-                </div>
-              </Field>
+              {/* Online photo upload arrives with the real-listings launch (Stage 6). */}
+              <div className="flex items-start gap-3 rounded-xl border border-line bg-surface px-5 py-4">
+                <Camera className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+                <p className="text-sm text-ink-soft">
+                  <span className="font-semibold text-primary">Photos come next.</span> After you
+                  submit, our team will contact you to collect them.
+                </p>
+              </div>
 
               <div className="rounded-xl border border-brand-soft bg-brand-soft/40 px-5 py-4">
                 <p className="flex items-center gap-2 text-sm font-semibold text-primary">
@@ -519,15 +514,14 @@ export default function ListPropertyPage() {
               {/* Verification tier */}
               <div className="space-y-4">
                 <div>
-                  <h3 className="font-serif text-lg font-semibold text-primary">Verification tier</h3>
+                  <h3 className="font-serif text-lg font-semibold text-primary">Review and verification</h3>
                   <p className="mt-1 text-sm text-ink-soft">
-                    A verified badge{" "}
-                    <span className="font-semibold text-primary">builds buyer trust</span> before
-                    the first enquiry.
+                    The review is free for every listing. Choose a paid check only if you want a
+                    verified badge.
                   </p>
                 </div>
 
-                <div className="grid gap-3 sm:grid-cols-3">
+                <div className="grid gap-3 sm:grid-cols-2">
                   {VERIF_TIERS.map((t) => (
                     <button
                       key={t.value}
@@ -556,7 +550,7 @@ export default function ListPropertyPage() {
                 </div>
 
                 <p className="text-xs text-ink-soft">
-                  Verification is optional but strongly recommended. Payment is handled
+                  Paid checks are optional. Payment is handled
                   after submission. See{" "}
                   <Link href="/pricing" className="text-accent underline underline-offset-2">
                     full pricing details
@@ -608,7 +602,7 @@ export default function ListPropertyPage() {
                 )}
               >
                 <CheckShield className="h-4 w-4" />
-                {pending ? "Submitting…" : "Submit for verification"}
+                {pending ? "Submitting…" : "Submit for review"}
               </button>
             )}
           </div>
@@ -651,19 +645,19 @@ export default function ListPropertyPage() {
                 icon: <Pin className="h-6 w-6 text-accent" />,
                 step: "01",
                 title: "Submit your listing",
-                body: "Fill in the details, upload photos, and choose your verification tier. Takes less than 10 minutes.",
+                body: "Fill in the details and choose the free review or a paid check. We ask for photos afterwards.",
               },
               {
                 icon: <CheckShield className="h-6 w-6 text-accent" />,
                 step: "02",
-                title: "We verify",
-                body: "Our team checks photos, location, agent credentials and — for land — the title deed before your listing goes live.",
+                title: "We review",
+                body: "Our team reviews every listing before it goes live. Paid checks cover the listing, the agent and the title.",
               },
               {
                 icon: <Phone className="h-6 w-6 text-accent" />,
                 step: "03",
                 title: "Enquiries arrive",
-                body: "Serious buyers and tenants find your verified listing and contact you directly via enquiry, WhatsApp or call.",
+                body: "Serious buyers and tenants find your listing and contact you directly via enquiry, WhatsApp or call.",
               },
             ].map((s) => (
               <div key={s.step} className="flex gap-4 rounded-2xl border border-line bg-surface-raised p-6 shadow-card">
@@ -687,7 +681,7 @@ export default function ListPropertyPage() {
       <section className="bg-surface-dark py-12 text-center">
         <p className="font-semibold text-white">Need help listing or want a managed service?</p>
         <p className="mt-1 text-sm text-white/55">
-          Talk to our team — we'll handle the whole process for you.
+          Talk to our team — we&apos;ll handle the whole process for you.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <ButtonLink href="/pricing" variant="coral" size="sm">

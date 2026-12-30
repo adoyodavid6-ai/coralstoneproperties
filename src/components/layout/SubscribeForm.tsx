@@ -1,14 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { subscribe } from "@/lib/subscribers/actions";
+import { cn } from "@/lib/cn";
 
 /**
- * Compact newsletter signup for the footer. Double opt-in: on success the
+ * Compact email signup, used in the footer and the launch state. Double opt-in: on success the
  * visitor is told to check their inbox for a confirmation link (handled by the
  * `subscribe` server action). Includes a honeypot field for bot resistance.
  */
-export function SubscribeForm() {
+export function SubscribeForm({
+  source = "footer",
+  tone = "dark",
+  cta = "Subscribe",
+}: {
+  source?: string;
+  tone?: "dark" | "light";
+  cta?: string;
+}) {
+  const id = useId();
+  const light = tone === "light";
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState(""); // honeypot
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -20,7 +31,7 @@ export function SubscribeForm() {
     setStatus("sending");
     setMessage("");
 
-    const res = await subscribe({ email, company, source: "footer" });
+    const res = await subscribe({ email, company, source });
 
     if (res.ok) {
       setStatus("done");
@@ -39,24 +50,29 @@ export function SubscribeForm() {
   return (
     <div className="w-full">
       {status === "done" ? (
-        <p className="rounded-xl bg-white/10 px-4 py-3 text-sm text-white" role="status">
+        <p className={cn("rounded-xl px-4 py-3 text-sm", light ? "bg-surface-muted text-primary" : "bg-white/10 text-white")} role="status">
           {message}
         </p>
       ) : (
         <form onSubmit={onSubmit} noValidate>
           <div className="flex gap-2">
-            <label className="sr-only" htmlFor="footer-subscribe-email">
+            <label className="sr-only" htmlFor={id}>
               Email address
             </label>
             <input
-              id="footer-subscribe-email"
+              id={id}
               type="email"
               required
               autoComplete="email"
               placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="min-w-0 flex-1 rounded-lg border border-white/15 bg-white/10 px-3 py-2 text-sm text-white placeholder:text-white/40 outline-none focus:border-accent focus:ring-2 focus:ring-accent/30"
+              className={cn(
+                "min-w-0 flex-1 rounded-lg border px-3 py-2 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/30",
+                light
+                  ? "border-line-strong bg-surface-raised text-primary placeholder:text-ink-soft"
+                  : "border-white/15 bg-white/10 text-white placeholder:text-white/40",
+              )}
             />
             {/* Honeypot — visually hidden, ignored by humans. */}
             <input
@@ -73,15 +89,15 @@ export function SubscribeForm() {
               disabled={status === "sending"}
               className="shrink-0 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-ink-black transition-colors hover:brightness-95 disabled:opacity-60"
             >
-              {status === "sending" ? "…" : "Subscribe"}
+              {status === "sending" ? "…" : cta}
             </button>
           </div>
           {status === "error" && (
-            <p className="mt-2 text-xs text-accent" role="alert">
+            <p className={cn("mt-2 text-xs", light ? "text-danger" : "text-accent")} role="alert">
               {message}
             </p>
           )}
-          <p className="mt-2 text-xs text-white/50">
+          <p className={cn("mt-2 text-xs", light ? "text-ink-soft" : "text-white/50")}>
             We&apos;ll only email what&apos;s useful. Unsubscribe anytime.
           </p>
         </form>

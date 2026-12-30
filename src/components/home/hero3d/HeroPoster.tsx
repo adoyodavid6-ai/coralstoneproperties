@@ -71,7 +71,7 @@ export function HeroPoster({ className }: { className?: string }) {
       viewBox="0 0 420 380"
       className={className}
       role="img"
-      aria-label="Illustration of a modern verified property"
+      aria-label="Illustration of a modern property"
     >
       {/* Ground glow (light pools beneath the building on the dark site) */}
       <ellipse cx="210" cy="322" rx="150" ry="30" fill={EDGE} opacity="0.08" />

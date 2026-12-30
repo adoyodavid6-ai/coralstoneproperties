@@ -23,9 +23,9 @@ const en: Dict = {
   "nav.signin": "Sign in",
 
   "hero.eyebrow": "East Africa's trust-first property portal",
-  "hero.title": "Every listing verified. So you never chase a ghost again.",
+  "hero.title": "Every listing reviewed before it goes live.",
   "hero.subtitle":
-    "We check the agent, the agency, the listing and — for land — the title, before it reaches you. Search with confidence across Kenya — sales, rentals, land, commercial and off-plan.",
+    "Our team reviews every listing before it goes live, and badges show which extra checks were done. Search with confidence across Kenya — sales, rentals, land, commercial and off-plan.",
   "hero.searchPlaceholder": "Try “3 bed in Kilimani” or “land near Nairobi”",
   "hero.search": "Search",
 
@@ -37,7 +37,6 @@ const en: Dict = {
   "search.sort.priceAsc": "Price: low to high",
   "search.sort.priceDesc": "Price: high to low",
   "search.sort.newest": "Newest",
-  "search.sort.mostViewed": "Most viewed",
   "search.verifiedOnly": "Verified only",
   "search.clear": "Clear all",
   "search.empty.title": "No properties match those filters",
@@ -64,9 +63,8 @@ const en: Dict = {
   "pdp.report": "Report this listing",
   "pdp.aiNote": "AI-assisted, human-approved",
   "pdp.daysOnMarket": "days on market",
-  "pdp.views": "views",
 
-  "footer.tagline": "Verification is the moat — not a footnote.",
+  "footer.tagline": "We check before you pay.",
   "footer.rights": "All rights reserved.",
 
   "common.beds": "beds",
@@ -87,9 +85,9 @@ const sw: Dict = {
   "nav.signin": "Ingia",
 
   "hero.eyebrow": "Lango la mali linaloaminika zaidi Afrika Mashariki",
-  "hero.title": "Kila tangazo limehakikiwa. Usifukuzie tangazo la uongo tena.",
+  "hero.title": "Kila tangazo hukaguliwa kabla ya kuchapishwa.",
   "hero.subtitle":
-    "Tunamhakiki wakala, kampuni, tangazo na — kwa ardhi — hati, kabla halijakufikia. Tafuta kwa uhakika kote Kenya: mauzo, kodi, ardhi, biashara na ujenzi mpya.",
+    "Timu yetu hukagua kila tangazo kabla ya kuchapishwa, na beji huonyesha ukaguzi wa ziada uliofanywa. Tafuta kwa uhakika kote Kenya: mauzo, kodi, ardhi, biashara na ujenzi mpya.",
   "hero.searchPlaceholder": "Jaribu “vyumba 3 Kilimani” au “ardhi karibu na Nairobi”",
   "hero.search": "Tafuta",
 
@@ -101,7 +99,6 @@ const sw: Dict = {
   "search.sort.priceAsc": "Bei: chini kwenda juu",
   "search.sort.priceDesc": "Bei: juu kwenda chini",
   "search.sort.newest": "Mpya zaidi",
-  "search.sort.mostViewed": "Zilizotazamwa zaidi",
   "search.verifiedOnly": "Zilizohakikiwa pekee",
   "search.clear": "Futa zote",
   "search.empty.title": "Hakuna mali inayolingana na vichujio hivyo",
@@ -128,9 +125,8 @@ const sw: Dict = {
   "pdp.report": "Ripoti tangazo hili",
   "pdp.aiNote": "Imesaidiwa na AI, imeidhinishwa na binadamu",
   "pdp.daysOnMarket": "siku sokoni",
-  "pdp.views": "mionekano",
 
-  "footer.tagline": "Uhakiki ndio ngome — si jambo dogo.",
+  "footer.tagline": "Tunakagua kabla hujalipa.",
   "footer.rights": "Haki zote zimehifadhiwa.",
 
   "common.beds": "vyumba",
