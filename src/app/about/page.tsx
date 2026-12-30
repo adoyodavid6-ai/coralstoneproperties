@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { LEGAL } from "@/lib/legal";
 import { LegalRow } from "@/components/ui/LegalRow";
-import { CheckShield, Users, Globe, Trend, Sparkle } from "@/components/ui/icons";
+import { CheckShield, Users, Globe, Trend } from "@/components/ui/icons";
 
-export const metadata: Metadata = {
-  title: "About CoralStones Properties Listings",
-  description: "We built CoralStones to end ghost listings and property fraud in East Africa — one reviewed listing at a time.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "About us",
+  description:
+    "CoralStones Properties was built to end ghost listings and property fraud in East Africa, with a person reviewing every listing before it goes live.",
+  path: "/about",
+});
 
 const VALUES = [
   {
@@ -62,7 +65,7 @@ export default function AboutPage() {
               deposits and disappear. Forged title deeds transfer land that was never for sale.
             </p>
             <p>
-              CoralStones Properties Listings was created with one goal: make trustworthy
+              CoralStones Properties was created with one goal: make trustworthy
               property listings the norm — not the exception. Our team reviews every listing before it
               goes live, and listers can order deeper checks on the listing, the agent and the title.
             </p>

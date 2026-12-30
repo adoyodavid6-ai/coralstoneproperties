@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import type { ComponentType } from "react";
 import Link from "next/link";
 import { PropertyCard } from "@/components/ui/PropertyCard";
@@ -60,6 +62,16 @@ const CATEGORIES: {
     Icon: Cube,
   },
 ];
+
+export const metadata: Metadata = {
+  ...pageMeta({
+    title: "Property for sale and rent in Kenya | CoralStones Properties",
+    description:
+      "Houses, apartments, land, off-plan homes, short stays and venues in Kenya. Our team reviews every listing before it goes live.",
+    path: "/",
+  }),
+  title: { absolute: "Property for sale and rent in Kenya | CoralStones Properties" },
+};
 
 export default async function HomePage() {
   // Fill a 4×4 showcase (16): boosted/featured listings first, then top up with

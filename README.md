@@ -1,4 +1,4 @@
-# CoralStones Properties Listings
+# CoralStones Properties
 
 > Kenya's **trust-first** property portal. Every listing gets a free human review before it
 > goes live, and paid checks add verified badges.

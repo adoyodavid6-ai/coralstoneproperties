@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { privateMeta } from "@/lib/seo";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/dal";
 import { AuthForm } from "@/components/account/AuthForm";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Create account" };
+export const metadata: Metadata = privateMeta("Create account");
 
 function safeNext(v: string | string[] | undefined): string {
   const n = Array.isArray(v) ? v[0] : v;

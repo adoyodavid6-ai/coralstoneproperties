@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { privateMeta } from "@/lib/seo";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/dal";
@@ -8,7 +9,7 @@ import { FileText, Download, LogOut, User, Check, Clock, Close } from "@/compone
 import { cn } from "@/lib/cn";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "My account" };
+export const metadata: Metadata = privateMeta("My account");
 
 const STATUS_META: Record<
   BuyerDoc["status"],

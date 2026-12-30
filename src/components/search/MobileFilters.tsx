@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useDialog } from "@/lib/useDialog";
 import { FilterPanel } from "./FilterPanel";
 import { Sliders, Close } from "@/components/ui/icons";
 import type { CountryOption } from "@/lib/search";
@@ -11,6 +12,8 @@ export function MobileFilters({
   locations: CountryOption[];
 }) {
   const [open, setOpen] = useState(false);
+  const dialog = useRef<HTMLDivElement>(null);
+  useDialog(dialog, open, () => setOpen(false));
 
   return (
     <div className="lg:hidden">
@@ -23,7 +26,7 @@ export function MobileFilters({
       </button>
 
       {open && (
-        <div className="fixed inset-0 z-50 flex" role="dialog" aria-modal="true">
+        <div className="fixed inset-0 z-50 flex" ref={dialog} role="dialog" aria-modal="true" aria-label="Filters">
           <button
             aria-label="Close filters"
             onClick={() => setOpen(false)}

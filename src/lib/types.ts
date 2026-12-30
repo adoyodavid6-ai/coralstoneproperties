@@ -112,6 +112,8 @@ export interface Property {
   amenities: string[];
   lifestyle: string[]; // accessibility / lifestyle filters
   images: string[];
+  /** Alt text, in the same order as `images`. */
+  imageAlts?: string[];
   hasVideo?: boolean;
   has3dTour?: boolean;
   hasDrone?: boolean;
@@ -130,6 +132,8 @@ export interface Property {
   area_guide: AreaGuide;
 
   listedOn: string; // ISO date
+  /** When the listing record last changed. */
+  updatedOn?: string;
 
   /** Off-plan only. */
   completionPercent?: number;

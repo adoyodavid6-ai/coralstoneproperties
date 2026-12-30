@@ -7,10 +7,11 @@
  * isn't signed in, we route them to sign-in with a `next` back to this page.
  */
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Property } from "@/lib/types";
 import { messageHost } from "@/lib/messaging/actions";
+import { useDialog } from "@/lib/useDialog";
 import { Close, CheckShield } from "@/components/ui/icons";
 
 export function MessageHostModal({
@@ -23,6 +24,8 @@ export function MessageHostModal({
 }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const dialog = useRef<HTMLDivElement>(null);
+  useDialog(dialog, open, () => setOpen(false));
   const [body, setBody] = useState(
     `Hi, I'm interested in "${property.title}". Is it still available?`,
   );
@@ -64,8 +67,10 @@ export function MessageHostModal({
       {open && (
         <div
           className="fixed inset-0 z-50 grid place-items-center bg-primary/50 p-4 backdrop-blur-sm"
+          ref={dialog}
           role="dialog"
           aria-modal="true"
+          aria-label="Message the host"
           onClick={() => setOpen(false)}
         >
           <div
@@ -111,6 +116,7 @@ export function MessageHostModal({
               <form className="mt-4 space-y-3" onSubmit={submit}>
                 <textarea
                   rows={4}
+                  aria-label="Your message"
                   value={body}
                   onChange={(e) => setBody(e.target.value)}
                   className="w-full rounded-lg border border-line-strong bg-surface px-3.5 py-2.5 text-sm focus:border-accent focus:outline-none"

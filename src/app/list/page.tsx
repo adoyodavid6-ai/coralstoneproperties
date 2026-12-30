@@ -96,6 +96,7 @@ function PillRadio<T extends string>({
         <button
           key={o.value}
           type="button"
+          aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
           className={cn(
             "flex flex-col items-start rounded-xl border px-4 py-3 text-left text-sm transition-all",
@@ -114,18 +115,33 @@ function PillRadio<T extends string>({
 }
 
 function Field({
-  label, hint, children,
+  label, hint, group, children,
 }: {
-  label: string; hint?: string; children: React.ReactNode;
+  label: string; hint?: string;
+  /** Set when the field holds several controls, such as a row of choices. */
+  group?: boolean;
+  children: React.ReactNode;
 }) {
+  const text = (
+    <>
+      {label}
+      {hint && <span className="ml-1.5 text-xs font-normal text-ink-soft">{hint}</span>}
+    </>
+  );
+  const textCls = "mb-1.5 block text-sm font-semibold text-primary";
+  if (group) {
+    return (
+      <fieldset>
+        <legend className={textCls}>{text}</legend>
+        {children}
+      </fieldset>
+    );
+  }
   return (
-    <div>
-      <label className="mb-1.5 block text-sm font-semibold text-primary">
-        {label}
-        {hint && <span className="ml-1.5 text-xs font-normal text-ink-soft">{hint}</span>}
-      </label>
+    <label className="block">
+      <span className={textCls}>{text}</span>
       {children}
-    </div>
+    </label>
   );
 }
 
@@ -245,7 +261,7 @@ export default function ListPropertyPage() {
     <>
       {/* ── Hero ──────────────────────────────────────────────────────────── */}
       <section className="bg-surface-dark px-6 py-14 text-center">
-        <p className="eyebrow text-white/75">CoralStones Properties Listings</p>
+        <p className="eyebrow text-white/75">CoralStones Properties</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold text-white sm:text-5xl">
           List on East Africa&apos;s<br />
           <span className="text-rose">trust-first</span> platform
@@ -284,7 +300,7 @@ export default function ListPropertyPage() {
           {/* ── Step 1: Listing type ─────────────────────────────────────── */}
           {step === 1 && (
             <div className="space-y-8">
-              <Field label="What is the purpose of this listing?">
+              <Field group label="What is the purpose of this listing?">
                 <PillRadio
                   options={INTENTS}
                   value={data.intent}
@@ -293,7 +309,7 @@ export default function ListPropertyPage() {
                 />
               </Field>
 
-              <Field label="Property type">
+              <Field group label="Property type">
                 <PillRadio
                   options={TYPES}
                   value={data.propertyType}
@@ -302,13 +318,14 @@ export default function ListPropertyPage() {
                 />
               </Field>
 
-              <Field label="Country">
+              <Field group label="Country">
                 <div className="mt-2 grid gap-3 sm:grid-cols-2">
                   {COUNTRIES.map((c) => (
                     <button
                       key={c.value}
                       type="button"
                       disabled={c.comingSoon}
+                      aria-pressed={data.country === c.value}
                       onClick={() => set("country", c.value)}
                       title={c.comingSoon ? "Coming soon" : undefined}
                       className={cn(
@@ -361,9 +378,10 @@ export default function ListPropertyPage() {
                   />
                 </Field>
 
-                <Field label="Price" hint="asking price">
+                <Field group label="Price" hint="asking price">
                   <div className="flex gap-2">
                     <select
+                      aria-label="Currency"
                       // Strip w-full from inputCls — cn() can't merge, so w-full
                       // would otherwise override the fixed width and hog the row.
                       className={cn(inputCls.replace("w-full", "w-20"), "shrink-0 px-2")}
@@ -374,6 +392,8 @@ export default function ListPropertyPage() {
                     </select>
                     <input
                       className={cn(inputCls, "flex-1")}
+                      aria-label="Price"
+                      inputMode="numeric"
                       placeholder={data.intent === "short_let" ? "per night" : "0"}
                       value={data.price}
                       onChange={(e) => set("price", e.target.value)}
@@ -471,7 +491,7 @@ export default function ListPropertyPage() {
               <div className="space-y-5">
                 <h3 className="font-serif text-lg font-semibold text-primary">Your details</h3>
 
-                <Field label="You are listing as">
+                <Field group label="You are listing as">
                   <PillRadio
                     options={OWNER_TYPES}
                     value={data.ownerType}
@@ -526,6 +546,7 @@ export default function ListPropertyPage() {
                     <button
                       key={t.value}
                       type="button"
+                      aria-pressed={data.verifTier === t.value}
                       onClick={() => set("verifTier", t.value)}
                       className={cn(
                         "relative flex flex-col rounded-xl border p-4 text-left transition-all",
@@ -619,7 +640,7 @@ export default function ListPropertyPage() {
           />
 
           {step === 4 && error && (
-            <p className="mt-4 rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger">
+            <p role="alert" className="mt-4 rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger">
               {error}
             </p>
           )}

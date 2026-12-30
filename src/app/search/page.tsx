@@ -20,6 +20,7 @@ import { getActiveListings } from "@/lib/data/listings";
 import { NoResults } from "@/components/search/NoResults";
 import type { ListingIntent } from "@/lib/types";
 import { cn } from "@/lib/cn";
+import { pageMeta, searchCanonical } from "@/lib/seo";
 
 // Kenya is live; the rest are on the roadmap (see src/lib/countries.ts).
 const SALE_COUNTRIES = [
@@ -30,9 +31,31 @@ const SALE_COUNTRIES = [
   { label: "Rwanda", country: "Rwanda", flag: "🇷🇼", comingSoon: true },
 ];
 
-export const metadata: Metadata = {
-  title: "Search properties",
-};
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}): Promise<Metadata> {
+  const sp = await searchParams;
+  const filters = parseFilters(sp);
+  const heading = describeFilters(filters);
+  const title = heading ? `${heading} in Kenya` : "Search property in Kenya";
+  const canonical = searchCanonical(sp);
+  // An empty category has nothing to index yet. It opens up with its first listing.
+  const empty =
+    canonical !== null &&
+    canonical !== "/search" &&
+    searchProperties(filters, await getActiveListings()).length === 0;
+  if (canonical === null || empty) {
+    return { title, robots: { index: false, follow: true } };
+  }
+  const page = new URLSearchParams(canonical.split("?")[1]).get("page");
+  return pageMeta({
+    title: page ? `${title}, page ${page}` : title,
+    description: `${heading ?? "Houses, apartments, land and more"} in Kenya, each reviewed by our team before it goes live. Filter by area, price and bedrooms.${page ? ` Page ${page}.` : ""}`,
+    path: canonical,
+  });
+}
 
 export default async function SearchPage({
   searchParams,

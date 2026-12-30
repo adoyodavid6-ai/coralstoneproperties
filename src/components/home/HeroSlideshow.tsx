@@ -9,9 +9,9 @@ import { useMotion } from "@/lib/motion/MotionProvider";
  * property photos. Replaces the old single looping video.
  *
  * - All frames live in `/media/hero/hero-NN.webp` (1920-wide, ~200-400KB each).
- * - The first frame paints instantly (SSR + priority); the rest of the stack
- *   only mounts after the browser is idle, so the crossfade never competes
- *   with the critical first paint.
+ * - The first frame paints instantly (SSR + priority). Each later frame is
+ *   fetched only while the one before it is showing, so a short visit never
+ *   downloads all twelve.
  * - Reduced-motion / data-saver visitors get the first frame as a static still.
  */
 const COUNT = 12;
@@ -28,6 +28,8 @@ export function HeroSlideshow({ className = "" }: { className?: string }) {
   const { tier } = useMotion();
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState(0);
+  // How many frames have been asked for so far: the current one plus the next.
+  const [loaded, setLoaded] = useState(1);
 
   // Defer the full image stack until idle — first paint only waits on frame 1.
   useEffect(() => {
@@ -47,7 +49,11 @@ export function HeroSlideshow({ className = "" }: { className?: string }) {
   // Advance to the next photo on an interval once the stack is mounted.
   useEffect(() => {
     if (!ready || tier === "off") return;
-    const id = setInterval(() => setActive((i) => (i + 1) % COUNT), HOLD_MS);
+    const id = setInterval(() => {
+      if (document.hidden) return;
+      setActive((i) => (i + 1) % COUNT);
+      setLoaded((n) => Math.min(COUNT, n + 1));
+    }, HOLD_MS);
     return () => clearInterval(id);
   }, [ready, tier]);
 
@@ -68,7 +74,7 @@ export function HeroSlideshow({ className = "" }: { className?: string }) {
 
   return (
     <div aria-hidden className="relative h-full w-full">
-      {IMAGES.map((src, i) => (
+      {IMAGES.slice(0, loaded + 1).map((src, i) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           key={src}
@@ -76,7 +82,6 @@ export function HeroSlideshow({ className = "" }: { className?: string }) {
           alt=""
           className={`absolute inset-0 h-full w-full object-cover transition-opacity ease-in-out ${className}`}
           style={{ opacity: i === active ? 1 : 0, transitionDuration: `${FADE_MS}ms` }}
-          loading={i === 0 ? "eager" : "lazy"}
           fetchPriority={i === 0 ? "high" : "low"}
         />
       ))}

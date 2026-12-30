@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Property } from "@/lib/types";
 import { sendPropertyEnquiry } from "@/lib/leads/actions";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { useDialog } from "@/lib/useDialog";
 import { convertBetween, formatMoney, resolveCurrency } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { Price } from "@/components/ui/Price";
@@ -160,6 +161,8 @@ function ActionModal({
   onClose: () => void;
 }) {
   const copy = ACTION_COPY[action];
+  const dialog = useRef<HTMLDivElement>(null);
+  useDialog(dialog, true, onClose);
   const [form, setForm] = useState({ name: "", phone: "", offer: "", message: "" });
   const [company, setCompany] = useState(""); // honeypot
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -213,8 +216,10 @@ function ActionModal({
   return (
     <div
       className="fixed inset-0 z-50 grid place-items-center bg-primary/50 p-4 backdrop-blur-sm"
+      ref={dialog}
       role="dialog"
       aria-modal="true"
+      aria-label={copy.title}
       onClick={onClose}
     >
       <div
@@ -250,6 +255,8 @@ function ActionModal({
           <form className="mt-4 space-y-3" onSubmit={submit}>
             <input
               required
+              aria-label="Your name"
+              autoComplete="name"
               placeholder="Your name"
               value={form.name}
               onChange={(e) => set("name", e.target.value)}
@@ -258,6 +265,8 @@ function ActionModal({
             <input
               required
               type="tel"
+              aria-label="Phone number"
+              autoComplete="tel"
               placeholder="Phone (with country code)"
               value={form.phone}
               onChange={(e) => set("phone", e.target.value)}
@@ -267,6 +276,7 @@ function ActionModal({
               <input
                 type="text"
                 inputMode="numeric"
+                aria-label="Your offer amount"
                 placeholder="Your offer amount"
                 value={form.offer}
                 onChange={(e) => set("offer", e.target.value)}
@@ -275,6 +285,7 @@ function ActionModal({
             )}
             <textarea
               rows={3}
+              aria-label="Message (optional)"
               placeholder="Message (optional)"
               value={form.message}
               onChange={(e) => set("message", e.target.value)}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PropertyCard } from "@/components/ui/PropertyCard";
 import { LaunchState } from "@/components/ui/LaunchState";
@@ -9,11 +10,12 @@ import type { Agent, Property } from "@/lib/types";
 import { Trend, CheckShield, Calendar, Search as SearchIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 
-export const metadata: Metadata = {
-  title: "Developer projects",
+export const metadata: Metadata = pageMeta({
+  title: "Developer projects in Kenya",
   description:
-    "Ongoing developments marketed by CoralStones — buy or rent in new projects, from off-plan launches to ready-to-move-in homes.",
-};
+    "New developments marketed by CoralStones Properties. Buy or rent in new projects, from off-plan launches to ready-to-move-in homes.",
+  path: "/projects",
+});
 
 /** A listing belongs to a developer project when it is off-plan or carries a verified-developer badge. */
 function isProject(p: Property): boolean {

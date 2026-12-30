@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { pageMeta } from "@/lib/seo";
 import { ButtonLink } from "@/components/ui/Button";
-import { CheckShield, Check, Phone, Globe } from "@/components/ui/icons";
+import { CheckShield, Check } from "@/components/ui/icons";
 import { LIVE_COUNTRIES } from "@/lib/countries";
 
-export const metadata: Metadata = {
-  title: "Find a licensed conveyancer — CoralStones",
-  description: "How to find and vet a licensed conveyancer or property lawyer in Kenya — with official regulators to confirm any advocate's licence. More East African markets coming soon.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Find a licensed conveyancer in Kenya",
+  description:
+    "How to find and check a licensed conveyancer or property lawyer in Kenya, with the official regulators that confirm an advocate's licence.",
+  path: "/conveyancers",
+});
 
 // Country-by-country legal guidance. We list the official regulator (where a
 // buyer can independently confirm any advocate's licence) — not named firms.

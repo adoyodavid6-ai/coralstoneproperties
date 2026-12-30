@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
-import { CheckShield, Check, Globe, Phone } from "@/components/ui/icons";
+import { CheckShield, Globe, Phone } from "@/components/ui/icons";
 
-export const metadata: Metadata = {
-  title: "Diaspora hub — CoralStones",
-  description: "Buying property in East Africa from abroad. Your complete guide to remote purchasing, currency, legal process and power of attorney.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Buying property in Kenya from abroad",
+  description:
+    "A guide for the diaspora: buying remotely, currency, the legal process, and how to use a power of attorney.",
+  path: "/diaspora",
+});
 
 const STEPS = [
   { n: "01", title: "Identify the property", detail: "Browse listings on CoralStones. All listings show USD and GBP equivalents in addition to local currency." },

@@ -12,6 +12,8 @@ import { CompareBar } from "@/components/ui/CompareBar";
 import { CookieConsent } from "@/components/layout/CookieConsent";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { SITE_URL } from "@/lib/site";
+import { SHARE_IMAGE, SITE_NAME, organizationJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 // Self-hosted, optimised fonts (no render-blocking <link> to Google).
 // All-sans type system: Poppins carries body AND display; JetBrains Mono for figures.
@@ -20,35 +22,12 @@ const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: "CoralStones Properties Listings — East Africa's trust-first property portal",
-    template: "%s · CoralStones Properties Listings",
-  },
+  // Pages give their own title; the brand is added once, here.
+  title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
   description:
-    "Buy, rent, and invest with confidence across East Africa. Our team reviews every listing on CoralStones Properties Listings before it goes live, and badges show which extra checks were done.",
-  keywords: [
-    "East Africa property",
-    "reviewed listings",
-    "houses for sale Nairobi",
-    "apartments to rent Mombasa",
-    "property for sale Kisumu",
-    "houses for sale Nakuru",
-    "off-plan East Africa",
-  ],
-  openGraph: {
-    title: "CoralStones Properties Listings",
-    description:
-      "East Africa's trust-first property portal. Every listing is reviewed before it goes live — launching in Kenya.",
-    type: "website",
-    siteName: "CoralStones Properties Listings",
-    locale: "en_KE",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "CoralStones Properties Listings",
-    description:
-      "East Africa's trust-first property portal. Every listing is reviewed before it goes live — launching in Kenya.",
-  },
+    "Property for sale and rent in Kenya. Our team reviews every listing before it goes live, and badges show which extra checks were done.",
+  openGraph: { siteName: SITE_NAME, type: "website", locale: "en_KE", images: [SHARE_IMAGE] },
+  twitter: { card: "summary_large_image", images: [SHARE_IMAGE] },
 };
 
 export default async function RootLayout({
@@ -61,6 +40,7 @@ export default async function RootLayout({
       className={`${poppins.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-surface text-ink antialiased">
+        <JsonLd data={organizationJsonLd()} />
         <LocaleProvider>
           <CompareProvider>
             <BookingProvider>

@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { pageMeta } from "@/lib/seo";
 import { CookieSettingsButton } from "@/components/layout/CookieSettings";
 import { LEGAL } from "@/lib/legal";
 import { LegalRow } from "@/components/ui/LegalRow";
 
-export const metadata: Metadata = {
-  title: "Data protection & privacy — CoralStones",
-  description: "How CoralStones collects, stores and protects your personal data.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Data protection",
+  description:
+    "How CoralStones Properties collects, stores and protects your personal data, and how to use your rights under Kenyan law.",
+  path: "/data-protection",
+});
 
 function Section({ title, id, children }: { title: string; id?: string; children: React.ReactNode }) {
   return (

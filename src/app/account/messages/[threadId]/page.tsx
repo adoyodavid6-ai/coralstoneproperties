@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { privateMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/dal";
@@ -6,7 +7,7 @@ import { getThread } from "@/lib/messaging/actions";
 import { ThreadView } from "@/components/messaging/ThreadView";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Conversation" };
+export const metadata: Metadata = privateMeta("Conversation");
 
 export default async function BuyerThreadPage({
   params,

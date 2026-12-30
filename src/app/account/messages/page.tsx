@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { privateMeta } from "@/lib/seo";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/dal";
 import { listThreadsForBuyer } from "@/lib/messaging/actions";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Messages" };
+export const metadata: Metadata = privateMeta("Messages");
 
 const fmt = (iso: string) =>
   new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });

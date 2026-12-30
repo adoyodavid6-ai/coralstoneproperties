@@ -1,4 +1,4 @@
-import { SHOW_REAL_MEDIA } from "@/lib/media";
+import { isRealPhoto } from "@/lib/media";
 import { SmartImage } from "./SmartImage";
 import { cn } from "@/lib/cn";
 
@@ -14,7 +14,7 @@ function initials(name: string): string {
 
 /**
  * Fills its (relatively positioned, usually round) parent. Renders the real
- * headshot when real media is on, otherwise a branded initials monogram — so
+ * headshot when there is one, otherwise a branded initials monogram — so
  * agent cards never show a stock/placeholder photo.
  */
 export function Avatar({
@@ -28,7 +28,7 @@ export function Avatar({
   sizes?: string;
   className?: string;
 }) {
-  if (SHOW_REAL_MEDIA && src) {
+  if (isRealPhoto(src)) {
     return <SmartImage src={src} alt={name} sizes={sizes} />;
   }
   return (

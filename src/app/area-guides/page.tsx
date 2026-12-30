@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { Chevron, Pin } from "@/components/ui/icons";
 import { LIVE_COUNTRIES } from "@/lib/countries";
 
-export const metadata: Metadata = {
-  title: "Area guides — CoralStones",
-  description: "Neighbourhood guides for Kenya's top property markets — Nairobi, Mombasa, Kisumu and more.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Area guides for Kenya",
+  description:
+    "Neighbourhood guides for Kenya's property markets, including Nairobi, Mombasa and Kisumu: what each area is like and what you can find there.",
+  path: "/area-guides",
+});
 
 const AREAS = [
   {

@@ -65,7 +65,11 @@ function num(v: unknown): number | undefined {
 /** Map a joined DB row into the camelCase `Property` shape the UI consumes. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function mapRow(r: Record<string, any>, records: PublicVerificationRecord[]): Property {
-  const images = arr<string>(r.images);
+  // Each photo is a plain URL, or { url, alt } when it came through the listing form.
+  const photos = arr<string | { url?: string; alt?: string }>(r.images)
+    .map((x) => (typeof x === "string" ? { url: x, alt: "" } : { url: x?.url ?? "", alt: x?.alt ?? "" }))
+    .filter((x) => x.url);
+  const images = photos.map((x) => x.url);
   const agent = mapAgent(r.agent, records);
   const { reviewedOn, badges } = listingVerification({ id: r.id, photoCount: images.length }, records);
   return {
@@ -99,6 +103,7 @@ function mapRow(r: Record<string, any>, records: PublicVerificationRecord[]): Pr
     amenities: arr(r.amenities),
     lifestyle: arr(r.lifestyle),
     images,
+    imageAlts: photos.map((x) => x.alt),
     hasVideo: r.has_video ?? undefined,
     has3dTour: r.has_3d_tour ?? undefined,
     hasDrone: r.has_drone ?? undefined,
@@ -110,6 +115,7 @@ function mapRow(r: Record<string, any>, records: PublicVerificationRecord[]): Pr
     agent,
     area_guide: (r.area_guide as AreaGuide) ?? fallbackAreaGuide(r),
     listedOn: r.listed_on,
+    updatedOn: r.updated_at ?? undefined,
     completionPercent: r.completion_percent ?? undefined,
     handoverDate: r.handover_date ?? undefined,
   };

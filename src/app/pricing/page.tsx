@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { ButtonLink } from "@/components/ui/Button";
 import { VerifiedBadge } from "@/components/ui/VerifiedBadge";
 import { Check, Trend, Globe, Sparkle } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 import type { VerificationKind } from "@/lib/types";
 
-export const metadata: Metadata = {
-  title: "Pricing — CoralStones Properties",
+export const metadata: Metadata = pageMeta({
+  title: "Pricing",
   description:
-    "Simple, honest pricing. Free to list and free to search — pay only for extra visibility, verification, or when a sale completes.",
-};
+    "Free to list and free to search. Pay only for extra visibility, for verification checks, or when a sale completes.",
+  path: "/pricing",
+});
 
 // ── Listing tiers (property owners) ──────────────────────────────────────────
 const BOOST_TIERS = [

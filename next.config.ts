@@ -2,13 +2,18 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    // Listing + agent photos are served from Unsplash for the demo; route them
-    // through the Next image optimizer (resizing, WebP, caching) instead of hot-linking.
+    // Photos go through the Next image optimiser (resizing, WebP, caching).
+    // Listing photos come from this project's own Supabase storage.
     remotePatterns: [
       {
         protocol: "https",
         hostname: "images.unsplash.com",
         pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "*.supabase.co",
+        pathname: "/storage/v1/object/public/**",
       },
     ],
   },

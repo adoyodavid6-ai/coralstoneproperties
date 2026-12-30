@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { privateMeta } from "@/lib/seo";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/dal";
 import { AuthForm } from "@/components/account/AuthForm";
 import { ResendConfirmation } from "@/components/account/ResendConfirmation";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Sign in" };
+export const metadata: Metadata = privateMeta("Sign in");
 
 function safeNext(v: string | string[] | undefined): string {
   const n = Array.isArray(v) ? v[0] : v;
@@ -33,8 +34,7 @@ export default async function SignInPage({
         </p>
         {confirmFailed && (
           <p className="mb-5 rounded-lg bg-warning-soft px-3 py-2 text-sm text-warning">
-            That confirmation link has expired or was already used. Please sign in — or create your
-            account again to get a fresh link.
+            That link has expired or was already used. Sign in, or ask for a new link below.
           </p>
         )}
         <AuthForm mode="sign-in" next={target} />

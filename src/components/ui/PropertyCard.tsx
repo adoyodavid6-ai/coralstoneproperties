@@ -8,7 +8,7 @@ import { CompareButton } from "./CompareButton";
 import { VerifiedBadge } from "./VerifiedBadge";
 import { Price } from "./Price";
 import { Bed, Bath, Area, Pin, Camera, Users } from "./icons";
-import { SHOW_REAL_MEDIA } from "@/lib/media";
+import { listingPhotos } from "@/lib/media";
 import { cn } from "@/lib/cn";
 
 function Stat({
@@ -42,6 +42,8 @@ export function PropertyCard({
     property.verified.filter((v) => v.kind === k),
   );
 
+  const photos = listingPhotos(property);
+
   return (
     <article className="group card-underlay relative z-0 flex flex-col rounded-xl border border-line bg-surface-raised shadow-card transition-shadow hover:z-[30] hover:shadow-float">
       <Link
@@ -51,8 +53,8 @@ export function PropertyCard({
       >
         <div className="h-full w-full transition-transform duration-500 group-hover:scale-[1.03]">
           <SmartImage
-            src={property.images[0]}
-            alt={property.title}
+            src={photos[0]?.src}
+            alt={photos[0]?.alt ?? property.title}
             priority={priority}
             placeholderLabel="Photo coming soon"
           />
@@ -90,11 +92,11 @@ export function PropertyCard({
           <span className="rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-primary backdrop-blur">
             {INTENT_LABEL[property.intent]} · {TYPE_LABEL[property.type]}
           </span>
-          {SHOW_REAL_MEDIA && (
+          {photos.length > 0 && (
             <div className="flex items-center gap-2 text-white">
               <span className="inline-flex items-center gap-1 text-[11px]">
                 <Camera className="h-3.5 w-3.5" />
-                {property.images.length}
+                {photos.length}
               </span>
             </div>
           )}

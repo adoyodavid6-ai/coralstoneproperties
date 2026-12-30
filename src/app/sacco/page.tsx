@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
-import { Users, Check, Trend, CheckShield } from "@/components/ui/icons";
+import { Check, CheckShield } from "@/components/ui/icons";
 
-export const metadata: Metadata = {
-  title: "SACCO & group-buying — CoralStones",
-  description: "How SACCOs and cooperative group-buying unlock property ownership in East Africa — and how CoralStones facilitates it.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "SACCO and group property buying",
+  description:
+    "How SACCOs and co-operative group buying can open up property ownership in Kenya, and how CoralStones Properties helps.",
+  path: "/sacco",
+});
 
 const HOW_IT_WORKS = [
   { n: "01", title: "Form or join a group", detail: "A SACCO, chama or informal cooperative of 5–50+ members agrees on a target property type and budget. Groups can be colleagues, church members, family, alumni — any trusted network." },

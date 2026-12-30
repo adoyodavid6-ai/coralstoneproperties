@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { pageMeta } from "@/lib/seo";
 import { ButtonLink } from "@/components/ui/Button";
 import { CheckShield, Flag, Check } from "@/components/ui/icons";
 
-export const metadata: Metadata = {
-  title: "Anti-fraud policy — CoralStones",
-  description: "How CoralStones prevents property fraud and what to do if you encounter suspicious activity.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Anti-fraud policy",
+  description:
+    "How we work to prevent property fraud in Kenya, the warning signs to look for, and what to do if a listing or agent seems suspicious.",
+  path: "/anti-fraud",
+});
 
 const SCAMS = [
   {

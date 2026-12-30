@@ -152,6 +152,57 @@ export async function resendConfirmationAction(
   };
 }
 
+const RESET_SENT =
+  "If that email has an account, a link to set a new password is on its way. It can take a few minutes.";
+
+/** Email a password-reset link. Never says whether the account exists. */
+export async function requestPasswordResetAction(
+  _prev: AuthState,
+  formData: FormData,
+): Promise<AuthState> {
+  const email = clean(formData.get("email"), 200).toLowerCase();
+  if (!isEmail(email)) return { error: "Please enter a valid email address." };
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return { error: UNAVAILABLE };
+
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${SITE_URL}/account/callback?next=${encodeURIComponent("/account/reset-password")}`,
+  });
+  if (error) {
+    console.error("[auth] password reset email failed:", error.message);
+    return { error: "We couldn't send the email just now. Please wait a minute and try again." };
+  }
+  return { ok: true, message: RESET_SENT };
+}
+
+/** Set a new password. The emailed link has already signed the person in. */
+export async function updatePasswordAction(
+  _prev: AuthState,
+  formData: FormData,
+): Promise<AuthState> {
+  const password = clean(formData.get("password"), 200);
+  if (password.length < 8) return { error: "Password must be at least 8 characters." };
+  if (password !== clean(formData.get("confirmPassword"), 200)) return { error: "Passwords don't match." };
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return { error: UNAVAILABLE };
+
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return { error: "This link has expired. Please ask for a new one." };
+
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) {
+    return {
+      error: /different|same/i.test(error.message)
+        ? "Please choose a password you haven't used before."
+        : "We couldn't change your password. Please ask for a new link and try again.",
+    };
+  }
+  revalidatePath("/", "layout");
+  redirect("/account");
+}
+
 export async function signOutAction(): Promise<void> {
   const supabase = await createSupabaseServerClient();
   if (supabase) await supabase.auth.signOut();

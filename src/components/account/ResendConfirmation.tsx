@@ -22,6 +22,7 @@ export function ResendConfirmation({ next }: { next: string }) {
           type="email"
           required
           autoComplete="email"
+          aria-label="Email address"
           placeholder="you@example.com"
           className={inputClass}
         />

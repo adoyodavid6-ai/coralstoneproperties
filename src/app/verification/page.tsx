@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { CheckShield, Check } from "@/components/ui/icons";
 
-export const metadata: Metadata = {
-  title: "How verification works — CoralStones",
-  description: "Every listing on CoralStones gets a free human review before it goes live. Paid checks add verified badges.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "How listing verification works",
+  description:
+    "Every listing gets a free human review before it goes live. See what we check, and what each paid check adds: listing, agent and title badges.",
+  path: "/verification",
+});
 
 const STAGES = [
   {
