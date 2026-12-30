@@ -79,7 +79,9 @@ export function landingSummary({ listings, type }: Landing): string {
 }
 
 /** Which guides help someone looking at this kind of property. */
-export function landingGuides({ intent }: Landing): string[] {
+export function landingGuides({ intent, type }: Landing): string[] {
+  if (type === "off_plan" && intent === "sale")
+    return ["buying-off-plan-property-in-kenya", "title-deed-search-kenya", "cost-of-buying-property-in-kenya"];
   return intent === "sale"
     ? ["how-to-buy-property-in-kenya", "title-deed-search-kenya", "cost-of-buying-property-in-kenya"]
     : [];

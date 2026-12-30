@@ -149,7 +149,7 @@ export function FilterPanel({
           }}
           className={selectClass}
         >
-          <option value="">All East Africa</option>
+          <option value="">All countries</option>
           {locations.map((l) => (
             <option key={l.country} value={l.country}>{l.country}</option>
           ))}

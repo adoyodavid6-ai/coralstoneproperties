@@ -7,7 +7,7 @@ import { CheckShield, Globe, Phone } from "@/components/ui/icons";
 export const metadata: Metadata = pageMeta({
   title: "Buying property in Kenya from abroad",
   description:
-    "A guide for the diaspora: buying remotely, currency, the legal process, and how to use a power of attorney.",
+    "How to buy a home, land or an off-plan unit in Kenya while living abroad: ownership rules, power of attorney, checks and paying safely.",
   path: "/diaspora",
 });
 
@@ -16,8 +16,8 @@ const STEPS = [
   { n: "02", title: "Appoint a local representative", detail: "Grant Power of Attorney (POA) to a trusted person or your conveyancer in-country. They can attend viewings, sign documents and lodge title transfers on your behalf. Your conveyancer can prepare the POA for you to sign abroad." },
   { n: "03", title: "Conduct due diligence", detail: "Your appointed conveyancer will search the title, confirm ownership and check for encumbrances. CoralStones' paid Full Title verification adds a second check where the lister has ordered it." },
   { n: "04", title: "Transfer funds through official channels", detail: "Use your bank's international wire transfer or a regulated FX provider (not informal channels). Retain proof of transfer — it is required for future title resales and to prove legitimate acquisition." },
-  { n: "05", title: "Complete the transaction", detail: "Your POA holder signs the sale agreement and lodge the transfer with the Lands Registry. Allow 4–12 weeks depending on the country. Your name appears on the new title deed." },
-  { n: "06", title: "Manage your property remotely", detail: "CoralStones can introduce you to property managers and letting agents in each country for ongoing management, rental income collection and maintenance." },
+  { n: "05", title: "Complete the transaction", detail: "Your POA holder signs the sale agreement and lodges the transfer with the land registry. Your name appears on the new title deed." },
+  { n: "06", title: "Manage your property remotely", detail: "CoralStones can introduce you to property managers and letting agents in Kenya for ongoing management, rental income collection and maintenance." },
 ];
 
 const CURRENCIES = [
@@ -35,8 +35,8 @@ export default function DiasporaPage() {
           Buying property in Kenya from abroad
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/75">
-          Everything you need to buy, invest in, or rent out property across East Africa —
-          without being on the ground.
+          How Kenyans abroad and buyers from other countries can buy, invest in or rent out
+          property in Kenya without being there.
         </p>
       </section>
 
@@ -65,7 +65,7 @@ export default function DiasporaPage() {
           <p className="eyebrow">Currency guide</p>
           <h2 className="mt-3 font-serif text-2xl font-semibold text-primary">What currency do you pay in?</h2>
           <p className="mt-3 text-sm text-ink-soft max-w-2xl">
-            Property prices in East Africa are typically quoted in local currency, but many high-value
+            Property prices in Kenya are usually quoted in shillings, but many high-value
             transactions (especially for foreign buyers) are completed in USD. Always transfer through
             a regulated bank or FX provider — proof of transfer is required for future resales.
           </p>
@@ -99,6 +99,12 @@ export default function DiasporaPage() {
               public or at a Kenyan embassy or high commission, then have it stamped and registered in
               Kenya.{" "}
               <Link href="/guides/power-of-attorney-kenya-property" className="font-semibold text-accent hover:brightness-90">See how to do it, step by step</Link>.
+            </p>
+            <p>
+              <strong className="text-primary">Buying off-plan</strong> means paying before the home is
+              built. No law in Kenya makes a developer keep your deposit in a separate account, so the
+              sale agreement has to protect it.{" "}
+              <Link href="/guides/buying-off-plan-property-in-kenya" className="font-semibold text-accent hover:brightness-90">See what to check first</Link>.
             </p>
             <p>
               <strong className="text-primary">Proof of funds</strong> is required for all property

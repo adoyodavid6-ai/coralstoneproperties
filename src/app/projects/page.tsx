@@ -11,9 +11,9 @@ import { Trend, CheckShield, Calendar, Search as SearchIcon } from "@/components
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = pageMeta({
-  title: "Developer projects in Kenya",
+  title: "New developments and off-plan homes in Kenya",
   description:
-    "New developments marketed by CoralStones Properties. Buy or rent in new projects, from off-plan launches to ready-to-move-in homes.",
+    "Developer projects in Kenya, from off-plan launches to finished homes, open to buyers at home and abroad. Our team reviews every listing.",
   path: "/projects",
 });
 
@@ -56,7 +56,7 @@ const WHY = [
   {
     icon: Trend,
     t: "Staged payment plans",
-    p: "Reserve at launch pricing and pay in instalments tied to construction — ideal for diaspora buyers.",
+    p: "Many developers let you pay in instalments as the building goes up. Check the terms in the sale agreement before you pay.",
   },
 ];
 
@@ -113,12 +113,12 @@ export default async function ProjectsPage({
         <div className="mx-auto max-w-2xl">
           <p className="eyebrow text-white/75">Developer projects</p>
           <h1 className="mt-4 font-serif text-4xl font-semibold text-white sm:text-5xl">
-            {activeDeveloper ? activeDeveloper.name : "Ongoing developments across East Africa"}
+            {activeDeveloper ? activeDeveloper.name : "New developments and off-plan homes in Kenya"}
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-white/75">
             {activeDeveloper
               ? `Every live project from ${activeDeveloper.agency || activeDeveloper.name}.`
-              : "Buy or rent in new developments — from off-plan launches at early-bird prices to completed homes ready to move into."}
+              : "Buy or rent in new developments, from off-plan launches to finished homes, wherever in the world you live."}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <ButtonLink href="#listings" size="lg" variant="coral">
@@ -278,6 +278,12 @@ export default async function ProjectsPage({
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <ButtonLink href="/mortgage" variant="outline">
             Mortgage calculator
+          </ButtonLink>
+          <ButtonLink href="/guides/buying-off-plan-property-in-kenya" variant="outline">
+            How to buy off-plan safely
+          </ButtonLink>
+          <ButtonLink href="/guides/selling-off-plan-in-kenya-developers" variant="outline">
+            Checklist for developers
           </ButtonLink>
           <ButtonLink href="/diaspora" variant="outline">
             Buying from the diaspora

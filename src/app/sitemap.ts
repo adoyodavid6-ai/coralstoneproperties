@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 const STATIC_PATHS: { path: string; priority: number; updated: string }[] = [
   { path: "", priority: 1, updated: "2026-12-31" },
   { path: "/search", priority: 0.9, updated: "2026-12-30" },
-  { path: "/projects", priority: 0.8, updated: "2026-12-30" },
+  { path: "/projects", priority: 0.9, updated: "2026-12-31" },
   { path: "/pricing", priority: 0.8, updated: "2026-12-31" },
   { path: "/premium-marketing", priority: 0.8, updated: "2026-12-30" },
   { path: "/list", priority: 0.8, updated: "2026-12-31" },

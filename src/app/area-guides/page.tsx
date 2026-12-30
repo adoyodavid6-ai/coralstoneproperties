@@ -70,7 +70,7 @@ export default function AreaGuidesPage() {
         <p className="eyebrow text-white/75">Know your market</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold text-white sm:text-5xl">Area guides</h1>
         <p className="mx-auto mt-4 max-w-xl text-base text-white/75">
-          Neighbourhood breakdowns for East Africa&apos;s top property markets —
+          Neighbourhood breakdowns for Kenya&apos;s main property markets —
           vibe, property types and what makes each area tick.
         </p>
       </section>
