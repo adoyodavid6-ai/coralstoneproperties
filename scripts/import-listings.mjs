@@ -139,8 +139,8 @@ function validate(data) {
     if (p.country && !LIVE_COUNTRIES.has(p.country)) {
       warnings.push(`${tag}: country "${p.country}" is not a live market yet — row will import but stay hidden`);
     }
-    if (p.status === "active" && Array.isArray(p.images) && p.images.length === 0) {
-      warnings.push(`${tag}: status "active" with no images — renders with placeholder art until SHOW_REAL_MEDIA is on`);
+    if (p.status === "active" && (p.images?.length ?? 0) < 5) {
+      errors.push(`${tag}: status "active" needs at least 5 photos (has ${p.images?.length ?? 0})`);
     }
     if (p.status === "active") {
       warnings.push(`${tag}: status "active" — this listing goes PUBLIC on import`);

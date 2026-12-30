@@ -200,6 +200,7 @@ export default async function SearchPage({
             <NoResults filters={filters} source={all} hrefWithout={hrefWithout} />
           ) : (
             <SearchViewToggle results={results}>
+              <h2 className="sr-only">Listings</h2>
               <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3" data-animate-group>
                 {pageResults.map((p, i) => (
                   <PropertyCard key={p.id} property={p} priority={i < 3} />

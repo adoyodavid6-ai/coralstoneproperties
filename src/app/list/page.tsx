@@ -3,9 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
-import { CheckShield, Pin, Camera, Phone, Users, Sparkle, Chevron } from "@/components/ui/icons";
+import { CheckShield, Pin, Phone, Users, Sparkle, Chevron } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 import { sendListingLead } from "@/lib/leads/actions";
+import { PhotoUploader, readyPhotos, type FormPhoto } from "@/components/list/PhotoUploader";
+import { MIN_PHOTOS } from "@/lib/listingPhotos/rules";
 import { startVerificationPayment } from "@/lib/payment/actions";
 
 // ── Types ────────────────────────────────────────────────────────────────────
@@ -178,6 +180,10 @@ export default function ListPropertyPage() {
   const [pending, setPending]  = useState(false);
   const [error, setError]      = useState("");
   const [company, setCompany]  = useState(""); // honeypot
+  const [photos, setPhotos]    = useState<FormPhoto[]>([]);
+  const [consent, setConsent]  = useState(false);
+  // Groups this form's photo uploads. Made on first use, so the server and browser agree.
+  const [submission]           = useState(() => (typeof window === "undefined" ? "" : crypto.randomUUID()));
 
   const set = <K extends keyof FormData>(k: K, v: FormData[K]) =>
     setData((d) => ({ ...d, [k]: v }));
@@ -188,7 +194,7 @@ export default function ListPropertyPage() {
     setError("");
 
     // 1) Capture the listing enquiry first — never lost even if payment is abandoned.
-    const res = await sendListingLead({ ...data, company });
+    const res = await sendListingLead({ ...data, photos: readyPhotos(photos), consent, company });
     if (!res.ok) {
       setPending(false);
       setError(res.error ?? "Something went wrong. Please try again.");
@@ -227,8 +233,9 @@ export default function ListPropertyPage() {
   function canAdvance() {
     if (step === 1) return data.intent && data.propertyType && data.country;
     if (step === 2) return data.title && data.city && data.price;
-    if (step === 3) return data.description.length >= 20;
-    if (step === 4) return data.ownerType && data.name && data.email && data.phone;
+    // Wait for photos still on their way, so none is lost.
+    if (step === 3) return data.description.length >= 20 && photos.every((p) => p.path || p.error);
+    if (step === 4) return data.ownerType && data.name && data.email && data.phone && consent;
     return true;
   }
 
@@ -248,6 +255,8 @@ export default function ListPropertyPage() {
         <p className="mt-3 max-w-sm text-ink-soft">
           Our team will review your listing as quickly as we can. Once it passes, it goes
           live across the platform.
+          {readyPhotos(photos).length < MIN_PHOTOS &&
+            ` It needs at least ${MIN_PHOTOS} photos first, so we'll contact you for the rest.`}
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <ButtonLink href="/" variant="coral">Back to home</ButtonLink>
@@ -463,14 +472,7 @@ export default function ListPropertyPage() {
                 </p>
               </Field>
 
-              {/* Online photo upload arrives with the real-listings launch (Stage 6). */}
-              <div className="flex items-start gap-3 rounded-xl border border-line bg-surface px-5 py-4">
-                <Camera className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
-                <p className="text-sm text-ink-soft">
-                  <span className="font-semibold text-primary">Photos come next.</span> After you
-                  submit, our team will contact you to collect them.
-                </p>
-              </div>
+              <PhotoUploader submission={submission} photos={photos} onChange={setPhotos} />
 
               <div className="rounded-xl border border-brand-soft bg-brand-soft/40 px-5 py-4">
                 <p className="flex items-center gap-2 text-sm font-semibold text-primary">
@@ -489,7 +491,7 @@ export default function ListPropertyPage() {
           {step === 4 && (
             <div className="space-y-8">
               <div className="space-y-5">
-                <h3 className="font-serif text-lg font-semibold text-primary">Your details</h3>
+                <h2 className="font-serif text-lg font-semibold text-primary">Your details</h2>
 
                 <Field group label="You are listing as">
                   <PillRadio
@@ -534,7 +536,7 @@ export default function ListPropertyPage() {
               {/* Verification tier */}
               <div className="space-y-4">
                 <div>
-                  <h3 className="font-serif text-lg font-semibold text-primary">Review and verification</h3>
+                  <h2 className="font-serif text-lg font-semibold text-primary">Review and verification</h2>
                   <p className="mt-1 text-sm text-ink-soft">
                     The review is free for every listing. Choose a paid check only if you want a
                     verified badge.
@@ -580,6 +582,21 @@ export default function ListPropertyPage() {
                 </p>
               </div>
             </div>
+          )}
+
+          {step === 4 && (
+            <label className="mt-8 flex items-start gap-3 text-sm text-ink-soft">
+              <input
+                type="checkbox"
+                checked={consent}
+                onChange={(e) => setConsent(e.target.checked)}
+                className="mt-0.5 h-5 w-5 shrink-0 accent-[#a83c16]"
+              />
+              <span>
+                I own this property, or the owner has given me permission to list it. The details and
+                photos are true and mine to use.
+              </span>
+            </label>
           )}
 
           {/* ── Navigation buttons ────────────────────────────────────────── */}
@@ -666,7 +683,7 @@ export default function ListPropertyPage() {
                 icon: <Pin className="h-6 w-6 text-accent" />,
                 step: "01",
                 title: "Submit your listing",
-                body: "Fill in the details and choose the free review or a paid check. We ask for photos afterwards.",
+                body: "Fill in the details, add your photos, and choose the free review or a paid check.",
               },
               {
                 icon: <CheckShield className="h-6 w-6 text-accent" />,
@@ -689,7 +706,7 @@ export default function ListPropertyPage() {
                 </div>
                 <div>
                   <p className="figure text-xs font-semibold text-accent">{s.step}</p>
-                  <h3 className="mt-1 font-semibold text-primary">{s.title}</h3>
+                  <h2 className="mt-1 font-semibold text-primary">{s.title}</h2>
                   <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{s.body}</p>
                 </div>
               </div>

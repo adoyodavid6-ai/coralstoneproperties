@@ -120,7 +120,7 @@ export default function AboutPage() {
               { n: "04", title: "Title verification", body: "For land and high-value sales, we help run a title deed search at the relevant Lands Registry, and disclose any encumbrance, caveat or dispute we find." },
             ].map((step) => (
               <div key={step.n} className="flex gap-5 rounded-xl border border-line bg-surface-raised px-6 py-5">
-                <span className="figure shrink-0 text-2xl font-semibold text-accent/40">{step.n}</span>
+                <span className="figure shrink-0 text-2xl font-semibold text-accent">{step.n}</span>
                 <div>
                   <h3 className="font-semibold text-primary">{step.title}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-ink-soft">{step.body}</p>
@@ -146,11 +146,11 @@ export default function AboutPage() {
             { flag: "🇹🇿", name: "Tanzania", cities: "Dar es Salaam · Zanzibar · Arusha · Mwanza", soon: true },
             { flag: "🇷🇼", name: "Rwanda",   cities: "Kigali · Musanze · Rubavu · Huye", soon: true },
           ].map((c) => (
-            <div key={c.name} className={`rounded-2xl border border-white/10 bg-white/5 px-6 py-5 text-left ${c.soon ? "opacity-50" : ""}`}>
+            <div key={c.name} className={`rounded-2xl border border-white/10 bg-white/5 px-6 py-5 text-left ${c.soon ? "border-dashed" : ""}`}>
               <span className="text-3xl">{c.flag}</span>
               <p className="mt-2 font-semibold text-white">
                 {c.name}
-                {c.soon ? <span className="ml-2 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-white/70">Soon</span> : null}
+                {c.soon ? <span className="ml-2 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-white">Soon</span> : null}
               </p>
               <p className="mt-0.5 text-xs text-white/75">{c.cities}</p>
             </div>

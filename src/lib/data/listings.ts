@@ -14,6 +14,8 @@
 import { cache } from "react";
 import type { Agent, AreaGuide, Property } from "@/lib/types";
 import { getSupabasePublic } from "@/lib/supabase/public";
+import { MIN_PHOTOS } from "@/lib/listingPhotos/rules";
+import { listingPhotos } from "@/lib/media";
 import { isCountryLive } from "@/lib/countries";
 import {
   agentBadges,
@@ -123,7 +125,7 @@ function mapRow(r: Record<string, any>, records: PublicVerificationRecord[]): Pr
 
 /**
  * All publicly-visible listings: active, in a live market, and with a completed
- * basic review on record. The review is what the site promises for every listing,
+ * basic review and at least five real photos. The review is what the site promises for every listing,
  * so a listing without one is withheld, and so is everything if the records
  * can't be read.
  * Reads the DB when
@@ -148,7 +150,7 @@ export const getActiveListings = cache(async (): Promise<Property[]> => {
   const records = (checks.data ?? []) as PublicVerificationRecord[];
   return (data ?? [])
     .map((r) => mapRow(r, records))
-    .filter((p) => p.reviewedOn && isCountryLive(p.country));
+    .filter((p) => p.reviewedOn && listingPhotos(p).length >= MIN_PHOTOS && isCountryLive(p.country));
 });
 
 export async function getListingBySlug(slug: string): Promise<Property | undefined> {

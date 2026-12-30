@@ -84,6 +84,7 @@ export function SearchBar({
         />
         <button
           type="submit"
+          aria-label={t("hero.search")}
           className="inline-flex h-11 items-center gap-2 rounded-full bg-ink-black px-6 text-sm font-medium text-white transition-colors hover:bg-primary-hover"
         >
           <Search className="h-4 w-4 sm:hidden" />

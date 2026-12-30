@@ -20,6 +20,10 @@ const IMAGES = Array.from(
   (_, i) => `/media/hero/hero-${String(i + 1).padStart(2, "0")}.webp`,
 );
 
+/** Phones crop the sides off, so they need a picture about 1.3 screens wide. */
+const srcSetFor = (src: string) => `${src.replace(".webp", "-960.webp")} 960w, ${src} 1920w`;
+const SIZES = "(max-width: 640px) 130vw, 100vw";
+
 // How long each photo holds before flipping, and how long the crossfade runs.
 const HOLD_MS = 5000;
 const FADE_MS = 1200;
@@ -31,18 +35,10 @@ export function HeroSlideshow({ className = "" }: { className?: string }) {
   // How many frames have been asked for so far: the current one plus the next.
   const [loaded, setLoaded] = useState(1);
 
-  // Defer the full image stack until idle — first paint only waits on frame 1.
+  // Leave the connection to the page itself first, then fetch the next frame.
   useEffect(() => {
     if (tier === "off") return;
-    const win = window as typeof window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-    if (win.requestIdleCallback) {
-      const id = win.requestIdleCallback(() => setReady(true), { timeout: 2000 });
-      return () => win.cancelIdleCallback?.(id);
-    }
-    const id = setTimeout(() => setReady(true), 300);
+    const id = setTimeout(() => setReady(true), 2500);
     return () => clearTimeout(id);
   }, [tier]);
 
@@ -63,6 +59,8 @@ export function HeroSlideshow({ className = "" }: { className?: string }) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
+        srcSet={srcSetFor(IMAGES[0])}
+        sizes={SIZES}
         src={IMAGES[0]}
         alt=""
         aria-hidden
@@ -78,6 +76,8 @@ export function HeroSlideshow({ className = "" }: { className?: string }) {
         // eslint-disable-next-line @next/next/no-img-element
         <img
           key={src}
+          srcSet={srcSetFor(src)}
+          sizes={SIZES}
           src={src}
           alt=""
           className={`absolute inset-0 h-full w-full object-cover transition-opacity ease-in-out ${className}`}

@@ -26,6 +26,7 @@ export function SortSelect() {
     <label className="inline-flex items-center gap-2 text-sm text-ink-soft">
       <span className="hidden sm:inline">{t("search.sort")}:</span>
       <select
+        aria-label={t("search.sort")}
         value={params.get("sort") ?? "relevance"}
         onChange={(e) => onChange(e.target.value)}
         className="rounded-lg border border-line-strong bg-surface-raised px-3 py-2 text-sm font-medium text-primary focus:border-accent focus:outline-none"

@@ -81,6 +81,11 @@ export function formatDate(isoDate: string): string {
 /** How many days a listing keeps its "New" label. */
 export const NEW_LISTING_DAYS = 14;
 
+/** Today's date in Nairobi, as YYYY-MM-DD. */
+export function nairobiToday(now = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Nairobi" }).format(now);
+}
+
 /** Calendar day in Nairobi, as a day count, so ages change at local midnight. */
 function nairobiDay(date: Date): number {
   return Math.floor((date.getTime() + 3 * 3_600_000) / 86_400_000);

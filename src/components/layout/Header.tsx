@@ -251,7 +251,7 @@ export function Header() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search properties, areas…"
             aria-label="Search properties"
-            className="h-10 w-full rounded-l-lg border border-r-0 border-line-strong bg-surface-raised px-4 text-sm text-ink placeholder:text-ink-soft focus:border-accent focus:outline-none"
+            className="h-10 w-full rounded-l-lg border border-r-0 border-line-strong bg-surface-raised px-4 text-sm text-ink placeholder:text-ink-soft focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
           />
           <button
             type="submit"
@@ -362,7 +362,7 @@ export function Header() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search properties, areas…"
               aria-label="Search properties"
-              className="h-11 w-full rounded-l-lg border border-r-0 border-line-strong bg-surface-raised px-4 text-sm text-ink placeholder:text-ink-soft focus:border-accent focus:outline-none"
+              className="h-11 w-full rounded-l-lg border border-r-0 border-line-strong bg-surface-raised px-4 text-sm text-ink placeholder:text-ink-soft focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
             />
             <button type="submit" aria-label="Search" className="grid h-11 w-12 shrink-0 place-items-center rounded-r-lg border border-line-strong bg-surface-muted text-primary">
               <Search className="h-5 w-5" />

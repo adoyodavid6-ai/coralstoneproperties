@@ -1,5 +1,6 @@
 import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
+import { assertAdmin } from "@/lib/admin/guard";
 import { Panel, inputClass } from "@/components/admin/ui";
 import { SOCIAL_PLATFORMS, validateSocialUrl, type SocialLinks } from "@/lib/social";
 import {
@@ -14,6 +15,7 @@ export const dynamic = "force-dynamic";
 
 async function saveAction(formData: FormData) {
   "use server";
+  await assertAdmin();
   const links = {} as SocialLinks;
   const errors: string[] = [];
   for (const p of SOCIAL_PLATFORMS) {

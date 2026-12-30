@@ -96,7 +96,7 @@ export function Footer({ socials }: { socials: SocialLinks }) {
       <div className="relative border-b border-white/10">
         <div className="container-page flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-md">
-            <h3 className="font-sans text-base font-semibold text-white">Stay in the loop</h3>
+            <h2 className="font-sans text-base font-semibold text-white">Stay in the loop</h2>
             <p className="mt-1 text-sm leading-relaxed text-white/70">
               New listings and East African market insight — straight to your inbox.
             </p>
@@ -174,7 +174,7 @@ export function Footer({ socials }: { socials: SocialLinks }) {
 
           {/* Links stack vertically under the active section's title (full width on phones).
               The min height fits the longest list so the footer doesn't jump while hovering. */}
-          <nav
+          <div
             id="footer-links"
             role="tabpanel"
             aria-labelledby={`footer-tab-${current.title}`}
@@ -190,18 +190,16 @@ export function Footer({ socials }: { socials: SocialLinks }) {
                 </li>
               ))}
             </ul>
-          </nav>
+          </div>
         </div>
       </div>
 
       {/* Oversized display watermark — clipped at the footer's bottom edge */}
       <div
         aria-hidden
-        className="pointer-events-none select-none whitespace-nowrap text-center font-serif font-semibold leading-none text-white/[0.05]"
+        className="pointer-events-none select-none whitespace-nowrap text-center font-serif font-semibold leading-none text-white/[0.05] before:content-['CoralStones']"
         style={{ fontSize: "clamp(3rem, 9vw, 8rem)", marginBottom: "-0.24em" }}
-      >
-        CoralStones
-      </div>
+      />
 
       <div className="relative border-t border-white/10">
         <div className="container-page flex flex-col items-center justify-between gap-2 py-4 text-xs text-white/75 sm:flex-row">

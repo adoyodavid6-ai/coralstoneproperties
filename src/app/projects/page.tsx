@@ -167,6 +167,7 @@ export default async function ProjectsPage({
           {results.length === 1 ? "project listing" : "project listings"}
         </p>
 
+        {results.length > 0 && <h2 className="sr-only">Project listings</h2>}
         {results.length > 0 ? (
           <div className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3" data-animate-group>
             {results.map((p, i) => (

@@ -125,7 +125,7 @@ export default function DataProtectionPage() {
 
           <Section title="Cookies" id="cookies">
             <p>We use strictly necessary cookies to run the site and optional analytics cookies to understand how the platform is used. Analytics only load after you accept them in the cookie banner. We do not use advertising cookies.</p>
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" role="region" aria-label="Cookies we use" tabIndex={0}>
               <table className="mt-2 w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-line text-xs uppercase tracking-wider text-ink-soft">

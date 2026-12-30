@@ -22,7 +22,7 @@ import {
   esc,
   isResendConfigured,
 } from "@/lib/email/resend";
-import { assertAdmin } from "./service";
+import { assertAdmin } from "@/lib/admin/guard";
 
 const GENERIC_ERROR = "Sorry — something went wrong. Please try again in a moment.";
 

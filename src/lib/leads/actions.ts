@@ -17,6 +17,8 @@
  * (in development the form still reports success).
  */
 
+import { cleanPhotos, type SubmittedPhoto } from "@/lib/listingPhotos/rules";
+import { SITE_URL } from "@/lib/site";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
@@ -226,6 +228,10 @@ export type ListingLead = {
   email: string;
   phone: string;
   verifTier: string;
+  /** Photos already uploaded by the form, in the order the lister chose. */
+  photos?: SubmittedPhoto[];
+  /** The lister confirmed they may advertise the property. */
+  consent?: boolean;
   company?: string; // honeypot
 };
 
@@ -239,6 +245,9 @@ export async function sendListingLead(input: ListingLead): Promise<LeadResult> {
 
   if (!name || !title) return { ok: false, error: "Please add your name and a listing title." };
   if (!isEmail(email)) return { ok: false, error: "Please enter a valid email address." };
+
+  if (!input.consent) return { ok: false, error: "Please confirm that you may list this property." };
+  const photos = cleanPhotos(input.photos);
 
   const priceLine = [clean(input.currency, 8), clean(input.price, 40)].filter(Boolean).join(" ");
   const bedBath = [
@@ -261,7 +270,8 @@ export async function sendListingLead(input: ListingLead): Promise<LeadResult> {
       row("Listed by", `${name} (${clean(input.ownerType, 40)})`) +
       row("Email", email) +
       row("Phone", phone) +
-      row("Verification", clean(input.verifTier, 40)),
+      row("Verification", clean(input.verifTier, 40)) +
+      row("Photos", `${photos.length} uploaded. Review them at ${SITE_URL}/admin/submissions`),
   );
 
   return dispatch(
@@ -284,6 +294,8 @@ export async function sendListingLead(input: ListingLead): Promise<LeadResult> {
         size: clean(input.size, 40),
         ownerType: clean(input.ownerType, 40),
         verifTier: clean(input.verifTier, 40),
+        photos,
+        consentedAt: new Date().toISOString(),
       },
     },
     { subject: `New listing: ${title} — ${name}`, html, replyTo: email },

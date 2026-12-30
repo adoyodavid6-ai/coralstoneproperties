@@ -103,10 +103,10 @@ export default async function HomePage() {
 
         {/* Content */}
         <div className="container-page relative w-full py-24 text-center [text-shadow:0_1px_14px_rgba(0,0,0,0.35)] sm:py-32">
-          <p className="eyebrow text-white" data-animate="fade">
+          <p className="eyebrow !text-white" data-animate="fade">
             East Africa&apos;s trust-first property platform
           </p>
-          <SplitHeading className="mt-5 font-serif text-4xl font-semibold text-white sm:text-5xl lg:text-[3.75rem]">
+          <SplitHeading as="h1" className="mt-5 font-serif text-4xl font-semibold text-white sm:text-5xl lg:text-[3.75rem]">
             Find. Verify. Own.
           </SplitHeading>
           <p

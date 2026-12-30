@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Logo } from "@/components/ui/Logo";
 import { useAdmin } from "@/lib/admin/AdminStore";
 import {
+  Check,
   Sparkle,
   Area,
   Flag,
@@ -23,6 +24,7 @@ import { cn } from "@/lib/cn";
 
 const NAV = [
   { href: "/admin", label: "Overview", icon: Sparkle, exact: true },
+  { href: "/admin/submissions", label: "Submissions", icon: Check },
   { href: "/admin/listings", label: "Listings", icon: Area },
   { href: "/admin/moderation", label: "Moderation", icon: Flag, badge: "moderation" },
   { href: "/admin/pricing", label: "Pricing", icon: Trend },
