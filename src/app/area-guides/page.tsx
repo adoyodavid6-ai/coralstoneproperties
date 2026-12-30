@@ -15,40 +15,50 @@ const AREAS = [
     country: "Kenya 🇰🇪",
     slug: "kenya",
     areas: [
-      { name: "Westlands, Nairobi", vibe: "Business & nightlife hub", types: "Apartments, offices, serviced suites", highlights: "Walking distance to Sarit Centre & Westgate. Dense commercial zone. Strong short-let demand from expats.", intent: "sale", image: "/images/areas/westlands.png" },
-      { name: "Karen, Nairobi", vibe: "Leafy suburban retreat", types: "Villas, townhouses, land", highlights: "Large plots, mature gardens, good international schools. Popular with diplomats and senior executives.", intent: "sale", image: "/images/areas/karen.png" },
-      { name: "Kilimani, Nairobi", vibe: "Young professionals & families", types: "Apartments, off-plan", highlights: "High apartment density. Close to CBD without the chaos.", intent: "rent", image: "/images/areas/kilimani.png" },
-      { name: "Mombasa Island", vibe: "Coastal heritage & trade", types: "Houses, commercial, land", highlights: "Historic Old Town. Ferry access to Likoni. Slower pace. Growing port-city commercial demand.", intent: "sale", image: "/images/areas/mombasa-island.png" },
+      { name: "Westlands, Nairobi", county: "Nairobi", area: "Westlands", vibe: "Business & nightlife hub", types: "Apartments, offices, serviced suites", highlights: "Walking distance to Sarit Centre & Westgate. Dense commercial zone. Strong short-let demand from expats.", image: "/images/areas/westlands.png" },
+      { name: "Karen, Nairobi", county: "Nairobi", area: "Karen", vibe: "Leafy suburban retreat", types: "Villas, townhouses, land", highlights: "Large plots, mature gardens, good international schools. Popular with diplomats and senior executives.", image: "/images/areas/karen.png" },
+      { name: "Kilimani, Nairobi", county: "Nairobi", area: "Kilimani", vibe: "Young professionals & families", types: "Apartments, off-plan", highlights: "High apartment density. Close to CBD without the chaos.", image: "/images/areas/kilimani.png" },
+      { name: "Mombasa Island", county: "Mombasa", vibe: "Coastal heritage & trade", types: "Houses, commercial, land", highlights: "Historic Old Town. Ferry access to Likoni. Slower pace. Growing port-city commercial demand.", image: "/images/areas/mombasa-island.png" },
     ],
   },
   {
     country: "Uganda 🇺🇬",
     slug: "uganda",
     areas: [
-      { name: "Kololo, Kampala", vibe: "Prestige hilltop", types: "Villas, embassies, high-end rentals", highlights: "The address for diplomats and top executives. Limited supply keeps values strong.", intent: "rent" },
-      { name: "Nakasero, Kampala", vibe: "CBD-adjacent business core", types: "Commercial, apartments, hotels", highlights: "Central location. Walking distance to government offices. High commercial demand.", intent: "sale" },
-      { name: "Entebbe Road Corridor", vibe: "Suburban expansion", types: "Off-plan, gated communities, land", highlights: "Fast-growing corridor between Kampala and the airport. New estates, good infrastructure.", intent: "sale" },
+      { name: "Kololo, Kampala", county: "Kampala", area: "Kololo", vibe: "Prestige hilltop", types: "Villas, embassies, high-end rentals", highlights: "The address for diplomats and top executives. Limited supply keeps values strong." },
+      { name: "Nakasero, Kampala", county: "Kampala", area: "Nakasero", vibe: "CBD-adjacent business core", types: "Commercial, apartments, hotels", highlights: "Central location. Walking distance to government offices. High commercial demand." },
+      { name: "Entebbe Road Corridor", county: "Wakiso", vibe: "Suburban expansion", types: "Off-plan, gated communities, land", highlights: "Fast-growing corridor between Kampala and the airport. New estates, good infrastructure." },
     ],
   },
   {
     country: "Tanzania 🇹🇿",
     slug: "tanzania",
     areas: [
-      { name: "Masaki, Dar es Salaam", vibe: "Upmarket peninsular enclave", types: "Villas, serviced apartments", highlights: "Home to most expats and NGOs. Ocean views. Walking distance to Coco Beach.", intent: "rent" },
-      { name: "Zanzibar Stone Town", vibe: "UNESCO heritage & tourism", types: "Boutique hotels, riads, land", highlights: "Legal framework for foreign ownership via Right of Occupancy. Strong short-let and tourism returns.", intent: "short_let" },
-      { name: "Arusha City", vibe: "Safari gateway & business hub", types: "Houses, land, commercial", highlights: "Gateway to Serengeti and Kilimanjaro. Growing conference tourism. Strong local demand.", intent: "sale" },
+      { name: "Masaki, Dar es Salaam", county: "Dar es Salaam", area: "Masaki", vibe: "Upmarket peninsular enclave", types: "Villas, serviced apartments", highlights: "Home to most expats and NGOs. Ocean views. Walking distance to Coco Beach." },
+      { name: "Zanzibar Stone Town", county: "Zanzibar", vibe: "UNESCO heritage & tourism", types: "Boutique hotels, riads, land", highlights: "Legal framework for foreign ownership via Right of Occupancy. Strong short-let and tourism returns." },
+      { name: "Arusha City", county: "Arusha", vibe: "Safari gateway & business hub", types: "Houses, land, commercial", highlights: "Gateway to Serengeti and Kilimanjaro. Growing conference tourism. Strong local demand." },
     ],
   },
   {
     country: "Rwanda 🇷🇼",
     slug: "rwanda",
     areas: [
-      { name: "Kiyovu, Kigali", vibe: "Government & diplomatic quarter", types: "Villas, embassies, apartments", highlights: "Most prestigious address in Kigali. Quiet, well-maintained, close to ministries.", intent: "rent" },
-      { name: "Nyarutarama, Kigali", vibe: "Upmarket family suburb", types: "Villas, gated communities", highlights: "Green, hillside suburbs. Good international schools nearby. Favoured by expats.", intent: "sale" },
-      { name: "Kacyiru, Kigali", vibe: "Government & growing commercial", types: "Apartments, offices, off-plan", highlights: "High off-plan activity. Newer buildings, better infrastructure. Strong yield potential.", intent: "sale" },
+      { name: "Kiyovu, Kigali", county: "Kigali", area: "Kiyovu", vibe: "Government & diplomatic quarter", types: "Villas, embassies, apartments", highlights: "Most prestigious address in Kigali. Quiet, well-maintained, close to ministries." },
+      { name: "Nyarutarama, Kigali", county: "Kigali", area: "Nyarutarama", vibe: "Upmarket family suburb", types: "Villas, gated communities", highlights: "Green, hillside suburbs. Good international schools nearby. Favoured by expats." },
+      { name: "Kacyiru, Kigali", county: "Kigali", area: "Kacyiru", vibe: "Government & growing commercial", types: "Apartments, offices, off-plan", highlights: "High off-plan activity. Newer buildings, better infrastructure. Strong yield potential." },
     ],
   },
 ];
+
+/** Opens the search on this area alone, with no assumption about buying or renting. */
+function areaHref(countrySlug: string, area: { county: string; area?: string }) {
+  const params = new URLSearchParams({
+    country: countrySlug.charAt(0).toUpperCase() + countrySlug.slice(1),
+    county: area.county,
+  });
+  if (area.area) params.set("area", area.area);
+  return `/search?${params}`;
+}
 
 export default function AreaGuidesPage() {
   return (
@@ -103,10 +113,10 @@ export default function AreaGuidesPage() {
 
                       <div className="mt-5 pt-4 border-t border-line">
                         <Link
-                          href={`/search?intent=${area.intent}&country=${country.slug.charAt(0).toUpperCase() + country.slug.slice(1)}`}
+                          href={areaHref(country.slug, area)}
                           className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:brightness-90"
                         >
-                          Browse listings here
+                          Browse {area.name}
                           <Chevron className="h-4 w-4 -rotate-90" />
                         </Link>
                       </div>

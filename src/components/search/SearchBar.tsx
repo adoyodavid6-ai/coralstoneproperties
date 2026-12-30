@@ -17,10 +17,13 @@ export function SearchBar({
   variant = "hero",
   defaultQ = "",
   defaultIntent = "sale",
+  examples = [],
 }: {
   variant?: "hero" | "compact";
   defaultQ?: string;
   defaultIntent?: ListingIntent | "all";
+  /** Searches known to return results right now. */
+  examples?: string[];
 }) {
   const router = useRouter();
   const { t, locale } = useLocale();
@@ -71,7 +74,11 @@ export function SearchBar({
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder={t("hero.searchPlaceholder")}
+          placeholder={
+            examples.length
+              ? `${t("search.try")} ${examples.map((e) => `“${e}”`).join(` ${t("search.or")} `)}`
+              : t("search.placeholder")
+          }
           aria-label="Search properties"
           className="min-w-0 flex-1 bg-transparent py-2.5 text-[15px] text-primary placeholder:text-ink-soft/70 focus:outline-none"
         />

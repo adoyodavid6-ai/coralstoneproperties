@@ -245,9 +245,17 @@ const TENANCY_AGREEMENT: RequiredDoc = {
   mandatory: true,
 };
 
+const TENANCY_INVENTORY: RequiredDoc = {
+  key: "inventory_report",
+  label: "Inventory and condition report",
+  description: "What is in the home and its condition on the day you move in, signed by both sides.",
+  provider: "seller",
+  mandatory: false,
+};
+
 const RENT_DEPOSIT: RequiredDoc = {
   key: "rent_deposit_proof",
-  label: "Deposit & first rent",
+  label: "Deposit and first rent",
   description: "Proof of the rent deposit and first month's rent payment.",
   provider: "buyer",
   mandatory: true,
@@ -255,10 +263,122 @@ const RENT_DEPOSIT: RequiredDoc = {
 
 const TENANT_REFERENCES: RequiredDoc = {
   key: "tenant_references",
-  label: "Employment / income proof & references",
-  description: "A letter from your employer or bank statements, plus a previous-landlord reference where available.",
+  label: "Income proof and references",
+  description: "A letter from your employer or bank statements, plus a previous landlord's reference where available.",
   provider: "buyer",
   mandatory: false,
+};
+
+const RENT_DOCS: RequiredDoc[] = [
+  TENANCY_AGREEMENT,
+  TENANCY_INVENTORY,
+  BUYER_CORE[0],
+  RENT_DEPOSIT,
+  TENANT_REFERENCES,
+];
+
+const SHORT_LET_DOCS: RequiredDoc[] = [
+  {
+    key: "stay_confirmation",
+    label: "Booking confirmation",
+    description: "Your dates, number of guests, total price and the host's cancellation terms.",
+    provider: "coralstones",
+    mandatory: true,
+  },
+  {
+    key: "house_rules",
+    label: "House rules",
+    description: "Check-in and check-out times, visitors, noise and parking.",
+    provider: "seller",
+    mandatory: false,
+  },
+  {
+    key: "buyer_id",
+    label: "National ID or passport",
+    description: "The host may ask for ID from the person who books.",
+    provider: "buyer",
+    mandatory: true,
+  },
+];
+
+const VENUE_DOCS: RequiredDoc[] = [
+  {
+    key: "venue_agreement",
+    label: "Venue hire agreement",
+    description: "The date, hours, price, deposit and cancellation terms, signed by both sides.",
+    provider: "coralstones",
+    mandatory: true,
+  },
+  {
+    key: "venue_rules",
+    label: "Venue rules",
+    description: "Set-up and clear-up times, outside caterers, noise limits and parking.",
+    provider: "seller",
+    mandatory: false,
+  },
+  {
+    key: "buyer_id",
+    label: "National ID or passport",
+    description: "For the person or organisation signing the hire agreement.",
+    provider: "buyer",
+    mandatory: true,
+  },
+  {
+    key: "event_permits",
+    label: "Event permits (where needed)",
+    description: "Some events, such as those with amplified music, may need county permission. Ask the venue who arranges it.",
+    provider: "buyer",
+    mandatory: false,
+  },
+];
+
+/** What the visitor is doing with this listing. Drives every word on the checklist. */
+export type Deal = "sale" | "rent" | "short_let" | "venue";
+
+export function dealFor(property: { type: PropertyType; intent: ListingIntent }): Deal {
+  return property.type === "venue" ? "venue" : property.intent;
+}
+
+export const DEAL_COPY: Record<
+  Deal,
+  { intro: string; ownerDocs: string; signedOut: string; required: string; other: string; footer: string; provider: Record<DocProvider, string> }
+> = {
+  sale: {
+    intro: "Everything needed to buy with confidence. You can securely upload your own paperwork and track its progress. Ownership documents are checked only where the listing shows a Title verified badge.",
+    ownerDocs: "Property & ownership documents",
+    signedOut: "Create a free account to securely upload and track your purchase documents",
+    required: "Required for completion.",
+    other: "Anything else your advocate or lender requests during the transaction.",
+    footer: "Your advocate confirms the exact requirements for your transaction.",
+    provider: { buyer: "You provide", seller: "Seller provides", coralstones: "Handled during the sale" },
+  },
+  rent: {
+    intro: "What you need to rent this property. You can securely upload your own paperwork and track its progress.",
+    ownerDocs: "Tenancy documents",
+    signedOut: "Create a free account to securely upload and track your tenancy documents",
+    required: "Required before you move in.",
+    other: "Anything else the landlord or agent asks for.",
+    footer: "Read the tenancy agreement in full before you sign or pay.",
+    provider: { buyer: "You provide", seller: "Landlord provides", coralstones: "Agreed before you move in" },
+  },
+  short_let: {
+    intro: "What to have ready for your stay.",
+    ownerDocs: "Your booking",
+    signedOut: "Create a free account to securely upload and track your booking documents",
+    required: "Required for your stay.",
+    other: "Anything else the host asks for.",
+    footer: "Confirm the house rules and cancellation terms with the host before you pay.",
+    provider: { buyer: "You provide", seller: "Host provides", coralstones: "Agreed when you book" },
+  },
+  venue: {
+    intro: "What to have ready for your event.",
+    ownerDocs: "Venue documents",
+    signedOut: "Create a free account to securely upload and track your event documents",
+    required: "Required for your event.",
+    other: "Anything else the venue asks for.",
+    footer: "Confirm the hire terms with the venue before you pay.",
+    provider: { buyer: "You provide", seller: "Venue provides", coralstones: "Agreed when you book" },
+  },
 };
 
 /**
@@ -270,20 +390,13 @@ export function requiredDocumentsFor(property: {
   intent: ListingIntent;
   titleType?: TitleType;
 }): RequiredDoc[] {
-  const { type, intent, titleType } = property;
+  const { type, titleType } = property;
 
-  // Rent / short-let have a lighter, tenancy-focused path.
-  if (intent === "rent" || intent === "short_let") {
-    return dedupe([
-      TENANCY_AGREEMENT,
-      RATES_CLEARANCE,
-      ...(type === "apartment" || type === "townhouse" ? [SERVICE_CHARGE_CLEARANCE] : []),
-      { ...BUYER_CORE[0] },
-      { ...BUYER_CORE[1] },
-      RENT_DEPOSIT,
-      TENANT_REFERENCES,
-    ]);
-  }
+  // Everything but a purchase has its own short list.
+  const deal = dealFor(property);
+  if (deal === "rent") return dedupe(RENT_DOCS);
+  if (deal === "short_let") return dedupe(SHORT_LET_DOCS);
+  if (deal === "venue") return dedupe(VENUE_DOCS);
 
   // Purchase (sale) path — build from the common core outward.
   const docs: RequiredDoc[] = [];
@@ -335,12 +448,6 @@ export function uploadableDocumentsFor(property: {
 export function docsForProperty(property: Property): RequiredDoc[] {
   return requiredDocumentsFor(property);
 }
-
-export const PROVIDER_LABEL: Record<DocProvider, string> = {
-  buyer: "You provide",
-  seller: "Seller provides",
-  coralstones: "Handled during the sale",
-};
 
 function dedupe(docs: RequiredDoc[]): RequiredDoc[] {
   const seen = new Set<string>();

@@ -85,6 +85,8 @@ export default async function PropertyPage({
 
   const similar = await getSimilar(property, 3);
   const dom = daysOnMarket(property.listedOn);
+  // Booked by the night or day: the booking box shows the costs, so no monthly sums.
+  const isStay = property.intent === "short_let" || property.type === "venue";
 
   // Structured data for search engines (schema.org). Price is the listing's native currency.
   const jsonLd = {
@@ -217,7 +219,7 @@ export default async function PropertyPage({
           </section>
 
           {/* Decision intelligence */}
-          <CostIntelligence property={property} />
+          {!isStay && <CostIntelligence property={property} />}
 
           {/* Amenities */}
           <section className="rounded-2xl border border-line bg-surface-raised p-6 shadow-card" data-animate>
@@ -257,7 +259,7 @@ export default async function PropertyPage({
         {/* Sticky conversion rail */}
         <aside>
           <div className="lg:sticky lg:top-24">
-            {property.intent === "short_let" || property.type === "venue" ? (
+            {isStay ? (
               <BookingWidget property={property} />
             ) : (
               <ConversionRail property={property} />
@@ -270,7 +272,7 @@ export default async function PropertyPage({
       {similar.length > 0 && (
         <section className="mt-16">
           <p className="eyebrow" data-animate="fade">Keep exploring</p>
-          <h2 className="mt-2 font-serif text-2xl font-semibold text-primary">Similar homes nearby</h2>
+          <h2 className="mt-2 font-serif text-2xl font-semibold text-primary">{property.type === "venue" ? "Similar venues" : property.type === "land" ? "Similar plots" : "Similar homes nearby"}</h2>
           <div className="mt-6">
             <PropertyShowcase properties={similar} stageHeight="clamp(320px, 46vh, 500px)" />
           </div>

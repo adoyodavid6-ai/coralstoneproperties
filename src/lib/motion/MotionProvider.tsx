@@ -2,7 +2,6 @@
 
 import {
   createContext,
-  Suspense,
   useContext,
   useEffect,
   useRef,
@@ -74,10 +73,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
-      {/* useSearchParams inside — Next requires a Suspense boundary in layout. */}
-      <Suspense fallback={null}>
-        <ScrollChoreographer tier={tier} />
-      </Suspense>
+      <ScrollChoreographer tier={tier} />
     </MotionContext.Provider>
   );
 }

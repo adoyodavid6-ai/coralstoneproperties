@@ -263,14 +263,6 @@
     }
   }
 
-  /* GSAP scroll choreography — elements opt in with data-animate attributes.
-     Hidden ONLY once the motion runtime is live (html.motion-ready), so
-     crawlers and no-JS visitors always see full content. */
-  html.motion-ready [data-animate]:not([data-animated]),
-  html.motion-ready [data-animate-group]:not([data-animated]) > * {
-    opacity: 0;
-  }
-
   /* Skeleton shimmer (low-key) */
   @keyframes shimmer {
     100% {

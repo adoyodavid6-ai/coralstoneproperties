@@ -23,9 +23,9 @@ type ListingSummary = {
 };
 
 const SUGGESTIONS = [
-  "3-bedroom houses to buy in Nairobi",
-  "Apartments to rent under KSh 80,000",
-  "How does CoralStones verify listings?",
+  "How does CoralStones review listings?",
+  "What should I check before buying land?",
+  "How do I list my property?",
 ];
 
 export function ChatWidget() {

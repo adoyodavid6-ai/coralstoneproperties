@@ -35,10 +35,10 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div>
-      <label className="mb-1.5 block text-sm font-semibold text-primary">{label}</label>
+    <label className="block">
+      <span className="mb-1.5 block text-sm font-semibold text-primary">{label}</span>
       {children}
-    </div>
+    </label>
   );
 }
 
@@ -181,13 +181,15 @@ export function FilterPanel({
         </Field>
       </div>
 
-      <Field label="Price range">
+      <fieldset>
+        <legend className="mb-1.5 text-sm font-semibold text-primary">Price range</legend>
         <div className="flex items-center gap-2">
           <input
             name="minPrice"
             type="number"
             inputMode="numeric"
             placeholder="Min"
+            aria-label="Minimum price"
             defaultValue={get("minPrice")}
             className={cn(selectClass, "figure")}
           />
@@ -196,6 +198,7 @@ export function FilterPanel({
             type="number"
             inputMode="numeric"
             placeholder="Max"
+            aria-label="Maximum price"
             defaultValue={get("maxPrice")}
             className={cn(selectClass, "figure")}
           />
@@ -213,7 +216,7 @@ export function FilterPanel({
         <p className="mt-1 text-xs text-ink-soft/80">
           Listings across markets are compared in your chosen currency.
         </p>
-      </Field>
+      </fieldset>
 
       <Field label="Minimum bedrooms">
         <select name="beds" defaultValue={get("beds")} className={selectClass}>

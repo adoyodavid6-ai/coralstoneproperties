@@ -122,7 +122,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       /* corrupt storage → fall back to seed */
     }
     loaded.current = true;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+     
     setReady(true);
   }, []);
 

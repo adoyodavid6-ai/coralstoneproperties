@@ -5,6 +5,7 @@ import type { Property } from "@/lib/types";
 import { sendPropertyEnquiry } from "@/lib/leads/actions";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { convertBetween, formatMoney, resolveCurrency } from "@/lib/format";
+import { cn } from "@/lib/cn";
 import { Price } from "@/components/ui/Price";
 import { SaveButton } from "@/components/ui/SaveButton";
 import { Avatar } from "@/components/ui/Avatar";
@@ -46,6 +47,8 @@ export function ConversionRail({ property }: { property: Property }) {
   const target = resolveCurrency(currency, property.currency);
   const [action, setAction] = useState<Action | null>(null);
   const agent = property.agent;
+  // Offers belong to a purchase, not a tenancy.
+  const forSale = property.intent === "sale";
 
   const open = (a: Action) => setAction(a);
 
@@ -92,19 +95,21 @@ export function ConversionRail({ property }: { property: Property }) {
           <Calendar className="h-4 w-4" />
           {t("pdp.book")}
         </button>
-        <div className="grid grid-cols-2 gap-2.5">
+        <div className={cn("grid gap-2.5", forSale && "grid-cols-2")}>
           <button
             onClick={() => open("reserve")}
             className="h-11 rounded-full bg-accent text-sm font-medium text-white transition-colors hover:bg-accent-hover"
           >
             {t("pdp.reserve")}
           </button>
-          <button
-            onClick={() => open("offer")}
-            className="h-11 rounded-full border border-accent text-sm font-medium text-accent transition-colors hover:bg-accent-soft"
-          >
-            {t("pdp.offer")}
-          </button>
+          {forSale && (
+            <button
+              onClick={() => open("offer")}
+              className="h-11 rounded-full border border-accent text-sm font-medium text-accent transition-colors hover:bg-accent-soft"
+            >
+              {t("pdp.offer")}
+            </button>
+          )}
         </div>
       </div>
 

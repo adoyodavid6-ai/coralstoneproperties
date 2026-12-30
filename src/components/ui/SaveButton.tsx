@@ -1,20 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
+import { parseList, useStoredString } from "@/lib/useStoredString";
 import { gsap } from "@/lib/motion/gsap";
 import { Heart } from "./icons";
 import { cn } from "@/lib/cn";
 
 const KEY = "vpl.saved";
-
-function read(): string[] {
-  if (typeof window === "undefined") return [];
-  try {
-    return JSON.parse(window.localStorage.getItem(KEY) ?? "[]");
-  } catch {
-    return [];
-  }
-}
 
 export function SaveButton({
   id,
@@ -23,20 +15,18 @@ export function SaveButton({
   id: string;
   variant?: "overlay" | "inline";
 }) {
-  const [saved, setSaved] = useState(false);
+  const [raw, setRaw] = useStoredString(KEY);
+  const saved = parseList<string>(raw).includes(id);
   const ref = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => setSaved(read().includes(id)), [id]);
 
   const toggle = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    const next = read();
+    const next = parseList<string>(raw);
     const idx = next.indexOf(id);
     if (idx >= 0) next.splice(idx, 1);
     else next.push(id);
-    window.localStorage.setItem(KEY, JSON.stringify(next));
-    setSaved(idx < 0);
+    setRaw(JSON.stringify(next));
     // Heart pop on save (respects reduced motion via the global CSS media query
     // — gsap tweens are gated here directly).
     if (idx < 0 && ref.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
