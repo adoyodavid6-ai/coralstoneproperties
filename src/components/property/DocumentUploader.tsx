@@ -125,7 +125,7 @@ export function DocSlot({
         {pending && <span className="text-xs text-ink-soft">Uploading…</span>}
         {state?.error && <span className="text-xs text-danger">{state.error}</span>}
       </form>
-      <p className="text-[11px] text-ink-soft">PDF or image · up to 10 MB · private to you &amp; CoralStones</p>
+      <p className="text-[11px] text-ink-soft">PDF or image · up to 4 MB · private to you &amp; CoralStones</p>
     </div>
   );
 }

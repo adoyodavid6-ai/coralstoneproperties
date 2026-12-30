@@ -9,12 +9,18 @@ import { SearchBar } from "@/components/search/SearchBar";
 import { SaveSearch } from "@/components/search/SaveSearch";
 import { Pagination } from "@/components/search/Pagination";
 import { SearchViewToggle } from "@/components/search/SearchViewToggle";
-import { parseFilters, searchProperties, locationOptions } from "@/lib/search";
+import {
+  describeFilters,
+  locationOptions,
+  parseFilters,
+  searchProperties,
+  suggestedSearches,
+} from "@/lib/search";
 import { getActiveListings } from "@/lib/data/listings";
-import { LaunchState } from "@/components/ui/LaunchState";
+import { NoResults } from "@/components/search/NoResults";
 import type { ListingIntent } from "@/lib/types";
-import { Search as SearchIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
+import { pageMeta, searchCanonical } from "@/lib/seo";
 
 // Kenya is live; the rest are on the roadmap (see src/lib/countries.ts).
 const SALE_COUNTRIES = [
@@ -25,9 +31,31 @@ const SALE_COUNTRIES = [
   { label: "Rwanda", country: "Rwanda", flag: "🇷🇼", comingSoon: true },
 ];
 
-export const metadata: Metadata = {
-  title: "Search properties",
-};
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}): Promise<Metadata> {
+  const sp = await searchParams;
+  const filters = parseFilters(sp);
+  const heading = describeFilters(filters);
+  const title = heading ? `${heading} in Kenya` : "Search property in Kenya";
+  const canonical = searchCanonical(sp);
+  // An empty category has nothing to index yet. It opens up with its first listing.
+  const empty =
+    canonical !== null &&
+    canonical !== "/search" &&
+    searchProperties(filters, await getActiveListings()).length === 0;
+  if (canonical === null || empty) {
+    return { title, robots: { index: false, follow: true } };
+  }
+  const page = new URLSearchParams(canonical.split("?")[1]).get("page");
+  return pageMeta({
+    title: page ? `${title}, page ${page}` : title,
+    description: `${heading ?? "Houses, apartments, land and more"} in Kenya, each reviewed by our team before it goes live. Filter by area, price and bedrooms.${page ? ` Page ${page}.` : ""}`,
+    path: canonical,
+  });
+}
 
 export default async function SearchPage({
   searchParams,
@@ -38,11 +66,14 @@ export default async function SearchPage({
   const filters = parseFilters(sp);
   const all = await getActiveListings();
   const results = searchProperties(filters, all);
-  const locations = locationOptions(all);
+  const locations = locationOptions(all, filters);
   const q = typeof sp.q === "string" ? sp.q : "";
   const intent = (typeof sp.intent === "string" ? sp.intent : "sale") as
     | ListingIntent
     | "all";
+
+  // The search box must not add a filter the visitor never chose.
+  const barIntent = filters.intent ?? "all";
 
   // ---- Pagination ----
   const PAGE_SIZE = 9;
@@ -63,6 +94,19 @@ export default async function SearchPage({
     return qs ? `/search?${qs}` : "/search";
   };
 
+  const hrefWithout = (drop: string[]) => {
+    const params = new URLSearchParams();
+    for (const [k, v] of Object.entries(sp)) {
+      if (k === "page" || drop.includes(k)) continue;
+      if (Array.isArray(v)) v.forEach((x) => params.append(k, x));
+      else if (v != null) params.set(k, v);
+    }
+    const qs = params.toString();
+    return qs ? `/search?${qs}` : "/search";
+  };
+  // Remounts the filter form when the URL changes, so it always shows the active filters.
+  const filterKey = makeHref(1);
+
   return (
     <div className="container-page py-8">
       {/* Editorial header */}
@@ -74,21 +118,21 @@ export default async function SearchPage({
               Results for <span className="italic text-accent">&ldquo;{q}&rdquo;</span>
             </>
           ) : (
-            "Every listing, reviewed."
+            describeFilters(filters) ?? "Every listing, reviewed."
           )}
         </h1>
       </header>
 
       {/* Search bar row */}
       <div className="mb-6">
-        <SearchBar variant="compact" defaultQ={q} defaultIntent={intent} />
+        <SearchBar variant="compact" key={filterKey} defaultQ={q} defaultIntent={barIntent} examples={suggestedSearches(all, barIntent)} />
       </div>
 
       <div className="grid gap-8 lg:grid-cols-[280px_1fr]">
         {/* Desktop filter sidebar */}
         <aside className="hidden lg:block">
           <div className="sticky top-24 rounded-2xl border border-line bg-surface-raised p-5 shadow-card">
-            <FilterPanel locations={locations} />
+            <FilterPanel key={filterKey} locations={locations} />
           </div>
         </aside>
 
@@ -103,7 +147,7 @@ export default async function SearchPage({
                       key={label}
                       aria-disabled
                       title="Coming soon"
-                      className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-full border border-dashed border-line-strong bg-surface-raised px-4 py-1.5 text-sm font-medium text-ink-soft/60"
+                      className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-full border border-dashed border-line-strong bg-surface-raised px-4 py-1.5 text-sm font-medium text-ink-soft"
                     >
                       {flag && <span className="grayscale">{flag}</span>}
                       {label}
@@ -128,7 +172,7 @@ export default async function SearchPage({
                     className={cn(
                       "inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
                       active
-                        ? "bg-accent text-white"
+                        ? "bg-accent text-ink-black"
                         : "border border-line-strong bg-surface-raised text-ink-soft hover:border-accent hover:text-accent",
                     )}
                   >
@@ -143,7 +187,7 @@ export default async function SearchPage({
           {/* Results toolbar */}
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <MobileFilters locations={locations} />
+              <MobileFilters key={filterKey} locations={locations} />
               <ResultCount count={results.length} />
             </div>
             <div className="flex items-center gap-2">
@@ -153,23 +197,10 @@ export default async function SearchPage({
           </div>
 
           {results.length === 0 ? (
-            all.length === 0 ? (
-              <LaunchState />
-            ) : (
-              <div className="rounded-2xl border border-dashed border-line-strong bg-surface-raised p-14 text-center">
-                <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-accent-soft text-accent">
-                  <SearchIcon className="h-7 w-7" />
-                </span>
-                <h2 className="mt-5 font-serif text-xl text-primary">
-                  No properties match those filters
-                </h2>
-                <p className="mt-2 text-sm text-ink-soft">
-                  Try widening your price range or clearing a filter.
-                </p>
-              </div>
-            )
+            <NoResults filters={filters} source={all} hrefWithout={hrefWithout} />
           ) : (
             <SearchViewToggle results={results}>
+              <h2 className="sr-only">Listings</h2>
               <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3" data-animate-group>
                 {pageResults.map((p, i) => (
                   <PropertyCard key={p.id} property={p} priority={i < 3} />

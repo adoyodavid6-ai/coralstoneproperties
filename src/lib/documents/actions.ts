@@ -1,5 +1,6 @@
 "use server";
 
+import { assertAdmin } from "@/lib/admin/guard";
 import { revalidatePath } from "next/cache";
 import { getCurrentUser } from "@/lib/auth/dal";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
@@ -9,7 +10,7 @@ export type UploadState =
   | { ok?: boolean; error?: string; message?: string }
   | undefined;
 
-const MAX_BYTES = 10 * 1024 * 1024; // 10 MB
+const MAX_BYTES = 4 * 1024 * 1024; // the host rejects request bodies over 4.5 MB
 const ALLOWED_MIME = new Set([
   "application/pdf",
   "image/jpeg",
@@ -61,7 +62,7 @@ export async function uploadBuyerDocument(
   if (!(file instanceof File) || file.size === 0)
     return { error: "Choose a file to upload." };
   if (file.size > MAX_BYTES)
-    return { error: "File must be 10 MB or smaller." };
+    return { error: "File must be 4 MB or smaller." };
   if (file.type && !ALLOWED_MIME.has(file.type))
     return { error: "Use a PDF or an image (JPG, PNG, WEBP)." };
 
@@ -156,6 +157,7 @@ export async function reviewBuyerDocument(
   _prev: UploadState,
   formData: FormData,
 ): Promise<UploadState> {
+  await assertAdmin();
   const id = str(formData.get("id"), 80);
   const status = str(formData.get("status"), 20) as BuyerDocStatus;
   const note = str(formData.get("note"), 500);

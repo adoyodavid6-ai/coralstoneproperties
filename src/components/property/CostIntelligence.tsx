@@ -34,7 +34,7 @@ function Row({
     <div className="flex items-center justify-between gap-3 py-2">
       <span className={strong ? "font-semibold text-primary" : "text-sm text-ink-soft"}>
         {label}
-        {hint && <span className="ml-1 text-xs text-ink-soft/70">({hint})</span>}
+        {hint && <span className="ml-1 text-xs text-ink-soft">({hint})</span>}
       </span>
       <span
         className={`figure ${strong ? "text-lg font-semibold text-primary" : "text-sm text-primary"}`}
@@ -113,7 +113,7 @@ export function CostIntelligence({ property }: { property: Property }) {
             </>
           )}
         </div>
-        <p className="mt-3 text-xs text-ink-soft/80">
+        <p className="mt-3 text-xs text-ink-soft">
           Indicative estimates. Utilities and rates are modelled, not billed.
         </p>
       </section>
@@ -155,7 +155,7 @@ export function CostIntelligence({ property }: { property: Property }) {
             </div>
           </div>
 
-          <p className="mt-4 text-xs text-ink-soft/80">
+          <p className="mt-4 text-xs text-ink-soft">
             Presets reflect typical {property.country} bank rates and transfer costs. A
             pre-qualification form would route to partner lenders.
           </p>
@@ -171,7 +171,7 @@ export function CostIntelligence({ property }: { property: Property }) {
             <Row label="Deposit (typical)" amount={rent} from={native} to={target} hint="1 month" />
             <Row label="Est. move-in cost" amount={rent * 2 + (property.serviceCharge ?? 0)} from={native} to={target} />
           </div>
-          <p className="mt-4 text-xs text-ink-soft/80">
+          <p className="mt-4 text-xs text-ink-soft">
             Move-in typically covers first month plus a one-month deposit.
           </p>
         </section>

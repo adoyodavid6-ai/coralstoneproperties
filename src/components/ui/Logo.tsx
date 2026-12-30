@@ -110,7 +110,7 @@ export function Logo({
 
   // Wordmark colours obey the contrast law: rose text only on dark; muted ink on light.
   const coralText = dark ? "text-white" : "text-primary";
-  const stoneText = dark ? "text-rose" : "text-ink-soft";
+  const stoneText = dark ? "text-[#ff8c62]" : "text-ink-soft";
   const subText = dark ? "text-rose/80" : "text-accent";
 
   return (

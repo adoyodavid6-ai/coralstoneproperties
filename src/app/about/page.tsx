@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
-import { CheckShield, Users, Globe, Trend, Sparkle } from "@/components/ui/icons";
+import { LEGAL } from "@/lib/legal";
+import { LegalRow } from "@/components/ui/LegalRow";
+import { CheckShield, Users, Globe, Trend } from "@/components/ui/icons";
 
-export const metadata: Metadata = {
-  title: "About CoralStones Properties Listings",
-  description: "We built CoralStones to end ghost listings and property fraud in East Africa — one reviewed listing at a time.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "About us",
+  description:
+    "CoralStones Properties was built to end ghost listings and property fraud in East Africa, with a person reviewing every listing before it goes live.",
+  path: "/about",
+});
 
 const VALUES = [
   {
@@ -36,11 +41,11 @@ export default function AboutPage() {
     <>
       {/* Hero */}
       <section className="bg-surface-dark px-6 py-20 text-center">
-        <p className="eyebrow text-white/60">Our story</p>
+        <p className="eyebrow text-white/75">Our story</p>
         <h1 className="mx-auto mt-4 max-w-2xl font-serif text-4xl font-semibold text-white sm:text-5xl">
           Trust-first property,<br />built for East Africa
         </h1>
-        <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/65">
+        <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/75">
           We built CoralStones after watching buyers lose savings to ghost listings, fake agents
           and forged title deeds. Our answer: a person reviews every listing before a buyer sees it.
         </p>
@@ -60,7 +65,7 @@ export default function AboutPage() {
               deposits and disappear. Forged title deeds transfer land that was never for sale.
             </p>
             <p>
-              CoralStones Properties Listings was created with one goal: make trustworthy
+              CoralStones Properties was created with one goal: make trustworthy
               property listings the norm — not the exception. Our team reviews every listing before it
               goes live, and listers can order deeper checks on the listing, the agent and the title.
             </p>
@@ -69,6 +74,13 @@ export default function AboutPage() {
               and plan to expand across East Africa from there. Listings are reviewed by a person,
               not just an algorithm, before they go live.
             </p>
+            {(LEGAL.registrationNumber || LEGAL.odpcRegistrationNumber || LEGAL.address) && (
+              <ul className="space-y-1 text-sm">
+                <LegalRow label="Company registration no." value={LEGAL.registrationNumber} />
+                <LegalRow label="Data controller (ODPC) registration no." value={LEGAL.odpcRegistrationNumber} />
+                <LegalRow label="Registered office" value={LEGAL.address} />
+              </ul>
+            )}
           </div>
         </div>
       </section>
@@ -108,7 +120,7 @@ export default function AboutPage() {
               { n: "04", title: "Title verification", body: "For land and high-value sales, we help run a title deed search at the relevant Lands Registry, and disclose any encumbrance, caveat or dispute we find." },
             ].map((step) => (
               <div key={step.n} className="flex gap-5 rounded-xl border border-line bg-surface-raised px-6 py-5">
-                <span className="figure shrink-0 text-2xl font-semibold text-accent/40">{step.n}</span>
+                <span className="figure shrink-0 text-2xl font-semibold text-accent">{step.n}</span>
                 <div>
                   <h3 className="font-semibold text-primary">{step.title}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-ink-soft">{step.body}</p>
@@ -126,7 +138,7 @@ export default function AboutPage() {
 
       {/* Presence */}
       <section className="bg-surface-dark py-14 text-center">
-        <p className="eyebrow text-white/60">Where we operate</p>
+        <p className="eyebrow text-white/75">Where we operate</p>
         <div className="mt-6 flex flex-wrap justify-center gap-6 text-white">
           {[
             { flag: "🇰🇪", name: "Kenya",    cities: "Nairobi · Mombasa · Kisumu · Nakuru", soon: false },
@@ -134,13 +146,13 @@ export default function AboutPage() {
             { flag: "🇹🇿", name: "Tanzania", cities: "Dar es Salaam · Zanzibar · Arusha · Mwanza", soon: true },
             { flag: "🇷🇼", name: "Rwanda",   cities: "Kigali · Musanze · Rubavu · Huye", soon: true },
           ].map((c) => (
-            <div key={c.name} className={`rounded-2xl border border-white/10 bg-white/5 px-6 py-5 text-left ${c.soon ? "opacity-50" : ""}`}>
+            <div key={c.name} className={`rounded-2xl border border-white/10 bg-white/5 px-6 py-5 text-left ${c.soon ? "border-dashed" : ""}`}>
               <span className="text-3xl">{c.flag}</span>
               <p className="mt-2 font-semibold text-white">
                 {c.name}
-                {c.soon ? <span className="ml-2 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-white/70">Soon</span> : null}
+                {c.soon ? <span className="ml-2 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-white">Soon</span> : null}
               </p>
-              <p className="mt-0.5 text-xs text-white/55">{c.cities}</p>
+              <p className="mt-0.5 text-xs text-white/75">{c.cities}</p>
             </div>
           ))}
         </div>

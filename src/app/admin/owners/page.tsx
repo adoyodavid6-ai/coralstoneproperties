@@ -1,4 +1,5 @@
 import { revalidatePath } from "next/cache";
+import { assertAdmin } from "@/lib/admin/guard";
 import { Panel } from "@/components/admin/ui";
 import {
   listOwners,
@@ -13,6 +14,7 @@ export const dynamic = "force-dynamic";
 
 async function promoteAction(formData: FormData) {
   "use server";
+  await assertAdmin();
   const email = String(formData.get("email") ?? "");
   await promoteToOwnerByEmail(email);
   revalidatePath("/admin/owners");
@@ -20,6 +22,7 @@ async function promoteAction(formData: FormData) {
 
 async function assignAction(formData: FormData) {
   "use server";
+  await assertAdmin();
   const propertyId = String(formData.get("propertyId") ?? "");
   const ownerEmail = String(formData.get("ownerEmail") ?? "");
   const user = await findUserByEmail(ownerEmail);

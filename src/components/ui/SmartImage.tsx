@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { SHOW_REAL_MEDIA } from "@/lib/media";
+import { isRealPhoto } from "@/lib/media";
 import { MediaPlaceholder } from "./MediaPlaceholder";
 
 // A branded gray gradient (inline SVG data URI) used as the blur-up placeholder,
@@ -17,7 +17,7 @@ const BLUR =
   );
 
 interface Props {
-  src: string;
+  src: string | undefined;
   alt: string;
   className?: string;
   sizes?: string;
@@ -31,11 +31,11 @@ interface Props {
  * Uses next/image for on-demand resizing, modern formats, lazy-loading and a
  * blur-up placeholder — replacing the previous hot-linked <img>.
  *
- * While real media is off (see src/lib/media.ts) it renders a branded
- * placeholder instead, so no stock/placeholder photo ever ships.
+ * Without a real photo (see src/lib/media.ts) it renders a branded placeholder
+ * instead, so no stock photo ever ships.
  */
 export function SmartImage({ src, alt, className, sizes, priority, placeholderLabel }: Props) {
-  if (!SHOW_REAL_MEDIA) {
+  if (!isRealPhoto(src)) {
     return <MediaPlaceholder label={placeholderLabel} />;
   }
   return (

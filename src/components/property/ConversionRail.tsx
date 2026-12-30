@@ -4,11 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import type { Property } from "@/lib/types";
 import { sendPropertyEnquiry } from "@/lib/leads/actions";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { useDialog } from "@/lib/useDialog";
 import { convertBetween, formatMoney, resolveCurrency } from "@/lib/format";
+import { cn } from "@/lib/cn";
 import { Price } from "@/components/ui/Price";
 import { SaveButton } from "@/components/ui/SaveButton";
 import { Avatar } from "@/components/ui/Avatar";
 import { VerifiedStrip } from "@/components/ui/VerifiedBadge";
+import { OfficeContacts } from "@/components/ui/OfficeContacts";
 import { MessageHostModal } from "@/components/property/MessageHostModal";
 import {
   Calendar,
@@ -46,6 +49,8 @@ export function ConversionRail({ property }: { property: Property }) {
   const target = resolveCurrency(currency, property.currency);
   const [action, setAction] = useState<Action | null>(null);
   const agent = property.agent;
+  // Offers belong to a purchase, not a tenancy.
+  const forSale = property.intent === "sale";
 
   const open = (a: Action) => setAction(a);
 
@@ -92,21 +97,30 @@ export function ConversionRail({ property }: { property: Property }) {
           <Calendar className="h-4 w-4" />
           {t("pdp.book")}
         </button>
-        <div className="grid grid-cols-2 gap-2.5">
+        <div className={cn("grid gap-2.5", forSale && "grid-cols-2")}>
           <button
             onClick={() => open("reserve")}
-            className="h-11 rounded-full bg-accent text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+            className="h-11 rounded-full bg-accent text-sm font-medium text-ink-black transition-colors hover:bg-accent-hover"
           >
             {t("pdp.reserve")}
           </button>
-          <button
-            onClick={() => open("offer")}
-            className="h-11 rounded-full border border-accent text-sm font-medium text-accent transition-colors hover:bg-accent-soft"
-          >
-            {t("pdp.offer")}
-          </button>
+          {forSale && (
+            <button
+              onClick={() => open("offer")}
+              className="h-11 rounded-full border border-accent text-sm font-medium text-accent transition-colors hover:bg-accent-soft"
+            >
+              {t("pdp.offer")}
+            </button>
+          )}
         </div>
       </div>
+
+      <OfficeContacts
+        about={property.title}
+        className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-soft"
+        linkClassName="font-medium text-accent"
+        withAddress={false}
+      />
 
       <p className="mt-3 flex items-center gap-1.5 text-xs text-ink-soft">
         <CheckShield className="h-3.5 w-3.5 text-verified" />
@@ -147,6 +161,8 @@ function ActionModal({
   onClose: () => void;
 }) {
   const copy = ACTION_COPY[action];
+  const dialog = useRef<HTMLDivElement>(null);
+  useDialog(dialog, true, onClose);
   const [form, setForm] = useState({ name: "", phone: "", offer: "", message: "" });
   const [company, setCompany] = useState(""); // honeypot
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -200,8 +216,10 @@ function ActionModal({
   return (
     <div
       className="fixed inset-0 z-50 grid place-items-center bg-primary/50 p-4 backdrop-blur-sm"
+      ref={dialog}
       role="dialog"
       aria-modal="true"
+      aria-label={copy.title}
       onClick={onClose}
     >
       <div
@@ -237,6 +255,8 @@ function ActionModal({
           <form className="mt-4 space-y-3" onSubmit={submit}>
             <input
               required
+              aria-label="Your name"
+              autoComplete="name"
               placeholder="Your name"
               value={form.name}
               onChange={(e) => set("name", e.target.value)}
@@ -245,6 +265,8 @@ function ActionModal({
             <input
               required
               type="tel"
+              aria-label="Phone number"
+              autoComplete="tel"
               placeholder="Phone (with country code)"
               value={form.phone}
               onChange={(e) => set("phone", e.target.value)}
@@ -254,6 +276,7 @@ function ActionModal({
               <input
                 type="text"
                 inputMode="numeric"
+                aria-label="Your offer amount"
                 placeholder="Your offer amount"
                 value={form.offer}
                 onChange={(e) => set("offer", e.target.value)}
@@ -262,6 +285,7 @@ function ActionModal({
             )}
             <textarea
               rows={3}
+              aria-label="Message (optional)"
               placeholder="Message (optional)"
               value={form.message}
               onChange={(e) => set("message", e.target.value)}

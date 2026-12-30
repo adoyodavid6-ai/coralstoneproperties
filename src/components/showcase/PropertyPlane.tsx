@@ -1,5 +1,7 @@
 "use client";
 
+/* eslint-disable react-hooks/immutability -- three.js objects are updated in place every frame by design */
+
 import { useMemo, useRef, type RefObject } from "react";
 import { useFrame, useLoader } from "@react-three/fiber";
 import { Group, Mesh, MeshBasicMaterial, SRGBColorSpace, TextureLoader } from "three";

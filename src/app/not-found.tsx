@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import { Search } from "@/components/ui/icons";
+
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (

@@ -13,10 +13,12 @@
  *                      Once you verify a domain, set e.g.
  *                      "CoralStones <leads@yourdomain.com>".
  *
- * If the keys are absent (e.g. before setup) the lead is logged server-side
- * and the visitor still sees success — no lead is silently lost.
+ * If neither channel is configured, the visitor is told to email instead
+ * (in development the form still reports success).
  */
 
+import { cleanPhotos, type SubmittedPhoto } from "@/lib/listingPhotos/rules";
+import { SITE_URL } from "@/lib/site";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
@@ -27,7 +29,7 @@ const DEFAULT_LEADS_EMAIL = "info@coralstonesproperties.co.ke";
 export type LeadResult = { ok: boolean; error?: string };
 
 const GENERIC_ERROR =
-  "Sorry — we couldn't send your message just now. Please try WhatsApp or email us directly.";
+  "Sorry — we couldn't send your message just now. Please email us at info@coralstonesproperties.co.ke instead.";
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -156,12 +158,15 @@ async function dispatch(
 ): Promise<LeadResult> {
   const [saved, emailed] = await Promise.all([saveLead(record), emailLead(emailOpts)]);
 
-  // Nothing configured yet — don't block the visitor or lose the lead.
+  // Nothing is configured, so nothing was kept. Say so in production, rather
+  // than telling the visitor a lost message was sent.
   if (saved === null && emailed === null) {
     console.warn(
       `[leads] No delivery channel configured (Supabase/Resend) — lead not stored.\nSubject: ${emailOpts.subject}`,
     );
-    return { ok: true };
+    return process.env.NODE_ENV === "production"
+      ? { ok: false, error: GENERIC_ERROR }
+      : { ok: true };
   }
 
   // Captured by at least one channel → success.
@@ -223,6 +228,10 @@ export type ListingLead = {
   email: string;
   phone: string;
   verifTier: string;
+  /** Photos already uploaded by the form, in the order the lister chose. */
+  photos?: SubmittedPhoto[];
+  /** The lister confirmed they may advertise the property. */
+  consent?: boolean;
   company?: string; // honeypot
 };
 
@@ -236,6 +245,9 @@ export async function sendListingLead(input: ListingLead): Promise<LeadResult> {
 
   if (!name || !title) return { ok: false, error: "Please add your name and a listing title." };
   if (!isEmail(email)) return { ok: false, error: "Please enter a valid email address." };
+
+  if (!input.consent) return { ok: false, error: "Please confirm that you may list this property." };
+  const photos = cleanPhotos(input.photos);
 
   const priceLine = [clean(input.currency, 8), clean(input.price, 40)].filter(Boolean).join(" ");
   const bedBath = [
@@ -258,7 +270,8 @@ export async function sendListingLead(input: ListingLead): Promise<LeadResult> {
       row("Listed by", `${name} (${clean(input.ownerType, 40)})`) +
       row("Email", email) +
       row("Phone", phone) +
-      row("Verification", clean(input.verifTier, 40)),
+      row("Verification", clean(input.verifTier, 40)) +
+      row("Photos", `${photos.length} uploaded. Review them at ${SITE_URL}/admin/submissions`),
   );
 
   return dispatch(
@@ -281,6 +294,8 @@ export async function sendListingLead(input: ListingLead): Promise<LeadResult> {
         size: clean(input.size, 40),
         ownerType: clean(input.ownerType, 40),
         verifTier: clean(input.verifTier, 40),
+        photos,
+        consentedAt: new Date().toISOString(),
       },
     },
     { subject: `New listing: ${title} — ${name}`, html, replyTo: email },

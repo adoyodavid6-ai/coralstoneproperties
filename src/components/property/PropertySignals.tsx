@@ -97,7 +97,7 @@ export function OffPlanProgress({ property }: { property: Property }) {
 }
 
 export function LandToolkit({ property }: { property: Property }) {
-  if (property.type !== "land" || !property.titleType) return null;
+  if (property.type !== "land" || property.intent !== "sale" || !property.titleType) return null;
   const checklist = [
     "Confirm the title deed matches the seller's ID",
     "Run an official search at the land registry",

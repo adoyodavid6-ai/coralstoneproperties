@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { CheckShield, Check } from "@/components/ui/icons";
 
-export const metadata: Metadata = {
-  title: "How verification works — CoralStones",
-  description: "Every listing on CoralStones gets a free human review before it goes live. Paid checks add verified badges.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "How listing verification works",
+  description:
+    "Every listing gets a free human review before it goes live. See what we check, and what each paid check adds: listing, agent and title badges.",
+  path: "/verification",
+});
 
 const STAGES = [
   {
@@ -71,11 +74,11 @@ export default function VerificationPage() {
   return (
     <>
       <section className="bg-surface-dark px-6 py-18 text-center">
-        <p className="eyebrow text-white/60">Trust infrastructure</p>
+        <p className="eyebrow text-white/75">Trust infrastructure</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold text-white sm:text-5xl">
           How verification works
         </h1>
-        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/65">
+        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/75">
           Our team reviews every listing for free before it goes live, and marks it
           &ldquo;Reviewed&rdquo;. That is not a verified badge. Badges come only from the four checks below.
         </p>
@@ -151,7 +154,7 @@ export default function VerificationPage() {
                 className={`rounded-2xl border p-6 ${t.highlight ? "border-accent bg-surface-raised ring-2 ring-accent" : "border-line bg-surface-raised"}`}
               >
                 {t.highlight && (
-                  <span className="mb-3 inline-block rounded-full bg-accent px-3 py-0.5 text-xs font-semibold text-white">Recommended</span>
+                  <span className="mb-3 inline-block rounded-full bg-accent px-3 py-0.5 text-xs font-semibold text-ink-black">Recommended</span>
                 )}
                 <h3 className="font-semibold text-primary">{t.label}</h3>
                 <p className="figure mt-1 text-2xl font-semibold text-primary">{t.price}</p>
@@ -169,7 +172,7 @@ export default function VerificationPage() {
       {/* CTA */}
       <section className="bg-surface-dark py-12 text-center">
         <p className="font-semibold text-white">Ready to get your listing verified?</p>
-        <p className="mt-1 text-sm text-white/55">A verified badge builds buyer trust before the first enquiry.</p>
+        <p className="mt-1 text-sm text-white/75">A verified badge builds buyer trust before the first enquiry.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <ButtonLink href="/list" variant="coral">List a property</ButtonLink>
           <ButtonLink href="/search" variant="inverse">Browse listings</ButtonLink>

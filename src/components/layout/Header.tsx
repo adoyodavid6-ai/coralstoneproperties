@@ -251,7 +251,7 @@ export function Header() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search properties, areas…"
             aria-label="Search properties"
-            className="h-10 w-full rounded-l-lg border border-r-0 border-line-strong bg-surface-raised px-4 text-sm text-ink placeholder:text-ink-soft focus:border-accent focus:outline-none"
+            className="h-10 w-full rounded-l-lg border border-r-0 border-line-strong bg-surface-raised px-4 text-sm text-ink placeholder:text-ink-soft focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
           />
           <button
             type="submit"
@@ -311,10 +311,10 @@ export function Header() {
                             <span
                               aria-disabled
                               title="Coming soon"
-                              className="flex cursor-not-allowed items-center justify-between gap-2.5 px-4 py-2.5 text-sm text-white/40"
+                              className="flex cursor-not-allowed items-center justify-between gap-2.5 px-4 py-2.5 text-sm text-white/75"
                             >
                               {child.label}
-                              <span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-white/60">
+                              <span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-white/75">
                                 Soon
                               </span>
                             </span>
@@ -362,7 +362,7 @@ export function Header() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search properties, areas…"
               aria-label="Search properties"
-              className="h-11 w-full rounded-l-lg border border-r-0 border-line-strong bg-surface-raised px-4 text-sm text-ink placeholder:text-ink-soft focus:border-accent focus:outline-none"
+              className="h-11 w-full rounded-l-lg border border-r-0 border-line-strong bg-surface-raised px-4 text-sm text-ink placeholder:text-ink-soft focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
             />
             <button type="submit" aria-label="Search" className="grid h-11 w-12 shrink-0 place-items-center rounded-r-lg border border-line-strong bg-surface-muted text-primary">
               <Search className="h-5 w-5" />
@@ -395,7 +395,7 @@ export function Header() {
                   <div className="mb-2 ml-4 border-l border-line pl-4">
                     {n.children.map((child) =>
                       child.comingSoon ? (
-                        <span key={child.label} aria-disabled className="flex items-center justify-between gap-2 py-2.5 text-sm text-ink-soft/50">
+                        <span key={child.label} aria-disabled className="flex items-center justify-between gap-2 py-2.5 text-sm text-ink-soft">
                           {child.label}
                           <span className="rounded-full bg-surface-muted px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-ink-soft">
                             Soon

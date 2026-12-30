@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { privateMeta } from "@/lib/seo";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/dal";
 import { listThreadsForBuyer } from "@/lib/messaging/actions";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Messages" };
+export const metadata: Metadata = privateMeta("Messages");
 
 const fmt = (iso: string) =>
   new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
@@ -28,7 +29,7 @@ export default async function BuyerMessagesPage() {
           <p className="text-sm text-ink-soft">
             No conversations yet. Open a property and use <span className="font-medium text-primary">Message host</span> to start one.
           </p>
-          <Link href="/search" className="mt-4 inline-flex rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white hover:bg-accent-hover">
+          <Link href="/search" className="mt-4 inline-flex rounded-full bg-accent px-5 py-2 text-sm font-semibold text-ink-black hover:bg-accent-hover">
             Browse properties
           </Link>
         </div>
@@ -42,7 +43,7 @@ export default async function BuyerMessagesPage() {
                   <p className="text-xs text-ink-soft">Updated {fmt(t.last_message_at)}</p>
                 </div>
                 {t.buyer_unread > 0 && (
-                  <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-[11px] font-semibold text-white">
+                  <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-[11px] font-semibold text-ink-black">
                     {t.buyer_unread} new
                   </span>
                 )}

@@ -60,7 +60,7 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
       /* ignore malformed storage */
     }
     loaded.current = true;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+     
     setReady(true);
   }, []);
 

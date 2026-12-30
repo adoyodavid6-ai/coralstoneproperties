@@ -26,7 +26,9 @@ const en: Dict = {
   "hero.title": "Every listing reviewed before it goes live.",
   "hero.subtitle":
     "Our team reviews every listing before it goes live, and badges show which extra checks were done. Search with confidence across Kenya — sales, rentals, land, commercial and off-plan.",
-  "hero.searchPlaceholder": "Try “3 bed in Kilimani” or “land near Nairobi”",
+  "search.placeholder": "Area, property type or bedrooms",
+  "search.try": "Try",
+  "search.or": "or",
   "hero.search": "Search",
 
   "search.title": "Search properties",
@@ -88,7 +90,9 @@ const sw: Dict = {
   "hero.title": "Kila tangazo hukaguliwa kabla ya kuchapishwa.",
   "hero.subtitle":
     "Timu yetu hukagua kila tangazo kabla ya kuchapishwa, na beji huonyesha ukaguzi wa ziada uliofanywa. Tafuta kwa uhakika kote Kenya: mauzo, kodi, ardhi, biashara na ujenzi mpya.",
-  "hero.searchPlaceholder": "Jaribu “vyumba 3 Kilimani” au “ardhi karibu na Nairobi”",
+  "search.placeholder": "Eneo, aina ya mali au vyumba",
+  "search.try": "Jaribu",
+  "search.or": "au",
   "hero.search": "Tafuta",
 
   "search.title": "Tafuta mali",

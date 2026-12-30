@@ -8,7 +8,7 @@ import { Eye, EyeOff } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 
 /** Password input with a show/hide eye toggle. Optionally controlled. */
-function PasswordField({
+export function PasswordField({
   label,
   name,
   autoComplete,
@@ -69,10 +69,10 @@ export function AuthForm({ mode, next }: { mode: "sign-in" | "sign-up"; next: st
       <input type="hidden" name="next" value={next} />
 
       {state?.error && (
-        <p className="rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger">{state.error}</p>
+        <p role="alert" className="rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger">{state.error}</p>
       )}
       {state?.message && (
-        <p className="rounded-lg bg-verified-soft px-3 py-2 text-sm text-verified">{state.message}</p>
+        <p role="status" className="rounded-lg bg-verified-soft px-3 py-2 text-sm text-verified">{state.message}</p>
       )}
 
       {isSignUp && (
@@ -104,6 +104,14 @@ export function AuthForm({ mode, next }: { mode: "sign-in" | "sign-up"; next: st
         onChange={isSignUp ? setPassword : undefined}
       />
 
+      {!isSignUp && (
+        <p className="-mt-2 text-right text-sm">
+          <Link href="/account/forgot-password" className="font-medium text-accent hover:brightness-90">
+            Forgotten your password?
+          </Link>
+        </p>
+      )}
+
       {isSignUp && (
         <div>
           <PasswordField
@@ -124,7 +132,7 @@ export function AuthForm({ mode, next }: { mode: "sign-in" | "sign-up"; next: st
       <button
         type="submit"
         disabled={pending || mismatch}
-        className="w-full rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-60"
+        className="w-full rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-ink-black transition-colors hover:bg-accent-hover disabled:opacity-60"
       >
         {pending ? "Please wait…" : isSignUp ? "Create account" : "Sign in"}
       </button>

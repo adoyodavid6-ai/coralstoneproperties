@@ -22,15 +22,13 @@ import { Close } from "@/components/ui/icons";
 export default function ComparePage() {
   const { ids, remove, clear } = useCompare();
   const { currency } = useLocale();
-  const [items, setItems] = useState<Property[]>([]);
+  const [fetched, setItems] = useState<Property[]>([]);
+  const items = fetched.filter((p) => ids.includes(p.id));
 
   const idKey = ids.join(",");
   useEffect(() => {
     let active = true;
-    if (!ids.length) {
-      setItems([]);
-      return;
-    }
+    if (!ids.length) return;
     fetchListingsByIds(ids).then((r) => {
       if (active) setItems(r);
     });

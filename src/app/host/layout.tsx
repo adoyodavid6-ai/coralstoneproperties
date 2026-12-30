@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { privateMeta } from "@/lib/seo";
 import { requireOwner } from "@/lib/auth/roles";
 import { signOutAction } from "@/lib/auth/actions";
 import { LogOut } from "@/components/ui/icons";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = privateMeta("Host dashboard");
 
 const NAV = [
   { href: "/host", label: "Overview" },

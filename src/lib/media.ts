@@ -1,16 +1,22 @@
+import type { Property } from "@/lib/types";
+
 /**
- * Master switch for real vs. placeholder media.
- *
- * While `false`, the site renders branded placeholders instead of the (stock)
- * listing photos and hero images, shows initials monograms instead of agent
- * avatars, and hides photo counts. The "video / 3D-tour / drone" badges are
- * removed outright (no real media ever existed behind them).
- *
- * Flip to `true` once real photography is uploaded — every image call site
- * (SmartImage, Avatar, the home hero) reads this flag, so no other edits are
- * needed to switch the real photos back on.
+ * True for a photo we may show as the real property or person. The bundled
+ * samples point at stock photos, which must never stand in for a real listing,
+ * so they get the branded placeholder instead.
  */
-export const SHOW_REAL_MEDIA = false;
+export function isRealPhoto(src: string | null | undefined): src is string {
+  return !!src && !src.startsWith("https://images.unsplash.com/");
+}
+
+/** A listing's own photos, each with alt text. */
+export function listingPhotos(
+  p: Pick<Property, "title" | "images" | "imageAlts">,
+): { src: string; alt: string }[] {
+  return p.images
+    .map((src, i) => ({ src, alt: p.imageAlts?.[i]?.trim() || `${p.title}, photo ${i + 1}` }))
+    .filter((photo) => isRealPhoto(photo.src));
+}
 
 /**
  * Master switch for the demo inventory (seed listings + fictional agents).

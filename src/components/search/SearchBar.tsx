@@ -17,10 +17,13 @@ export function SearchBar({
   variant = "hero",
   defaultQ = "",
   defaultIntent = "sale",
+  examples = [],
 }: {
   variant?: "hero" | "compact";
   defaultQ?: string;
   defaultIntent?: ListingIntent | "all";
+  /** Searches known to return results right now. */
+  examples?: string[];
 }) {
   const router = useRouter();
   const { t, locale } = useLocale();
@@ -71,12 +74,17 @@ export function SearchBar({
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder={t("hero.searchPlaceholder")}
+          placeholder={
+            examples.length
+              ? `${t("search.try")} ${examples.map((e) => `“${e}”`).join(` ${t("search.or")} `)}`
+              : t("search.placeholder")
+          }
           aria-label="Search properties"
-          className="min-w-0 flex-1 bg-transparent py-2.5 text-[15px] text-primary placeholder:text-ink-soft/70 focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent py-2.5 text-[15px] text-primary placeholder:text-ink-soft focus:outline-none"
         />
         <button
           type="submit"
+          aria-label={t("hero.search")}
           className="inline-flex h-11 items-center gap-2 rounded-full bg-ink-black px-6 text-sm font-medium text-white transition-colors hover:bg-primary-hover"
         >
           <Search className="h-4 w-4 sm:hidden" />

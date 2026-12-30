@@ -138,7 +138,7 @@ export default function AdminBranding() {
         </div>
         <button
           onClick={() => setSelectedId(addProjectBrand())}
-          className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-hover"
+          className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-ink-black hover:bg-accent-hover"
         >
           + Add project
         </button>

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { checkAdminHeader } from "@/lib/admin/basicAuth";
 import { updateSupabaseSession } from "@/lib/supabase/proxy-session";
 
 /**
@@ -32,31 +33,9 @@ export async function proxy(request: NextRequest) {
 }
 
 function adminGate(request: NextRequest) {
-  const expectedPass = process.env.ADMIN_PASSWORD;
-  const expectedUser = process.env.ADMIN_USER || "admin";
-
-  if (!expectedPass) {
-    // No password set → open in dev, hidden (404) in production.
-    if (process.env.NODE_ENV === "production") {
-      return new NextResponse("Not found.", { status: 404 });
-    }
-    return NextResponse.next();
-  }
-
-  const header = request.headers.get("authorization");
-  if (header?.startsWith("Basic ")) {
-    try {
-      const decoded = atob(header.slice(6));
-      const sep = decoded.indexOf(":");
-      const user = decoded.slice(0, sep);
-      const pass = decoded.slice(sep + 1);
-      if (user === expectedUser && pass === expectedPass) {
-        return NextResponse.next();
-      }
-    } catch {
-      // malformed header → fall through to the 401 challenge
-    }
-  }
+  const access = checkAdminHeader(request.headers.get("authorization"));
+  if (access === "ok") return NextResponse.next();
+  if (access === "unconfigured") return new NextResponse("Not found.", { status: 404 });
 
   return new NextResponse("Authentication required.", {
     status: 401,

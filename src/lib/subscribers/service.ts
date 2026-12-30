@@ -4,7 +4,6 @@
  * admin console. All go through the service-role client, since both the
  * `subscribers` and `campaigns` tables are fully RLS-locked.
  */
-import { headers } from "next/headers";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 
 export type SubscriberStatus = "pending" | "confirmed" | "unsubscribed";
@@ -34,31 +33,6 @@ export type SubscriberStats = {
   pending: number;
   unsubscribed: number;
 };
-
-/**
- * Re-check admin auth inside server actions / mutations. Defence in depth on
- * top of the Basic-Auth proxy (src/proxy.ts) — the browser replays the Basic
- * credentials on every same-origin request, including server-action POSTs.
- * Throws when the caller isn't authenticated.
- */
-export async function assertAdmin(): Promise<void> {
-  const expectedPass = process.env.ADMIN_PASSWORD;
-  const expectedUser = process.env.ADMIN_USER || "admin";
-
-  // Mirror proxy.ts: no password set → open in dev, denied in production.
-  if (!expectedPass) {
-    if (process.env.NODE_ENV === "production") throw new Error("Unauthorized");
-    return;
-  }
-
-  const header = (await headers()).get("authorization");
-  if (header?.startsWith("Basic ")) {
-    const decoded = Buffer.from(header.slice(6), "base64").toString("utf8");
-    const sep = decoded.indexOf(":");
-    if (decoded.slice(0, sep) === expectedUser && decoded.slice(sep + 1) === expectedPass) return;
-  }
-  throw new Error("Unauthorized");
-}
 
 export async function getSubscribers(): Promise<Subscriber[]> {
   const sb = getSupabaseAdmin();

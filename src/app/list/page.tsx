@@ -3,9 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
-import { CheckShield, Pin, Camera, Phone, Users, Sparkle, Chevron } from "@/components/ui/icons";
+import { CheckShield, Pin, Phone, Users, Sparkle, Chevron } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 import { sendListingLead } from "@/lib/leads/actions";
+import { PhotoUploader, readyPhotos, type FormPhoto } from "@/components/list/PhotoUploader";
+import { MIN_PHOTOS } from "@/lib/listingPhotos/rules";
 import { startVerificationPayment } from "@/lib/payment/actions";
 
 // ── Types ────────────────────────────────────────────────────────────────────
@@ -96,6 +98,7 @@ function PillRadio<T extends string>({
         <button
           key={o.value}
           type="button"
+          aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
           className={cn(
             "flex flex-col items-start rounded-xl border px-4 py-3 text-left text-sm transition-all",
@@ -114,23 +117,38 @@ function PillRadio<T extends string>({
 }
 
 function Field({
-  label, hint, children,
+  label, hint, group, children,
 }: {
-  label: string; hint?: string; children: React.ReactNode;
+  label: string; hint?: string;
+  /** Set when the field holds several controls, such as a row of choices. */
+  group?: boolean;
+  children: React.ReactNode;
 }) {
+  const text = (
+    <>
+      {label}
+      {hint && <span className="ml-1.5 text-xs font-normal text-ink-soft">{hint}</span>}
+    </>
+  );
+  const textCls = "mb-1.5 block text-sm font-semibold text-primary";
+  if (group) {
+    return (
+      <fieldset>
+        <legend className={textCls}>{text}</legend>
+        {children}
+      </fieldset>
+    );
+  }
   return (
-    <div>
-      <label className="mb-1.5 block text-sm font-semibold text-primary">
-        {label}
-        {hint && <span className="ml-1.5 text-xs font-normal text-ink-soft">{hint}</span>}
-      </label>
+    <label className="block">
+      <span className={textCls}>{text}</span>
       {children}
-    </div>
+    </label>
   );
 }
 
 const inputCls =
-  "w-full rounded-lg border border-line bg-surface-raised px-3.5 py-2.5 text-sm text-primary placeholder:text-ink-soft/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 transition-colors";
+  "w-full rounded-lg border border-line bg-surface-raised px-3.5 py-2.5 text-sm text-primary placeholder:text-ink-soft focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 transition-colors";
 
 // ── Progress bar ──────────────────────────────────────────────────────────────
 const STEPS = ["Listing type", "Property details", "Description & photos", "Contact & review"];
@@ -162,6 +180,10 @@ export default function ListPropertyPage() {
   const [pending, setPending]  = useState(false);
   const [error, setError]      = useState("");
   const [company, setCompany]  = useState(""); // honeypot
+  const [photos, setPhotos]    = useState<FormPhoto[]>([]);
+  const [consent, setConsent]  = useState(false);
+  // Groups this form's photo uploads. Made on first use, so the server and browser agree.
+  const [submission]           = useState(() => (typeof window === "undefined" ? "" : crypto.randomUUID()));
 
   const set = <K extends keyof FormData>(k: K, v: FormData[K]) =>
     setData((d) => ({ ...d, [k]: v }));
@@ -172,7 +194,7 @@ export default function ListPropertyPage() {
     setError("");
 
     // 1) Capture the listing enquiry first — never lost even if payment is abandoned.
-    const res = await sendListingLead({ ...data, company });
+    const res = await sendListingLead({ ...data, photos: readyPhotos(photos), consent, company });
     if (!res.ok) {
       setPending(false);
       setError(res.error ?? "Something went wrong. Please try again.");
@@ -211,8 +233,9 @@ export default function ListPropertyPage() {
   function canAdvance() {
     if (step === 1) return data.intent && data.propertyType && data.country;
     if (step === 2) return data.title && data.city && data.price;
-    if (step === 3) return data.description.length >= 20;
-    if (step === 4) return data.ownerType && data.name && data.email && data.phone;
+    // Wait for photos still on their way, so none is lost.
+    if (step === 3) return data.description.length >= 20 && photos.every((p) => p.path || p.error);
+    if (step === 4) return data.ownerType && data.name && data.email && data.phone && consent;
     return true;
   }
 
@@ -232,6 +255,8 @@ export default function ListPropertyPage() {
         <p className="mt-3 max-w-sm text-ink-soft">
           Our team will review your listing as quickly as we can. Once it passes, it goes
           live across the platform.
+          {readyPhotos(photos).length < MIN_PHOTOS &&
+            ` It needs at least ${MIN_PHOTOS} photos first, so we'll contact you for the rest.`}
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <ButtonLink href="/" variant="coral">Back to home</ButtonLink>
@@ -245,12 +270,12 @@ export default function ListPropertyPage() {
     <>
       {/* ── Hero ──────────────────────────────────────────────────────────── */}
       <section className="bg-surface-dark px-6 py-14 text-center">
-        <p className="eyebrow text-white/60">CoralStones Properties Listings</p>
+        <p className="eyebrow text-white/75">CoralStones Properties</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold text-white sm:text-5xl">
           List on East Africa&apos;s<br />
           <span className="text-rose">trust-first</span> platform
         </h1>
-        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/65">
+        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/75">
           Put your property in front of serious buyers and tenants across
           Kenya. Every listing gets a free review, and paid checks can add
           verified badges.
@@ -284,7 +309,7 @@ export default function ListPropertyPage() {
           {/* ── Step 1: Listing type ─────────────────────────────────────── */}
           {step === 1 && (
             <div className="space-y-8">
-              <Field label="What is the purpose of this listing?">
+              <Field group label="What is the purpose of this listing?">
                 <PillRadio
                   options={INTENTS}
                   value={data.intent}
@@ -293,7 +318,7 @@ export default function ListPropertyPage() {
                 />
               </Field>
 
-              <Field label="Property type">
+              <Field group label="Property type">
                 <PillRadio
                   options={TYPES}
                   value={data.propertyType}
@@ -302,13 +327,14 @@ export default function ListPropertyPage() {
                 />
               </Field>
 
-              <Field label="Country">
+              <Field group label="Country">
                 <div className="mt-2 grid gap-3 sm:grid-cols-2">
                   {COUNTRIES.map((c) => (
                     <button
                       key={c.value}
                       type="button"
                       disabled={c.comingSoon}
+                      aria-pressed={data.country === c.value}
                       onClick={() => set("country", c.value)}
                       title={c.comingSoon ? "Coming soon" : undefined}
                       className={cn(
@@ -361,9 +387,10 @@ export default function ListPropertyPage() {
                   />
                 </Field>
 
-                <Field label="Price" hint="asking price">
+                <Field group label="Price" hint="asking price">
                   <div className="flex gap-2">
                     <select
+                      aria-label="Currency"
                       // Strip w-full from inputCls — cn() can't merge, so w-full
                       // would otherwise override the fixed width and hog the row.
                       className={cn(inputCls.replace("w-full", "w-20"), "shrink-0 px-2")}
@@ -374,6 +401,8 @@ export default function ListPropertyPage() {
                     </select>
                     <input
                       className={cn(inputCls, "flex-1")}
+                      aria-label="Price"
+                      inputMode="numeric"
                       placeholder={data.intent === "short_let" ? "per night" : "0"}
                       value={data.price}
                       onChange={(e) => set("price", e.target.value)}
@@ -443,14 +472,7 @@ export default function ListPropertyPage() {
                 </p>
               </Field>
 
-              {/* Online photo upload arrives with the real-listings launch (Stage 6). */}
-              <div className="flex items-start gap-3 rounded-xl border border-line bg-surface px-5 py-4">
-                <Camera className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
-                <p className="text-sm text-ink-soft">
-                  <span className="font-semibold text-primary">Photos come next.</span> After you
-                  submit, our team will contact you to collect them.
-                </p>
-              </div>
+              <PhotoUploader submission={submission} photos={photos} onChange={setPhotos} />
 
               <div className="rounded-xl border border-brand-soft bg-brand-soft/40 px-5 py-4">
                 <p className="flex items-center gap-2 text-sm font-semibold text-primary">
@@ -469,9 +491,9 @@ export default function ListPropertyPage() {
           {step === 4 && (
             <div className="space-y-8">
               <div className="space-y-5">
-                <h3 className="font-serif text-lg font-semibold text-primary">Your details</h3>
+                <h2 className="font-serif text-lg font-semibold text-primary">Your details</h2>
 
-                <Field label="You are listing as">
+                <Field group label="You are listing as">
                   <PillRadio
                     options={OWNER_TYPES}
                     value={data.ownerType}
@@ -514,7 +536,7 @@ export default function ListPropertyPage() {
               {/* Verification tier */}
               <div className="space-y-4">
                 <div>
-                  <h3 className="font-serif text-lg font-semibold text-primary">Review and verification</h3>
+                  <h2 className="font-serif text-lg font-semibold text-primary">Review and verification</h2>
                   <p className="mt-1 text-sm text-ink-soft">
                     The review is free for every listing. Choose a paid check only if you want a
                     verified badge.
@@ -526,6 +548,7 @@ export default function ListPropertyPage() {
                     <button
                       key={t.value}
                       type="button"
+                      aria-pressed={data.verifTier === t.value}
                       onClick={() => set("verifTier", t.value)}
                       className={cn(
                         "relative flex flex-col rounded-xl border p-4 text-left transition-all",
@@ -536,7 +559,7 @@ export default function ListPropertyPage() {
                       )}
                     >
                       {t.highlight && (
-                        <span className="absolute right-3 top-3 rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold text-white">
+                        <span className="absolute right-3 top-3 rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold text-ink-black">
                           Popular
                         </span>
                       )}
@@ -561,6 +584,21 @@ export default function ListPropertyPage() {
             </div>
           )}
 
+          {step === 4 && (
+            <label className="mt-8 flex items-start gap-3 text-sm text-ink-soft">
+              <input
+                type="checkbox"
+                checked={consent}
+                onChange={(e) => setConsent(e.target.checked)}
+                className="mt-0.5 h-5 w-5 shrink-0 accent-[#a83c16]"
+              />
+              <span>
+                I own this property, or the owner has given me permission to list it. The details and
+                photos are true and mine to use.
+              </span>
+            </label>
+          )}
+
           {/* ── Navigation buttons ────────────────────────────────────────── */}
           <div className={cn("mt-10 flex", step > 1 ? "justify-between" : "justify-end")}>
             {step > 1 && (
@@ -582,7 +620,7 @@ export default function ListPropertyPage() {
                 className={cn(
                   "flex items-center gap-2 rounded-full px-7 py-2.5 text-sm font-semibold transition-all",
                   canAdvance()
-                    ? "bg-accent text-white hover:bg-accent-hover"
+                    ? "bg-accent text-ink-black hover:bg-accent-hover"
                     : "cursor-not-allowed bg-line text-ink-soft",
                 )}
               >
@@ -597,7 +635,7 @@ export default function ListPropertyPage() {
                 className={cn(
                   "flex items-center gap-2 rounded-full px-7 py-2.5 text-sm font-semibold transition-all",
                   canAdvance() && !pending
-                    ? "bg-accent text-white hover:bg-accent-hover"
+                    ? "bg-accent text-ink-black hover:bg-accent-hover"
                     : "cursor-not-allowed bg-line text-ink-soft",
                 )}
               >
@@ -619,7 +657,7 @@ export default function ListPropertyPage() {
           />
 
           {step === 4 && error && (
-            <p className="mt-4 rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger">
+            <p role="alert" className="mt-4 rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger">
               {error}
             </p>
           )}
@@ -645,7 +683,7 @@ export default function ListPropertyPage() {
                 icon: <Pin className="h-6 w-6 text-accent" />,
                 step: "01",
                 title: "Submit your listing",
-                body: "Fill in the details and choose the free review or a paid check. We ask for photos afterwards.",
+                body: "Fill in the details, add your photos, and choose the free review or a paid check.",
               },
               {
                 icon: <CheckShield className="h-6 w-6 text-accent" />,
@@ -668,7 +706,7 @@ export default function ListPropertyPage() {
                 </div>
                 <div>
                   <p className="figure text-xs font-semibold text-accent">{s.step}</p>
-                  <h3 className="mt-1 font-semibold text-primary">{s.title}</h3>
+                  <h2 className="mt-1 font-semibold text-primary">{s.title}</h2>
                   <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{s.body}</p>
                 </div>
               </div>
@@ -680,7 +718,7 @@ export default function ListPropertyPage() {
       {/* ── Bottom CTA ────────────────────────────────────────────────────── */}
       <section className="bg-surface-dark py-12 text-center">
         <p className="font-semibold text-white">Need help listing or want a managed service?</p>
-        <p className="mt-1 text-sm text-white/55">
+        <p className="mt-1 text-sm text-white/75">
           Talk to our team — we&apos;ll handle the whole process for you.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">

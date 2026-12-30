@@ -9,9 +9,9 @@ import { useMotion } from "@/lib/motion/MotionProvider";
  * property photos. Replaces the old single looping video.
  *
  * - All frames live in `/media/hero/hero-NN.webp` (1920-wide, ~200-400KB each).
- * - The first frame paints instantly (SSR + priority); the rest of the stack
- *   only mounts after the browser is idle, so the crossfade never competes
- *   with the critical first paint.
+ * - The first frame paints instantly (SSR + priority). Each later frame is
+ *   fetched only while the one before it is showing, so a short visit never
+ *   downloads all twelve.
  * - Reduced-motion / data-saver visitors get the first frame as a static still.
  */
 const COUNT = 12;
@@ -19,6 +19,10 @@ const IMAGES = Array.from(
   { length: COUNT },
   (_, i) => `/media/hero/hero-${String(i + 1).padStart(2, "0")}.webp`,
 );
+
+/** Phones crop the sides off, so they need a picture about 1.3 screens wide. */
+const srcSetFor = (src: string) => `${src.replace(".webp", "-960.webp")} 960w, ${src} 1920w`;
+const SIZES = "(max-width: 640px) 130vw, 100vw";
 
 // How long each photo holds before flipping, and how long the crossfade runs.
 const HOLD_MS = 5000;
@@ -28,26 +32,24 @@ export function HeroSlideshow({ className = "" }: { className?: string }) {
   const { tier } = useMotion();
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState(0);
+  // How many frames have been asked for so far: the current one plus the next.
+  const [loaded, setLoaded] = useState(1);
 
-  // Defer the full image stack until idle — first paint only waits on frame 1.
+  // Leave the connection to the page itself first, then fetch the next frame.
   useEffect(() => {
     if (tier === "off") return;
-    const win = window as typeof window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-    if (win.requestIdleCallback) {
-      const id = win.requestIdleCallback(() => setReady(true), { timeout: 2000 });
-      return () => win.cancelIdleCallback?.(id);
-    }
-    const id = setTimeout(() => setReady(true), 300);
+    const id = setTimeout(() => setReady(true), 2500);
     return () => clearTimeout(id);
   }, [tier]);
 
   // Advance to the next photo on an interval once the stack is mounted.
   useEffect(() => {
     if (!ready || tier === "off") return;
-    const id = setInterval(() => setActive((i) => (i + 1) % COUNT), HOLD_MS);
+    const id = setInterval(() => {
+      if (document.hidden) return;
+      setActive((i) => (i + 1) % COUNT);
+      setLoaded((n) => Math.min(COUNT, n + 1));
+    }, HOLD_MS);
     return () => clearInterval(id);
   }, [ready, tier]);
 
@@ -57,6 +59,8 @@ export function HeroSlideshow({ className = "" }: { className?: string }) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
+        srcSet={srcSetFor(IMAGES[0])}
+        sizes={SIZES}
         src={IMAGES[0]}
         alt=""
         aria-hidden
@@ -68,15 +72,16 @@ export function HeroSlideshow({ className = "" }: { className?: string }) {
 
   return (
     <div aria-hidden className="relative h-full w-full">
-      {IMAGES.map((src, i) => (
+      {IMAGES.slice(0, loaded + 1).map((src, i) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           key={src}
+          srcSet={srcSetFor(src)}
+          sizes={SIZES}
           src={src}
           alt=""
           className={`absolute inset-0 h-full w-full object-cover transition-opacity ease-in-out ${className}`}
           style={{ opacity: i === active ? 1 : 0, transitionDuration: `${FADE_MS}ms` }}
-          loading={i === 0 ? "eager" : "lazy"}
           fetchPriority={i === 0 ? "high" : "low"}
         />
       ))}

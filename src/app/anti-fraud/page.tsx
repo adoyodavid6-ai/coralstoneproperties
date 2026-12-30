@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { pageMeta } from "@/lib/seo";
 import { ButtonLink } from "@/components/ui/Button";
 import { CheckShield, Flag, Check } from "@/components/ui/icons";
 
-export const metadata: Metadata = {
-  title: "Anti-fraud policy — CoralStones",
-  description: "How CoralStones prevents property fraud and what to do if you encounter suspicious activity.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Anti-fraud policy",
+  description:
+    "How we work to prevent property fraud in Kenya, the warning signs to look for, and what to do if a listing or agent seems suspicious.",
+  path: "/anti-fraud",
+});
 
 const SCAMS = [
   {
@@ -35,9 +37,9 @@ export default function AntiFraudPage() {
   return (
     <>
       <section className="bg-surface-dark px-6 py-18 text-center">
-        <p className="eyebrow text-white/60">Safety first</p>
+        <p className="eyebrow text-white/75">Safety first</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold text-white sm:text-5xl">Anti-fraud policy</h1>
-        <p className="mx-auto mt-4 max-w-xl text-base text-white/65">
+        <p className="mx-auto mt-4 max-w-xl text-base text-white/75">
           Property fraud is one of the biggest financial risks facing East African buyers.
           Here is how we protect you — and how to protect yourself.
         </p>

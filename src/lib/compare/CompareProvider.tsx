@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext } from "react";
+import { parseList, useStoredString } from "@/lib/useStoredString";
 
 const KEY = "vpl.compare";
 const MAX = 4;
@@ -17,21 +18,9 @@ interface CompareCtx {
 const Ctx = createContext<CompareCtx | null>(null);
 
 export function CompareProvider({ children }: { children: React.ReactNode }) {
-  const [ids, setIds] = useState<string[]>([]);
-
-  useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(KEY);
-      if (raw) setIds(JSON.parse(raw));
-    } catch {
-      /* ignore malformed storage */
-    }
-  }, []);
-
-  const persist = (next: string[]) => {
-    setIds(next);
-    window.localStorage.setItem(KEY, JSON.stringify(next));
-  };
+  const [raw, setRaw] = useStoredString(KEY);
+  const ids = parseList<string>(raw);
+  const persist = (next: string[]) => setRaw(JSON.stringify(next));
 
   const has = (id: string) => ids.includes(id);
   const toggle = (id: string) => {

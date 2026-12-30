@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { parseList, useStoredString } from "@/lib/useStoredString";
 import { Star, Close, Chevron } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 
@@ -24,24 +25,13 @@ function labelFor(qs: string): string {
 }
 
 /** Save the current search (URL params) to localStorage and recall it later. */
-export function SaveSearch() {
-  const [saved, setSaved] = useState<Saved[]>([]);
+export function SaveSearch({ label = "Save search" }: { label?: string }) {
+  const [raw, setRaw] = useStoredString(KEY);
+  const saved = parseList<Saved>(raw);
   const [open, setOpen] = useState(false);
   const [justSaved, setJustSaved] = useState(false);
 
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(KEY);
-      if (raw) setSaved(JSON.parse(raw));
-    } catch {
-      /* ignore */
-    }
-  }, []);
-
-  const persist = (next: Saved[]) => {
-    setSaved(next);
-    localStorage.setItem(KEY, JSON.stringify(next));
-  };
+  const persist = (next: Saved[]) => setRaw(JSON.stringify(next));
 
   const save = () => {
     const query = window.location.search.replace(/^\?/, "");
@@ -62,7 +52,7 @@ export function SaveSearch() {
         className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface-raised px-3 py-2 text-sm font-medium text-primary transition-colors hover:border-accent hover:text-accent"
       >
         <Star className="h-4 w-4" />
-        <span className="hidden sm:inline">{justSaved ? "Saved!" : "Save search"}</span>
+        <span>{justSaved ? "Saved!" : label}</span>
       </button>
 
       {saved.length > 0 && (

@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { LEGAL } from "@/lib/legal";
 import { LegalRow } from "@/components/ui/LegalRow";
 
-export const metadata: Metadata = {
-  title: "Terms of service & privacy — CoralStones",
-  description: "CoralStones' terms of service, privacy policy and acceptable use rules.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Terms of service and privacy",
+  description:
+    "The terms of service, privacy policy and acceptable use rules for using CoralStones Properties.",
+  path: "/terms",
+});
 
 function Section({ id, title, children }: { id?: string; title: string; children: React.ReactNode }) {
   return (
@@ -21,13 +24,13 @@ export default function TermsPage() {
   return (
     <>
       <section className="bg-surface-dark px-6 py-14 text-center">
-        <p className="eyebrow text-white/60">Legal</p>
+        <p className="eyebrow text-white/75">Legal</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold text-white">Terms &amp; privacy</h1>
-        <p className="mx-auto mt-4 max-w-md text-white/65">
-          By using CoralStones Properties Listings, you agree to these terms.
+        <p className="mx-auto mt-4 max-w-md text-white/75">
+          By using CoralStones Properties, you agree to these terms.
           They are written in plain language — not legalese.
         </p>
-        <p className="mt-4 text-xs text-white/40">Effective date: 1 January 2026</p>
+        <p className="mt-4 text-xs text-white/75">Effective date: 1 January 2026</p>
       </section>
 
       {/* Quick nav */}
@@ -51,7 +54,7 @@ export default function TermsPage() {
         <div className="mx-auto max-w-2xl space-y-10">
 
           <Section id="using" title="1. Using the platform">
-            <p>CoralStones Properties Listings (&quot;CoralStones&quot;, &quot;we&quot;, &quot;us&quot;) is a property marketplace operating in Kenya. We connect buyers, tenants and investors with agents and property owners.</p>
+            <p>CoralStones Properties (&quot;CoralStones&quot;, &quot;we&quot;, &quot;us&quot;) is a property marketplace operating in Kenya. We connect buyers, tenants and investors with agents and property owners.</p>
             <p>You must be at least 18 years old to use the platform. By registering or making an enquiry, you confirm you are acting in your own right or with proper authority on behalf of another person.</p>
             <p>You agree not to use the platform to post fraudulent listings, impersonate agents, scrape data, or engage in any activity that harms other users or the integrity of the platform.</p>
           </Section>
@@ -98,7 +101,7 @@ export default function TermsPage() {
           </Section>
 
           <Section id="legal" title="9. Legal identity & contact">
-            <p>{LEGAL.entity} is the operator of CoralStones Properties Listings, registered in {LEGAL.country}.</p>
+            <p>{LEGAL.entity} is the operator of CoralStones Properties, registered in {LEGAL.country}.</p>
             <ul className="list-disc space-y-1.5 pl-4">
               <LegalRow label="Company registration no." value={LEGAL.registrationNumber} />
               <LegalRow label="KRA PIN" value={LEGAL.kraPin} />

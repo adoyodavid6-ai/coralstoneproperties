@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { privateMeta } from "@/lib/seo";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/dal";
@@ -8,7 +9,7 @@ import { FileText, Download, LogOut, User, Check, Clock, Close } from "@/compone
 import { cn } from "@/lib/cn";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "My account" };
+export const metadata: Metadata = privateMeta("My account");
 
 const STATUS_META: Record<
   BuyerDoc["status"],
@@ -95,7 +96,7 @@ export default async function AccountPage() {
             </p>
             <Link
               href="/search"
-              className="mt-4 inline-flex rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white hover:bg-accent-hover"
+              className="mt-4 inline-flex rounded-full bg-accent px-5 py-2 text-sm font-semibold text-ink-black hover:bg-accent-hover"
             >
               Browse properties
             </Link>

@@ -1,18 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
 import { Camera, Close, Chevron } from "@/components/ui/icons";
 import { useMotion } from "@/lib/motion/MotionProvider";
-import { SHOW_REAL_MEDIA } from "@/lib/media";
+import { listingPhotos } from "@/lib/media";
+import { useDialog } from "@/lib/useDialog";
 import type { Property } from "@/lib/types";
 
 export function Gallery({ property }: { property: Property }) {
-  const images = property.images;
+  const images = listingPhotos(property);
   const [open, setOpen] = useState(false);
   const [idx, setIdx] = useState(0);
   const { stopScroll, startScroll } = useMotion();
+
+  const dialog = useRef<HTMLDivElement>(null);
+  useDialog(dialog, open, () => setOpen(false));
 
   const go = (d: number) =>
     setIdx((i) => (i + d + images.length) % images.length);
@@ -22,7 +26,6 @@ export function Gallery({ property }: { property: Property }) {
     // Freeze Lenis smooth scroll while the lightbox is open.
     stopScroll();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
       if (e.key === "ArrowRight") go(1);
       if (e.key === "ArrowLeft") go(-1);
     };
@@ -39,9 +42,9 @@ export function Gallery({ property }: { property: Property }) {
     setOpen(true);
   };
 
-  // While real media is off, show a single branded placeholder — no thumbnail
+  // Without photos, show a single branded placeholder — no thumbnail
   // grid, lightbox or photo counts for photography that isn't there yet.
-  if (!SHOW_REAL_MEDIA) {
+  if (images.length === 0) {
     return (
       <div className="h-56 overflow-hidden rounded-2xl sm:h-[440px]">
         <MediaPlaceholder label="Photos coming soon" />
@@ -57,17 +60,17 @@ export function Gallery({ property }: { property: Property }) {
           className="relative col-span-4 row-span-2 h-56 sm:col-span-2 sm:h-full"
           aria-label="Open gallery"
         >
-          <SmartImage src={images[0]} alt={`${property.title} — main photo`} priority />
+          <SmartImage src={images[0].src} alt={images[0].alt} priority />
         </button>
 
-        {images.slice(1, 5).map((src, i) => (
+        {images.slice(1, 5).map((photo, i) => (
           <button
-            key={src + i}
+            key={photo.src}
             onClick={() => openAt(i + 1)}
             className="relative hidden h-full sm:block"
             aria-label={`Photo ${i + 2}`}
           >
-            <SmartImage src={src} alt={`${property.title} — photo ${i + 2}`} />
+            <SmartImage src={photo.src} alt={photo.alt} />
             {i === 3 && images.length > 5 && (
               <span className="absolute inset-0 grid place-items-center bg-black/60 text-sm font-semibold text-white backdrop-blur-sm">
                 +{images.length - 5} more
@@ -89,6 +92,7 @@ export function Gallery({ property }: { property: Property }) {
       {open && (
         <div
           className="fixed inset-0 z-50 flex flex-col bg-black/95 backdrop-blur"
+          ref={dialog}
           role="dialog"
           aria-modal="true"
           aria-label="Photo gallery"
@@ -114,7 +118,7 @@ export function Gallery({ property }: { property: Property }) {
               <Chevron className="h-6 w-6 rotate-90" />
             </button>
             <div className="h-full max-h-[80vh] w-full max-w-4xl overflow-hidden rounded-xl">
-              <SmartImage src={images[idx]} alt={`${property.title} — photo ${idx + 1}`} priority />
+              <SmartImage src={images[idx].src} alt={images[idx].alt} priority />
             </div>
             <button
               onClick={() => go(1)}

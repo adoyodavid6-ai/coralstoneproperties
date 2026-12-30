@@ -3,9 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getListingBySlug, getSimilar } from "@/lib/data/listings";
 import { INTENT_LABEL, TYPE_LABEL } from "@/lib/labels";
-import { daysOnMarket, formatNumber } from "@/lib/format";
-import { SITE_URL } from "@/lib/site";
-import { SHOW_REAL_MEDIA } from "@/lib/media";
+import { daysOnMarket, formatNumber, priceLabel } from "@/lib/format";
+import { listingPhotos } from "@/lib/media";
+import { SHARE_IMAGE, breadcrumbJsonLd, listingJsonLd, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Gallery } from "@/components/property/Gallery";
 import { BookingWidget } from "@/components/property/BookingWidget";
 import { ImmersiveGallery } from "@/components/showcase/ImmersiveGallery";
@@ -43,15 +44,22 @@ export async function generateMetadata({
   const { slug } = await params;
   const p = await getListingBySlug(slug);
   if (!p) return { title: "Property not found" };
-  return {
-    title: p.title,
-    description: p.description.slice(0, 155),
-    // While real media is off, inherit the branded OG card instead of a stock photo.
-    openGraph: {
-      title: p.title,
-      ...(SHOW_REAL_MEDIA ? { images: [p.images[0]] } : {}),
-    },
-  };
+  const photo = listingPhotos(p)[0];
+  const place = [p.area, p.county].filter((v, i, all) => v && all.indexOf(v) === i).join(", ");
+  return pageMeta({
+    title: `${p.title}, ${priceLabel(p)}`,
+    description: summarise(`${TYPE_LABEL[p.type]} ${INTENT_LABEL[p.intent].toLowerCase()} in ${place}. ${p.description}`),
+    path: `/property/${p.slug}`,
+    // The lead photo, cropped to 1200×630. Without one, the branded card.
+    ...(photo ? { image: { ...SHARE_IMAGE, url: `/property/${p.slug}/share-image`, alt: photo.alt } } : {}),
+  });
+}
+
+/** Cuts at a word, within the length search engines show. */
+function summarise(text: string, max = 155): string {
+  const flat = text.replace(/\s+/g, " ").trim();
+  if (flat.length <= max) return flat;
+  return `${flat.slice(0, max - 1).replace(/\s+\S*$/, "")}…`;
 }
 
 function Fact({
@@ -85,36 +93,8 @@ export default async function PropertyPage({
 
   const similar = await getSimilar(property, 3);
   const dom = daysOnMarket(property.listedOn);
-
-  // Structured data for search engines (schema.org). Price is the listing's native currency.
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: property.title,
-    description: property.description,
-    // Omit stock image URLs while real media is off (see src/lib/media.ts).
-    ...(SHOW_REAL_MEDIA ? { image: property.images } : {}),
-    category: TYPE_LABEL[property.type],
-    offers: {
-      "@type": "Offer",
-      price: property.price,
-      priceCurrency: property.currency,
-      availability:
-        property.status === "active"
-          ? "https://schema.org/InStock"
-          : "https://schema.org/LimitedAvailability",
-      url: `${SITE_URL}/property/${property.slug}`,
-    },
-    areaServed: {
-      "@type": "Place",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: property.county,
-        addressRegion: property.area,
-        addressCountry: property.country,
-      },
-    },
-  };
+  // Booked by the night or day: the booking box shows the costs, so no monthly sums.
+  const isStay = property.intent === "short_let" || property.type === "venue";
 
   const facts: { icon?: React.ReactNode; label: string; value: string }[] = [
     { label: "Type", value: TYPE_LABEL[property.type] },
@@ -135,9 +115,13 @@ export default async function PropertyPage({
 
   return (
     <div className="container-page py-6">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      <JsonLd data={listingJsonLd(property)} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: INTENT_LABEL[property.intent], path: `/search?intent=${property.intent}` },
+          { name: property.title, path: `/property/${property.slug}` },
+        ])}
       />
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-ink-soft">
@@ -163,7 +147,7 @@ export default async function PropertyPage({
         <div className="min-w-0 space-y-8">
           <Gallery property={property} />
 
-          <ImmersiveGallery images={property.images} title={property.title} />
+          <ImmersiveGallery images={listingPhotos(property).map((p) => p.src)} title={property.title} />
 
           {/* Title + verified strip */}
           <div>
@@ -217,7 +201,7 @@ export default async function PropertyPage({
           </section>
 
           {/* Decision intelligence */}
-          <CostIntelligence property={property} />
+          {!isStay && <CostIntelligence property={property} />}
 
           {/* Amenities */}
           <section className="rounded-2xl border border-line bg-surface-raised p-6 shadow-card" data-animate>
@@ -248,16 +232,19 @@ export default async function PropertyPage({
           <LocationIntelligence property={property} />
 
           {/* Report */}
-          <button className="inline-flex items-center gap-2 text-sm font-medium text-ink-soft hover:text-danger">
+          <Link
+            href={`/report?listing=${property.slug}`}
+            className="inline-flex items-center gap-2 text-sm font-medium text-ink-soft hover:text-danger"
+          >
             <Flag className="h-4 w-4" />
             Report this listing
-          </button>
+          </Link>
         </div>
 
         {/* Sticky conversion rail */}
         <aside>
           <div className="lg:sticky lg:top-24">
-            {property.intent === "short_let" || property.type === "venue" ? (
+            {isStay ? (
               <BookingWidget property={property} />
             ) : (
               <ConversionRail property={property} />
@@ -270,7 +257,7 @@ export default async function PropertyPage({
       {similar.length > 0 && (
         <section className="mt-16">
           <p className="eyebrow" data-animate="fade">Keep exploring</p>
-          <h2 className="mt-2 font-serif text-2xl font-semibold text-primary">Similar homes nearby</h2>
+          <h2 className="mt-2 font-serif text-2xl font-semibold text-primary">{property.type === "venue" ? "Similar venues" : property.type === "land" ? "Similar plots" : "Similar homes nearby"}</h2>
           <div className="mt-6">
             <PropertyShowcase properties={similar} stageHeight="clamp(320px, 46vh, 500px)" />
           </div>

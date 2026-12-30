@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { ButtonLink } from "@/components/ui/Button";
 import { Check, Sparkle, Star, Trend, Globe, Users, CheckShield } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 
-export const metadata: Metadata = {
-  title: "Premium Marketing & Sales — CoralStones Properties",
+export const metadata: Metadata = pageMeta({
+  title: "Premium marketing and sales",
   description:
-    "Get your property marketed to serious buyers. Active promotion across YouTube and social media, professional presentation, and a success-based commission — 5% on land, 3% on developments.",
-};
+    "Have your property marketed to serious buyers through YouTube and social media, with a success-based commission: 5% on land, 3% on developments.",
+  path: "/premium-marketing",
+});
 
 // ── The three listing options ────────────────────────────────────────────────
 const OPTIONS = [
@@ -131,7 +133,7 @@ export default function PremiumMarketingPage() {
               )}
             >
               {o.highlight && (
-                <span className="absolute -top-3 left-6 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">
+                <span className="absolute -top-3 left-6 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-ink-black">
                   Most reach
                 </span>
               )}
@@ -204,7 +206,7 @@ export default function PremiumMarketingPage() {
                 <li key={e.sale} className="flex items-center justify-between gap-4 border-b border-line pb-3 last:border-0 last:pb-0">
                   <span className="text-sm text-ink-soft">
                     {e.sale}
-                    <span className="block text-xs text-ink-soft/70">{e.calc}</span>
+                    <span className="block text-xs text-ink-soft">{e.calc}</span>
                   </span>
                   <span className="figure shrink-0 font-semibold text-primary">{e.amount}</span>
                 </li>
@@ -221,7 +223,7 @@ export default function PremiumMarketingPage() {
           <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {STEPS.map((step, i) => (
               <li key={i} className="rounded-2xl border border-line bg-surface-raised p-6 shadow-card">
-                <span className="figure grid h-9 w-9 place-items-center rounded-full bg-accent text-sm font-semibold text-white">
+                <span className="figure grid h-9 w-9 place-items-center rounded-full bg-accent text-sm font-semibold text-ink-black">
                   {i + 1}
                 </span>
                 <p className="mt-3 text-sm leading-relaxed text-primary">{step}</p>

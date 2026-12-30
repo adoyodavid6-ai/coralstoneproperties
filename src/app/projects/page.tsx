@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PropertyCard } from "@/components/ui/PropertyCard";
 import { LaunchState } from "@/components/ui/LaunchState";
@@ -9,11 +10,12 @@ import type { Agent, Property } from "@/lib/types";
 import { Trend, CheckShield, Calendar, Search as SearchIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 
-export const metadata: Metadata = {
-  title: "Developer projects",
+export const metadata: Metadata = pageMeta({
+  title: "Developer projects in Kenya",
   description:
-    "Ongoing developments marketed by CoralStones — buy or rent in new projects, from off-plan launches to ready-to-move-in homes.",
-};
+    "New developments marketed by CoralStones Properties. Buy or rent in new projects, from off-plan launches to ready-to-move-in homes.",
+  path: "/projects",
+});
 
 /** A listing belongs to a developer project when it is off-plan or carries a verified-developer badge. */
 function isProject(p: Property): boolean {
@@ -100,7 +102,7 @@ export default async function ProjectsPage({
     cn(
       "rounded-full border px-4 py-1.5 text-sm font-medium transition-colors",
       active
-        ? "border-accent bg-accent text-white"
+        ? "border-accent bg-accent text-ink-black"
         : "border-line text-ink-soft hover:border-accent hover:text-accent",
     );
 
@@ -109,7 +111,7 @@ export default async function ProjectsPage({
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
       <section className="bg-surface-dark px-6 pb-14 pt-20 text-center sm:pb-16 sm:pt-24">
         <div className="mx-auto max-w-2xl">
-          <p className="eyebrow text-white/60">Developer projects</p>
+          <p className="eyebrow text-white/75">Developer projects</p>
           <h1 className="mt-4 font-serif text-4xl font-semibold text-white sm:text-5xl">
             {activeDeveloper ? activeDeveloper.name : "Ongoing developments across East Africa"}
           </h1>
@@ -165,6 +167,7 @@ export default async function ProjectsPage({
           {results.length === 1 ? "project listing" : "project listings"}
         </p>
 
+        {results.length > 0 && <h2 className="sr-only">Project listings</h2>}
         {results.length > 0 ? (
           <div className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3" data-animate-group>
             {results.map((p, i) => (

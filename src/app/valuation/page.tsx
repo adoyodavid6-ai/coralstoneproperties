@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { CheckShield } from "@/components/ui/icons";
 import { sendValuationLead } from "@/lib/leads/actions";
 
-const inputCls = "w-full rounded-lg border border-line bg-surface-raised px-3.5 py-2.5 text-sm text-primary placeholder:text-ink-soft/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 transition-colors";
+const inputCls = "w-full rounded-lg border border-line bg-surface-raised px-3.5 py-2.5 text-sm text-primary placeholder:text-ink-soft focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 transition-colors";
 
 const FACTORS = [
   { title: "Location", body: "The single biggest driver of value. Proximity to CBD, schools, transport and amenities can double or halve the price per sq m within a 5km radius." },
@@ -55,11 +55,11 @@ export default function ValuationPage() {
   return (
     <>
       <section className="bg-surface-dark px-6 py-16 text-center">
-        <p className="eyebrow text-white/60">Property intelligence</p>
+        <p className="eyebrow text-white/75">Property intelligence</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold text-white sm:text-5xl">
           What&apos;s my property worth?
         </h1>
-        <p className="mx-auto mt-4 max-w-xl text-base text-white/65">
+        <p className="mx-auto mt-4 max-w-xl text-base text-white/75">
           Get a free indicative valuation from our valuation team — and understand
           the key factors driving values in your area.
         </p>
@@ -145,43 +145,43 @@ export default function ValuationPage() {
                   <p className="mt-1 text-sm text-ink-soft">Free indicative valuation — our team typically responds within 2 business days.</p>
                   <div className="mt-5 space-y-4">
                     <div>
-                      <label className="mb-1.5 block text-sm font-semibold text-primary">Country</label>
-                      <select className={inputCls} value={form.country} onChange={(e) => set("country", e.target.value)}>
+                      <label htmlFor="valuation-1" className="mb-1.5 block text-sm font-semibold text-primary">Country</label>
+                      <select id="valuation-1" className={inputCls} value={form.country} onChange={(e) => set("country", e.target.value)}>
                         <option value="">Select country…</option>
                         <option>Kenya</option><option disabled>Uganda — coming soon</option><option disabled>Tanzania — coming soon</option><option disabled>Rwanda — coming soon</option>
                       </select>
                     </div>
                     <div>
-                      <label className="mb-1.5 block text-sm font-semibold text-primary">City / Area</label>
-                      <input className={inputCls} placeholder="e.g. Kilimani, Nairobi" value={form.city} onChange={(e) => set("city", e.target.value)} />
+                      <label htmlFor="valuation-2" className="mb-1.5 block text-sm font-semibold text-primary">City / Area</label>
+                      <input id="valuation-2" className={inputCls} placeholder="e.g. Kilimani, Nairobi" value={form.city} onChange={(e) => set("city", e.target.value)} />
                     </div>
                     <div>
-                      <label className="mb-1.5 block text-sm font-semibold text-primary">Property type</label>
-                      <select className={inputCls} value={form.type} onChange={(e) => set("type", e.target.value)}>
+                      <label htmlFor="valuation-3" className="mb-1.5 block text-sm font-semibold text-primary">Property type</label>
+                      <select id="valuation-3" className={inputCls} value={form.type} onChange={(e) => set("type", e.target.value)}>
                         <option value="">Select…</option>
                         <option>Apartment</option><option>House / Villa</option><option>Land / Plot</option><option>Commercial</option>
                       </select>
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="mb-1.5 block text-sm font-semibold text-primary">Size</label>
-                        <input className={inputCls} placeholder="e.g. 120 sq m" value={form.size} onChange={(e) => set("size", e.target.value)} />
+                        <label htmlFor="valuation-4" className="mb-1.5 block text-sm font-semibold text-primary">Size</label>
+                        <input id="valuation-4" className={inputCls} placeholder="e.g. 120 sq m" value={form.size} onChange={(e) => set("size", e.target.value)} />
                       </div>
                       <div>
-                        <label className="mb-1.5 block text-sm font-semibold text-primary">Condition</label>
-                        <select className={inputCls} value={form.condition} onChange={(e) => set("condition", e.target.value)}>
+                        <label htmlFor="valuation-5" className="mb-1.5 block text-sm font-semibold text-primary">Condition</label>
+                        <select id="valuation-5" className={inputCls} value={form.condition} onChange={(e) => set("condition", e.target.value)}>
                           <option value="">Select…</option>
                           <option>New / off-plan</option><option>Good</option><option>Average</option><option>Needs work</option>
                         </select>
                       </div>
                     </div>
                     <div>
-                      <label className="mb-1.5 block text-sm font-semibold text-primary">Your name</label>
-                      <input className={inputCls} placeholder="Full name" value={form.name} onChange={(e) => set("name", e.target.value)} />
+                      <label htmlFor="valuation-6" className="mb-1.5 block text-sm font-semibold text-primary">Your name</label>
+                      <input id="valuation-6" className={inputCls} placeholder="Full name" value={form.name} onChange={(e) => set("name", e.target.value)} />
                     </div>
                     <div>
-                      <label className="mb-1.5 block text-sm font-semibold text-primary">Email address</label>
-                      <input className={inputCls} type="email" placeholder="you@example.com" value={form.email} onChange={(e) => set("email", e.target.value)} />
+                      <label htmlFor="valuation-7" className="mb-1.5 block text-sm font-semibold text-primary">Email address</label>
+                      <input id="valuation-7" className={inputCls} type="email" placeholder="you@example.com" value={form.email} onChange={(e) => set("email", e.target.value)} />
                     </div>
                     {/* Honeypot — hidden from real users, catches bots */}
                     <input
@@ -194,7 +194,7 @@ export default function ValuationPage() {
                       className="hidden"
                     />
                     {error && (
-                      <p className="rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger">
+                      <p role="alert" className="rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger">
                         {error}
                       </p>
                     )}
@@ -202,7 +202,7 @@ export default function ValuationPage() {
                       type="button"
                       disabled={!ready || pending}
                       onClick={submit}
-                      className={`w-full rounded-full py-3 text-sm font-semibold transition-all ${ready && !pending ? "bg-accent text-white hover:bg-accent-hover" : "cursor-not-allowed bg-line text-ink-soft"}`}
+                      className={`w-full rounded-full py-3 text-sm font-semibold transition-all ${ready && !pending ? "bg-accent text-ink-black hover:bg-accent-hover" : "cursor-not-allowed bg-line text-ink-soft"}`}
                     >
                       {pending ? "Sending…" : "Request valuation"}
                     </button>

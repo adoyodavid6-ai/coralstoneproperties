@@ -1,47 +1,47 @@
 "use client";
 
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import { gsap } from "./gsap";
+import { useEffect, useRef } from "react";
 import { getMotionTier } from "./tier";
 
+let firstLoad = true;
+
 /**
- * Entrance-only page transition, played on every App Router navigation
- * (mounted from app/template.tsx, which remounts per route). A bone hairline
- * sweeps across the top while the page rises in. Exit animations are
- * deliberately out of scope — App Router has no stable exit-defer mechanism,
- * and this keeps back/forward, scroll restoration and streaming intact.
+ * Entrance-only page transition, played on App Router navigations (mounted from
+ * app/template.tsx, which remounts per route). A hairline sweeps across the top
+ * while the page rises in. The first load is left still: the server-rendered
+ * page is already on screen, and hiding it again would delay it. The browser
+ * drops each animation when it ends, so content can never be left hidden.
  */
 export function TransitionShell({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const sweepRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
-      if (getMotionTier() === "off") return;
-      const tl = gsap.timeline();
-      tl.fromTo(
-        sweepRef.current,
-        { scaleX: 0, autoAlpha: 1, transformOrigin: "left center" },
-        { scaleX: 1, duration: 0.45, ease: "power2.inOut" },
-      )
-        .fromTo(
-          ref.current,
-          { autoAlpha: 0, y: 24 },
-          { autoAlpha: 1, y: 0, duration: 0.55, ease: "power3.out", clearProps: "all" },
-          0.08,
-        )
-        .to(sweepRef.current, { autoAlpha: 0, duration: 0.25 }, ">-0.1");
-    },
-    { scope: ref },
-  );
+  useEffect(() => {
+    if (firstLoad) {
+      firstLoad = false;
+      return;
+    }
+    if (getMotionTier() === "off") return;
+    sweepRef.current?.animate?.(
+      [
+        { transform: "scaleX(0)", opacity: 1 },
+        { transform: "scaleX(1)", opacity: 1, offset: 0.7 },
+        { transform: "scaleX(1)", opacity: 0 },
+      ],
+      { duration: 650, easing: "ease-in-out" },
+    );
+    ref.current?.animate?.(
+      [{ opacity: 0, transform: "translateY(24px)" }, {}],
+      { duration: 500, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+    );
+  }, []);
 
   return (
     <>
       <div
         ref={sweepRef}
         aria-hidden
-        className="pointer-events-none fixed inset-x-0 top-0 z-[80] h-px bg-ink/50 opacity-0"
+        className="pointer-events-none fixed inset-x-0 top-0 z-[80] h-px origin-left bg-ink/50 opacity-0"
       />
       <div ref={ref}>{children}</div>
     </>

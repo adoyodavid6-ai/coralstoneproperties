@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
-import { CheckShield, Check, Globe, Phone } from "@/components/ui/icons";
+import { CheckShield, Globe, Phone } from "@/components/ui/icons";
 
-export const metadata: Metadata = {
-  title: "Diaspora hub — CoralStones",
-  description: "Buying property in East Africa from abroad. Your complete guide to remote purchasing, currency, legal process and power of attorney.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Buying property in Kenya from abroad",
+  description:
+    "A guide for the diaspora: buying remotely, currency, the legal process, and how to use a power of attorney.",
+  path: "/diaspora",
+});
 
 const STEPS = [
   { n: "01", title: "Identify the property", detail: "Browse listings on CoralStones. All listings show USD and GBP equivalents in addition to local currency." },
@@ -27,11 +30,11 @@ export default function DiasporaPage() {
   return (
     <>
       <section className="bg-surface-dark px-6 py-16 text-center">
-        <p className="eyebrow text-white/60">Buying from abroad</p>
+        <p className="eyebrow text-white/75">Buying from abroad</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold text-white sm:text-5xl">
           Diaspora hub
         </h1>
-        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/65">
+        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/75">
           Everything you need to buy, invest in, or rent out property across East Africa —
           without being on the ground.
         </p>
@@ -113,7 +116,7 @@ export default function DiasporaPage() {
       {/* CoralStones diaspora services */}
       <section className="bg-surface-dark py-14">
         <div className="container-page">
-          <p className="eyebrow text-white/60 text-center">How we help diaspora buyers</p>
+          <p className="eyebrow text-white/75 text-center">How we help diaspora buyers</p>
           <div className="mt-8 grid gap-5 sm:grid-cols-3">
             {[
               { icon: <Globe className="h-6 w-6 text-accent" />, title: "USD & GBP pricing", body: "All listings show USD and GBP equivalents alongside local currency — no guesswork." },
@@ -123,7 +126,7 @@ export default function DiasporaPage() {
               <div key={s.title} className="rounded-2xl border border-white/10 bg-white/5 p-6">
                 <div className="grid h-10 w-10 place-items-center rounded-full bg-accent-soft/10">{s.icon}</div>
                 <h3 className="mt-3 font-semibold text-white">{s.title}</h3>
-                <p className="mt-1.5 text-sm text-white/60">{s.body}</p>
+                <p className="mt-1.5 text-sm text-white/75">{s.body}</p>
               </div>
             ))}
           </div>

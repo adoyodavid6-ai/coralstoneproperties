@@ -1,7 +1,8 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect } from "react";
 import type { DisplayCurrency } from "@/lib/types";
+import { useStoredString } from "@/lib/useStoredString";
 import { translate, type Locale } from "./dictionaries";
 
 interface LocaleContextValue {
@@ -15,27 +16,19 @@ interface LocaleContextValue {
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("en");
-  const [currency, setCurrencyState] = useState<DisplayCurrency>("local");
+  // Server renders EN / local prices; the visitor's choice applies after hydration.
+  const [storedLocale, storeLocale] = useStoredString("vpl.locale");
+  const [storedCurrency, storeCurrency] = useStoredString("vpl.currency");
+  const locale: Locale = storedLocale === "sw" ? "sw" : "en";
+  const currency: DisplayCurrency =
+    storedCurrency === "USD" || storedCurrency === "GBP" ? storedCurrency : "local";
 
-  // Restore preferences (client-only; server renders EN / local prices for stable SSR).
   useEffect(() => {
-    const l = window.localStorage.getItem("vpl.locale") as Locale | null;
-    const c = window.localStorage.getItem("vpl.currency") as DisplayCurrency | null;
-    if (l === "en" || l === "sw") setLocaleState(l);
-    if (c === "local" || c === "USD" || c === "GBP") setCurrencyState(c);
-  }, []);
+    document.documentElement.lang = locale;
+  }, [locale]);
 
-  const setLocale = (l: Locale) => {
-    setLocaleState(l);
-    window.localStorage.setItem("vpl.locale", l);
-    document.documentElement.lang = l;
-  };
-
-  const setCurrency = (c: DisplayCurrency) => {
-    setCurrencyState(c);
-    window.localStorage.setItem("vpl.currency", c);
-  };
+  const setLocale = (l: Locale) => storeLocale(l);
+  const setCurrency = (c: DisplayCurrency) => storeCurrency(c);
 
   const t = (key: string) => translate(locale, key);
 

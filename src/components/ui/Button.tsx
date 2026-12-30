@@ -9,7 +9,7 @@ const VARIANT: Record<Variant, string> = {
   primary:
     "bg-ink-black text-white hover:bg-primary-hover shadow-card focus-visible:outline-ring",
   // Secondary actions use the brand slate-blue accent
-  accent: "bg-accent text-white hover:bg-accent-hover shadow-card",
+  accent: "bg-accent text-ink-black hover:bg-accent-hover shadow-card",
   // Coral — the warm appeal colour, for high-emphasis calls to action (dark ink reads on coral)
   coral: "bg-rose text-ink-black hover:brightness-105 shadow-card",
   outline:

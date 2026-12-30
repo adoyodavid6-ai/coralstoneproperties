@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { Trend } from "@/components/ui/icons";
 
@@ -45,11 +44,11 @@ export default function MortgagePage() {
   return (
     <>
       <section className="bg-surface-dark px-6 py-16 text-center">
-        <p className="eyebrow text-white/60">Financial intelligence</p>
+        <p className="eyebrow text-white/75">Financial intelligence</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold text-white sm:text-5xl">
           Mortgage &amp; affordability
         </h1>
-        <p className="mx-auto mt-4 max-w-xl text-base text-white/65">
+        <p className="mx-auto mt-4 max-w-xl text-base text-white/75">
           Calculate your monthly repayments, compare lenders, and understand what you can
           actually afford — before you start viewing properties.
         </p>
@@ -65,15 +64,15 @@ export default function MortgagePage() {
 
             <div className="mt-8 space-y-6">
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-primary">Property price (KSh)</label>
-                <input className={inputCls} value={price} onChange={(e) => setPrice(e.target.value)} placeholder="6,500,000" />
+                <label htmlFor="mortgage-1" className="mb-1.5 block text-sm font-semibold text-primary">Property price (KSh)</label>
+                <input id="mortgage-1" className={inputCls} value={price} onChange={(e) => setPrice(e.target.value)} placeholder="6,500,000" />
               </div>
               <div>
-                <label className="mb-1.5 flex items-center justify-between text-sm font-semibold text-primary">
+                <label htmlFor="mortgage-2" className="mb-1.5 flex items-center justify-between text-sm font-semibold text-primary">
                   <span>Deposit</span>
                   <span className="figure text-accent">{deposit}%</span>
                 </label>
-                <input type="range" min="10" max="50" step="5" value={deposit} onChange={(e) => setDeposit(e.target.value)}
+                <input id="mortgage-2" type="range" min="10" max="50" step="5" value={deposit} onChange={(e) => setDeposit(e.target.value)}
                   className="w-full accent-[#ff8559]" />
                 <div className="mt-1 flex justify-between text-xs text-ink-soft">
                   <span>10%</span><span>50%</span>
@@ -81,20 +80,20 @@ export default function MortgagePage() {
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 flex items-center justify-between text-sm font-semibold text-primary">
+                  <label htmlFor="mortgage-3" className="mb-1.5 flex items-center justify-between text-sm font-semibold text-primary">
                     <span>Interest rate</span>
                     <span className="figure text-accent">{rate}%</span>
                   </label>
-                  <input type="range" min="7" max="22" step="0.5" value={rate} onChange={(e) => setRate(e.target.value)}
+                  <input id="mortgage-3" type="range" min="7" max="22" step="0.5" value={rate} onChange={(e) => setRate(e.target.value)}
                     className="w-full accent-[#ff8559]" />
                   <div className="mt-1 flex justify-between text-xs text-ink-soft"><span>7%</span><span>22%</span></div>
                 </div>
                 <div>
-                  <label className="mb-1.5 flex items-center justify-between text-sm font-semibold text-primary">
+                  <label htmlFor="mortgage-4" className="mb-1.5 flex items-center justify-between text-sm font-semibold text-primary">
                     <span>Loan term</span>
                     <span className="figure text-accent">{years} yrs</span>
                   </label>
-                  <input type="range" min="5" max="25" step="5" value={years} onChange={(e) => setYears(e.target.value)}
+                  <input id="mortgage-4" type="range" min="5" max="25" step="5" value={years} onChange={(e) => setYears(e.target.value)}
                     className="w-full accent-[#ff8559]" />
                   <div className="mt-1 flex justify-between text-xs text-ink-soft"><span>5</span><span>25</span></div>
                 </div>
