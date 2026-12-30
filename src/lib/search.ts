@@ -2,7 +2,7 @@ import type { Currency, ListingIntent, Property, PropertyType } from "./types";
 import { getAllProperties } from "./data/properties";
 import { convertBetween, daysOnMarket } from "./format";
 
-export type SortKey = "relevance" | "priceAsc" | "priceDesc" | "newest" | "mostViewed";
+export type SortKey = "relevance" | "priceAsc" | "priceDesc" | "newest";
 
 export interface SearchFilters {
   q?: string;
@@ -77,14 +77,13 @@ function matchesKeyword(p: Property, q: string): boolean {
     .every((term) => hay.includes(term));
 }
 
-/** Cheap relevance score: boost, verification depth, recency, engagement. */
+/** Cheap relevance score: boost, verification depth, recency. */
 function relevanceScore(p: Property): number {
   let s = 0;
   if (p.boostTier === "spotlight") s += 40;
   if (p.boostTier === "featured") s += 25;
   s += p.verified.length * 6;
   s += Math.max(0, 30 - daysOnMarket(p.listedOn)) * 0.5;
-  s += Math.log10(p.viewCount + 1) * 3;
   return s;
 }
 
@@ -132,8 +131,6 @@ export function searchProperties(
         return b.price - a.price;
       case "newest":
         return daysOnMarket(a.listedOn) - daysOnMarket(b.listedOn);
-      case "mostViewed":
-        return b.viewCount - a.viewCount;
       default:
         return relevanceScore(b) - relevanceScore(a);
     }

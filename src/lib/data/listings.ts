@@ -15,6 +15,11 @@ import { cache } from "react";
 import type { Agent, AreaGuide, Property } from "@/lib/types";
 import { getSupabasePublic } from "@/lib/supabase/public";
 import { isCountryLive } from "@/lib/countries";
+import {
+  agentBadges,
+  listingVerification,
+  type PublicVerificationRecord,
+} from "@/lib/verification";
 import * as mock from "./properties";
 
 // Joined select: every property column plus its agent row.
@@ -24,16 +29,18 @@ function arr<T>(value: unknown): T[] {
   return Array.isArray(value) ? (value as T[]) : [];
 }
 
-function mapAgent(a: Record<string, unknown> | null | undefined): Agent {
+function mapAgent(
+  a: Record<string, unknown> | null | undefined,
+  records: PublicVerificationRecord[],
+): Agent {
   const row = a ?? {};
+  const id = (row.id as string) ?? "ag_unknown";
   return {
-    id: (row.id as string) ?? "ag_unknown",
+    id,
     name: (row.name as string) ?? "CoralStones agent",
     agency: (row.agency as string) ?? "",
     avatarUrl: (row.avatar_url as string) ?? "",
-    verified: arr(row.verified),
-    responseMins: Number(row.response_mins ?? 0),
-    completedDeals: Number(row.completed_deals ?? 0),
+    verified: agentBadges(id, records),
     phone: (row.phone as string) ?? "",
     whatsapp: (row.whatsapp as string) ?? "",
   };
@@ -56,7 +63,11 @@ function num(v: unknown): number | undefined {
 }
 
 /** Map a joined DB row into the camelCase `Property` shape the UI consumes. */
-function mapRow(r: Record<string, any>): Property {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function mapRow(r: Record<string, any>, records: PublicVerificationRecord[]): Property {
+  const images = arr<string>(r.images);
+  const agent = mapAgent(r.agent, records);
+  const { reviewedOn, badges } = listingVerification({ id: r.id, photoCount: images.length }, records);
   return {
     id: r.id,
     slug: r.slug,
@@ -87,38 +98,51 @@ function mapRow(r: Record<string, any>): Property {
     titleType: r.title_type ?? undefined,
     amenities: arr(r.amenities),
     lifestyle: arr(r.lifestyle),
-    images: arr(r.images),
+    images,
     hasVideo: r.has_video ?? undefined,
     has3dTour: r.has_3d_tour ?? undefined,
     hasDrone: r.has_drone ?? undefined,
-    verified: arr(r.verified),
+    verified: [...badges, ...agent.verified],
+    reviewedOn,
     boostTier: r.boost_tier ?? undefined,
     description: r.description ?? "",
     aiAssistedDescription: r.ai_assisted_description ?? undefined,
-    agent: mapAgent(r.agent),
+    agent,
     area_guide: (r.area_guide as AreaGuide) ?? fallbackAreaGuide(r),
     listedOn: r.listed_on,
-    viewCount: r.view_count ?? 0,
-    saveCount: r.save_count ?? 0,
     completionPercent: r.completion_percent ?? undefined,
     handoverDate: r.handover_date ?? undefined,
   };
 }
 
 /**
- * All publicly-visible listings (active, in a live market). Reads the DB when
+ * All publicly-visible listings: active, in a live market, and with a completed
+ * basic review on record. The review is what the site promises for every listing,
+ * so a listing without one is withheld, and so is everything if the records
+ * can't be read.
+ * Reads the DB when
  * configured, else the demo seed. Memoised for the current render pass.
  */
 export const getActiveListings = cache(async (): Promise<Property[]> => {
   const sb = getSupabasePublic();
   if (!sb) return mock.getAllProperties();
 
-  const { data, error } = await sb.from("properties").select(SELECT).eq("status", "active");
+  const [{ data, error }, checks] = await Promise.all([
+    sb.from("properties").select(SELECT).eq("status", "active"),
+    sb.from("verification_records").select("property_id, agent_id, kind, checked_at"),
+  ]);
   if (error) {
     console.error("[listings] active fetch failed:", error.message);
     return [];
   }
-  return (data ?? []).map(mapRow).filter((p) => isCountryLive(p.country));
+  if (checks.error) {
+    console.error("[listings] verification fetch failed:", checks.error.message);
+    return [];
+  }
+  const records = (checks.data ?? []) as PublicVerificationRecord[];
+  return (data ?? [])
+    .map((r) => mapRow(r, records))
+    .filter((p) => p.reviewedOn && isCountryLive(p.country));
 });
 
 export async function getListingBySlug(slug: string): Promise<Property | undefined> {
@@ -132,12 +156,12 @@ export async function getFeatured(limit = 6): Promise<Property[]> {
     .slice(0, limit);
 }
 
-/** Most-engaged active listings (views + saves), excluding any given ids. */
-export async function getTrending(limit = 6, excludeIds: string[] = []): Promise<Property[]> {
+/** Most recently listed homes, excluding any given ids. */
+export async function getNewest(limit = 6, excludeIds: string[] = []): Promise<Property[]> {
   const exclude = new Set(excludeIds);
   return [...(await getActiveListings())]
     .filter((p) => !exclude.has(p.id))
-    .sort((a, b) => b.viewCount + b.saveCount * 4 - (a.viewCount + a.saveCount * 4))
+    .sort((a, b) => b.listedOn.localeCompare(a.listedOn))
     .slice(0, limit);
 }
 

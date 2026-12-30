@@ -28,6 +28,13 @@ export const TITLE_LABEL: Record<TitleType, string> = {
   controlled: "Controlled land",
 };
 
+/** The free pre-publication review. Deliberately not a verified badge. */
+export const REVIEWED_META = {
+  label: "Reviewed",
+  guarantee:
+    "Our team reviewed this listing before it was published. This is a basic review, not a verified badge.",
+};
+
 /** Each badge states *exactly* what it guarantees (§4). */
 export const VERIFICATION_META: Record<
   VerificationKind,

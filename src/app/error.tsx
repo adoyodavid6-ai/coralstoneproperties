@@ -33,7 +33,7 @@ export default function Error({
         </h1>
         <p className="mt-3 text-ink-soft">
           Sorry — an unexpected error interrupted this page. You can try again, or head back to
-          verified listings.
+          listings.
         </p>
         {error.digest && (
           <p className="mt-3 text-xs text-ink-soft/70">

@@ -107,7 +107,7 @@ export async function POST(req: Request) {
     tools: {
       searchListings: tool({
         description:
-          "Search CoralStones' live, verified property inventory. Use whenever the visitor describes what they're looking for (budget, location, type, bedrooms, buy vs rent). Budgets are in the listing's local currency (KES for Kenya).",
+          "Search CoralStones' live property inventory. Use whenever the visitor describes what they're looking for (budget, location, type, bedrooms, buy vs rent). Budgets are in the listing's local currency (KES for Kenya).",
         inputSchema: z.object({
           intent: z
             .enum(INTENTS)
@@ -152,7 +152,7 @@ export async function POST(req: Request) {
             furnishing: p.furnishing,
             amenities: p.amenities,
             verified: p.verified.map((v) => v.kind),
-            agent: { name: p.agent.name, agency: p.agent.agency, verified: p.agent.verified },
+            agent: { name: p.agent.name, agency: p.agent.agency, verified: p.agent.verified.map((v) => v.kind) },
             description: p.description,
             url: `/property/${p.slug}`,
           };

@@ -18,7 +18,7 @@ import {
   OffPlanProgress,
   LandToolkit,
 } from "@/components/property/PropertySignals";
-import { VerifiedStrip } from "@/components/ui/VerifiedBadge";
+import { VerifiedBadge, VerifiedStrip } from "@/components/ui/VerifiedBadge";
 import {
   Pin,
   Bed,
@@ -186,12 +186,11 @@ export default async function PropertyPage({
               {property.area}, {property.county} · {property.country}
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-              <VerifiedStrip kinds={property.verified.map((v) => v.kind)} />
+              {property.reviewedOn && <VerifiedBadge kind="reviewed" checkedOn={property.reviewedOn} />}
+              <VerifiedStrip badges={property.verified} />
               <span className="inline-flex items-center gap-1.5 text-sm text-ink-soft">
                 <Clock className="h-4 w-4 text-accent" />
-                <span className="figure">{dom}</span> days on market ·{" "}
-                <span className="figure">{formatNumber(property.viewCount)}</span> views ·{" "}
-                <span className="figure">{formatNumber(property.saveCount)}</span> saves
+                <span className="figure">{dom}</span> {dom === 1 ? "day" : "days"} on market
               </span>
             </div>
           </div>

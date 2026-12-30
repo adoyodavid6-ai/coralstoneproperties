@@ -13,9 +13,7 @@ import { MessageHostModal } from "@/components/property/MessageHostModal";
 import {
   Calendar,
   CheckShield,
-  Clock,
   Close,
-  Star,
 } from "@/components/ui/icons";
 
 type Action = "enquire" | "book" | "reserve" | "offer";
@@ -24,7 +22,7 @@ const ACTION_COPY: Record<Action, { title: string; cta: string; note: string }> 
   enquire: {
     title: "Enquire about this property",
     cta: "Send enquiry",
-    note: "Your contact details are shared only with the verified agent for this listing.",
+    note: "Your contact details are shared only with the agent for this listing.",
   },
   book: {
     title: "Book a viewing",
@@ -127,22 +125,8 @@ export function ConversionRail({ property }: { property: Property }) {
           </div>
         </div>
         <div className="mt-3">
-          <VerifiedStrip kinds={agent.verified} size="sm" />
+          <VerifiedStrip badges={agent.verified} size="sm" />
         </div>
-        <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
-          <div className="rounded-lg bg-surface-muted px-3 py-2">
-            <dt className="flex items-center gap-1 text-xs text-ink-soft">
-              <Clock className="h-3.5 w-3.5" /> Responds in
-            </dt>
-            <dd className="figure font-semibold text-primary">~{agent.responseMins} min</dd>
-          </div>
-          <div className="rounded-lg bg-surface-muted px-3 py-2">
-            <dt className="flex items-center gap-1 text-xs text-ink-soft">
-              <Star className="h-3.5 w-3.5" /> Completed
-            </dt>
-            <dd className="figure font-semibold text-primary">{agent.completedDeals} deals</dd>
-          </div>
-        </dl>
       </div>
 
       {/* Modal */}
@@ -208,7 +192,7 @@ function ActionModal({
 
   const doneCopy = {
     title: "Request sent",
-    body: "Your request has reached the CoralStones team, who will pass it to the verified agent for this listing. We'll be in touch shortly.",
+    body: "Your request has reached the CoralStones team, who will pass it to the agent for this listing. We'll be in touch shortly.",
   };
 
   const buttonLabel = busy ? "Sending…" : copy.cta;

@@ -384,7 +384,7 @@ export function BookingWidget({ property }: { property: Property }) {
         <div className="flex items-center gap-2">
           <span className="text-sm font-medium text-primary">Hosted by {property.agent.name}</span>
         </div>
-        <div className="mt-2"><VerifiedStrip kinds={property.agent.verified} size="sm" /></div>
+        <div className="mt-2"><VerifiedStrip badges={property.agent.verified} size="sm" /></div>
         <MessageHostModal
           property={property}
           trigger={(openModal) => (

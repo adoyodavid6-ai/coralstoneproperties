@@ -23,7 +23,7 @@ export default async function ConfirmSubscriptionPage({
             <h1 className="font-serif text-2xl font-semibold text-primary">You&apos;re all set</h1>
             <p className="mt-3 text-sm leading-relaxed text-ink-soft">
               {result.email ? <span className="font-medium text-primary">{result.email}</span> : "Your email"}{" "}
-              is confirmed. You&apos;ll now receive new verified listings and East African market insight from
+              is confirmed. You&apos;ll now receive new listings and East African market insight from
               CoralStones.
             </p>
           </>

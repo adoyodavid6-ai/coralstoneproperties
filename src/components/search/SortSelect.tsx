@@ -8,7 +8,6 @@ const OPTIONS: { v: string; key: string }[] = [
   { v: "priceAsc", key: "search.sort.priceAsc" },
   { v: "priceDesc", key: "search.sort.priceDesc" },
   { v: "newest", key: "search.sort.newest" },
-  { v: "mostViewed", key: "search.sort.mostViewed" },
 ];
 
 export function SortSelect() {

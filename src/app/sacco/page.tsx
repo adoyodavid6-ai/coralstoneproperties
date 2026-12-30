@@ -12,7 +12,7 @@ const HOW_IT_WORKS = [
   { n: "01", title: "Form or join a group", detail: "A SACCO, chama or informal cooperative of 5–50+ members agrees on a target property type and budget. Groups can be colleagues, church members, family, alumni — any trusted network." },
   { n: "02", title: "Pool deposits on CoralStones", detail: "Members contribute monthly to a group account. CoralStones tracks group targets and notifies the group when a matching off-plan or plot becomes available." },
   { n: "03", title: "CoralStones negotiates block rates", detail: "Developers often offer meaningful discounts for block purchases of 5+ units. Our commercial team negotiates on behalf of your group before the deal is presented." },
-  { n: "04", title: "Legal setup", detail: "A registered legal entity (company or cooperative society) is formed to hold the property. Our verified conveyancers handle the structure at preferential rates for CoralStones groups." },
+  { n: "04", title: "Legal setup", detail: "A registered legal entity (company or cooperative society) is formed to hold the property. A licensed conveyancer can handle the structure." },
   { n: "05", title: "Title per member", detail: "On completion, each member receives their individual title deed. The group entity is dissolved and each person owns their unit outright." },
 ];
 
@@ -35,7 +35,7 @@ export default function SaccoPage() {
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/65">
           Property ownership does not have to be a solo journey. SACCOs and chamas have been
-          financing homes across East Africa for decades. CoralStones connects groups to verified
+          financing homes across East Africa for decades. CoralStones connects groups to
           developers and helps them get the deal done safely.
         </p>
       </section>

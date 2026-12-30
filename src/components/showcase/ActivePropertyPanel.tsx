@@ -22,8 +22,7 @@ export function ActivePropertyPanel({
   total: number;
 }) {
   const listingVerified = property.verified
-    .filter((v) => v.kind === "listing" || v.kind === "title" || v.kind === "developer")
-    .map((v) => v.kind);
+    .filter((v) => v.kind === "listing" || v.kind === "title" || v.kind === "developer");
 
   return (
     <div className="rounded-2xl border border-line bg-surface-raised/70 p-5 shadow-float backdrop-blur-xl">
@@ -87,7 +86,7 @@ export function ActivePropertyPanel({
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-3">
-        {listingVerified.length > 0 && <VerifiedStrip kinds={listingVerified} size="sm" max={3} />}
+        {listingVerified.length > 0 && <VerifiedStrip badges={listingVerified} size="sm" max={3} />}
         <Link
           href={`/property/${property.slug}`}
           className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-ink-black px-4 py-2 text-sm font-semibold text-white transition-[filter] hover:brightness-125"

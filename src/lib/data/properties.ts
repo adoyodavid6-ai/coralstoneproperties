@@ -172,8 +172,6 @@ const AREA: Record<string, AreaGuide> = {
   },
 };
 
-const today = "2026-07-09";
-
 // Full seed set across every East African market — retained so a market can be
 // switched on instantly (see src/lib/countries.ts) without re-adding listings.
 export const ALL_PROPERTIES: Property[] = [
@@ -222,11 +220,7 @@ export const ALL_PROPERTIES: Property[] = [
     hasVideo: true,
     has3dTour: true,
     hasDrone: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-06-30" },
-      { kind: "agent", verifiedOn: "2026-01-12" },
-      { kind: "agency", verifiedOn: "2026-01-12" },
-    ],
+    verified: [],
     boostTier: "featured",
     description:
       "A calm, well-built townhouse in a small gated court off James Gichuru. Double-volume living opens to a private garden, the kitchen is fitted with quartz worktops, and the whole unit runs on borehole water with generator backup — so power and water cuts never reach you. Ten minutes to Lavington Mall and the Waiyaki Way expressway ramp.",
@@ -234,8 +228,6 @@ export const ALL_PROPERTIES: Property[] = [
     agent: AGENTS.wanjiru,
     area_guide: AREA.lavington,
     listedOn: "2026-06-28",
-    viewCount: 2140,
-    saveCount: 186,
   },
   {
     id: "p_002",
@@ -279,11 +271,7 @@ export const ALL_PROPERTIES: Property[] = [
     ],
     hasVideo: true,
     has3dTour: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-07-02" },
-      { kind: "agent", verifiedOn: "2026-02-20" },
-      { kind: "agency", verifiedOn: "2026-02-20" },
-    ],
+    verified: [],
     boostTier: "spotlight",
     description:
       "Move-in-ready 2-bed on a high floor in leafy Kololo, with an open-plan living space and a balcony framing the Kampala skyline. Fully furnished to a neutral, hotel-grade standard. Rent includes access to the rooftop pool and gym; water and power are backed up building-wide.",
@@ -291,8 +279,6 @@ export const ALL_PROPERTIES: Property[] = [
     agent: AGENTS.nakato,
     area_guide: AREA.kololo,
     listedOn: "2026-07-01",
-    viewCount: 1580,
-    saveCount: 121,
   },
   {
     id: "p_003",
@@ -321,19 +307,13 @@ export const ALL_PROPERTIES: Property[] = [
       img("1470071459604-3b5ec3a7fe05"),
     ],
     hasDrone: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-06-25" },
-      { kind: "title", verifiedOn: "2026-06-24" },
-      { kind: "agent", verifiedOn: "2026-03-01" },
-    ],
+    verified: [],
     boostTier: "featured",
     description:
       "A ready-to-build half-acre in a controlled-access scheme with beacons in place and a clean freehold title — confirmed by our title check. Graded murram road to the gate, mains water and power already reticulated. Ideal for a family home or a two-unit rental.",
     agent: AGENTS.mwangi,
     area_guide: AREA.kiambu,
     listedOn: "2026-06-22",
-    viewCount: 3020,
-    saveCount: 240,
   },
   {
     id: "p_004",
@@ -382,12 +362,7 @@ export const ALL_PROPERTIES: Property[] = [
     hasVideo: true,
     has3dTour: true,
     hasDrone: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-06-18" },
-      { kind: "title", verifiedOn: "2026-06-16" },
-      { kind: "agent", verifiedOn: "2026-02-10" },
-      { kind: "agency", verifiedOn: "2026-02-10" },
-    ],
+    verified: [],
     boostTier: "spotlight",
     description:
       "A gracious family villa set well back on a mature, hedged acre in Miotoni. Generous, light-filled reception rooms flow to a covered terrace, pool and lawn. Borehole and full generator backup, staff quarters, and a freehold title verified end to end.",
@@ -395,8 +370,6 @@ export const ALL_PROPERTIES: Property[] = [
     agent: AGENTS.wanjiru,
     area_guide: AREA.karen,
     listedOn: "2026-06-15",
-    viewCount: 4120,
-    saveCount: 358,
   },
   {
     id: "p_005",
@@ -434,18 +407,12 @@ export const ALL_PROPERTIES: Property[] = [
       img("1497366811353-6870744d04b2"),
     ],
     hasVideo: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-07-03" },
-      { kind: "agent", verifiedOn: "2026-01-30" },
-      { kind: "agency", verifiedOn: "2026-01-30" },
-    ],
+    verified: [],
     description:
       "An efficient full floor in a new Grade-A block in Kigali's Kimihurura business district. Open-plan with two fitted meeting rooms, raised access flooring and dedicated fibre. Basement parking at a healthy 1:40 ratio, generator and backup water on the common services.",
     agent: AGENTS.mugisha,
     area_guide: AREA.kigali,
     listedOn: "2026-07-02",
-    viewCount: 940,
-    saveCount: 47,
   },
   {
     id: "p_006",
@@ -487,11 +454,7 @@ export const ALL_PROPERTIES: Property[] = [
     ],
     has3dTour: true,
     hasDrone: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-06-20" },
-      { kind: "developer", verifiedOn: "2026-05-01" },
-      { kind: "title", verifiedOn: "2026-05-01" },
-    ],
+    verified: [],
     boostTier: "featured",
     description:
       "A phase-two release at Riverbourne Court on the Msasani Peninsula in Dar es Salaam. Bright 2-beds with a covered balcony, priced for the current construction stage with a staged payment plan. Handover Q2 2027 — track construction milestones and instalments right here on the listing.",
@@ -499,8 +462,6 @@ export const ALL_PROPERTIES: Property[] = [
     agent: AGENTS.developer,
     area_guide: AREA.dar,
     listedOn: "2026-06-19",
-    viewCount: 2680,
-    saveCount: 205,
     completionPercent: 45,
     handoverDate: "2027-06-30",
   },
@@ -543,19 +504,13 @@ export const ALL_PROPERTIES: Property[] = [
       img("1618221195710-dd6b41faaea6"),
     ],
     hasVideo: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-07-04" },
-      { kind: "agent", verifiedOn: "2026-04-10" },
-      { kind: "agency", verifiedOn: "2026-04-10" },
-    ],
+    verified: [],
     boostTier: "spotlight",
     description:
       "A breezy, fully-serviced 3-bed a two-minute walk from the sand at Nungwi, on Zanzibar's north coast. Air-conditioned bedrooms, a large sea-facing balcony and a shared pool. Nightly rate includes housekeeping and Wi-Fi; secure your dates with a mobile-money deposit.",
     agent: AGENTS.salum,
     area_guide: AREA.zanzibar,
     listedOn: "2026-07-03",
-    viewCount: 1360,
-    saveCount: 98,
   },
   {
     id: "p_008",
@@ -597,17 +552,12 @@ export const ALL_PROPERTIES: Property[] = [
       img("1556911220-bff31c812dba"),
     ],
     hasVideo: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-06-12" },
-      { kind: "agent", verifiedOn: "2026-03-15" },
-    ],
+    verified: [],
     description:
       "A practical, well-priced maisonette in a managed gated estate minutes from the SGR terminus and Mombasa Road expressway. Three ensuite bedrooms, a private back yard, and estate-wide generator and borehole. Currently under offer — register interest to be next in line.",
     agent: AGENTS.otieno,
     area_guide: AREA.syokimau,
     listedOn: "2026-06-10",
-    viewCount: 1990,
-    saveCount: 143,
   },
   {
     id: "p_009",
@@ -650,19 +600,13 @@ export const ALL_PROPERTIES: Property[] = [
       img("1493809842364-78817add7ffb"),
     ],
     has3dTour: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-07-01" },
-      { kind: "agent", verifiedOn: "2026-02-20" },
-      { kind: "agency", verifiedOn: "2026-02-20" },
-    ],
+    verified: [],
     description:
       "A compact, efficient 1-bed in a new managed block — the sort of unit that lets fast and holds its value. Strong short-let and long-let demand on this stretch of Kilimani; run the numbers with the yield tools before you enquire.",
     aiAssistedDescription: true,
     agent: AGENTS.wanjiru,
     area_guide: AREA.kilimani,
     listedOn: "2026-06-29",
-    viewCount: 2260,
-    saveCount: 174,
   },
   {
     id: "p_010",
@@ -691,18 +635,12 @@ export const ALL_PROPERTIES: Property[] = [
       img("1470071459604-3b5ec3a7fe05"),
     ],
     hasDrone: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-06-27" },
-      { kind: "title", verifiedOn: "2026-06-26" },
-      { kind: "agent", verifiedOn: "2026-03-01" },
-    ],
+    verified: [],
     description:
       "A rare full acre with direct tarmac frontage on the Mombasa Road service lane — zoned commercial, with three-phase power at the boundary. Leasehold with a long unexpired term, title verified. Suits a showroom, warehouse-office or fuel-and-retail development.",
     agent: AGENTS.mwangi,
     area_guide: AREA.syokimau,
     listedOn: "2026-06-25",
-    viewCount: 1720,
-    saveCount: 112,
   },
   {
     id: "p_011",
@@ -734,18 +672,12 @@ export const ALL_PROPERTIES: Property[] = [
       img("1522708323590-d24dbb6b0267"),
       img("1584622650111-993a426fbf0a"),
     ],
-    verified: [
-      { kind: "listing", verifiedOn: "2026-07-05" },
-      { kind: "agent", verifiedOn: "2026-01-30" },
-      { kind: "agency", verifiedOn: "2026-01-30" },
-    ],
+    verified: [],
     description:
       "A smart, secure studio a short walk from Sarit Centre and the Westlands nightlife — ideal for a young professional. Semi-furnished with a fitted kitchenette; building has a lift, borehole, generator and a rooftop terrace.",
     agent: AGENTS.otieno,
     area_guide: AREA.westlands,
     listedOn: "2026-07-04",
-    viewCount: 810,
-    saveCount: 52,
   },
   {
     id: "p_012",
@@ -789,11 +721,7 @@ export const ALL_PROPERTIES: Property[] = [
     ],
     has3dTour: true,
     hasDrone: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-06-22" },
-      { kind: "developer", verifiedOn: "2026-05-01" },
-      { kind: "title", verifiedOn: "2026-05-01" },
-    ],
+    verified: [],
     boostTier: "featured",
     description:
       "Detached 4-bed villas on their own quarter-acre freehold plots in a gated Karen-edge scheme. Double-height entrance, family kitchen and a DSQ, wrapped in a low-density estate with a clubhouse and pool. Reserve off-plan at the launch price with a staged plan.",
@@ -801,8 +729,6 @@ export const ALL_PROPERTIES: Property[] = [
     agent: AGENTS.developer,
     area_guide: AREA.karen,
     listedOn: "2026-06-21",
-    viewCount: 3410,
-    saveCount: 289,
     completionPercent: 30,
     handoverDate: "2027-12-15",
   },
@@ -839,11 +765,7 @@ export const ALL_PROPERTIES: Property[] = [
     ],
     hasVideo: true,
     has3dTour: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-07-02" },
-      { kind: "agent", verifiedOn: "2026-03-05" },
-      { kind: "agency", verifiedOn: "2026-03-05" },
-    ],
+    verified: [],
     boostTier: "featured",
     description:
       "A bright 3-bed on Kyadondo Road in Nakasero, minutes from Kampala's CBD. Open-plan living, a fitted kitchen and a private balcony, in a managed block with a lift, gym, generator and borehole. Walkable to embassies, schools and the golf course.",
@@ -851,8 +773,6 @@ export const ALL_PROPERTIES: Property[] = [
     agent: AGENTS.nakato,
     area_guide: AREA.nakasero,
     listedOn: "2026-06-30",
-    viewCount: 1440,
-    saveCount: 96,
   },
   {
     id: "p_014",
@@ -889,18 +809,12 @@ export const ALL_PROPERTIES: Property[] = [
     ],
     hasVideo: true,
     hasDrone: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-06-24" },
-      { kind: "title", verifiedOn: "2026-06-22" },
-      { kind: "agent", verifiedOn: "2026-03-05" },
-    ],
+    verified: [],
     description:
       "A serene four-bedroom family home near the shores of Lake Victoria at Munyonyo. Generous reception rooms open to a pool and garden, with a self-contained DSQ, borehole and full generator backup. Freehold title, verified end to end.",
     agent: AGENTS.nakato,
     area_guide: AREA.munyonyo,
     listedOn: "2026-06-23",
-    viewCount: 2010,
-    saveCount: 158,
   },
   {
     id: "p_015",
@@ -938,12 +852,7 @@ export const ALL_PROPERTIES: Property[] = [
     hasVideo: true,
     has3dTour: true,
     hasDrone: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-06-28" },
-      { kind: "title", verifiedOn: "2026-06-26" },
-      { kind: "agent", verifiedOn: "2026-02-18" },
-      { kind: "agency", verifiedOn: "2026-02-18" },
-    ],
+    verified: [],
     boostTier: "spotlight",
     description:
       "A crisp, modern villa in Nyarutarama, Kigali's most sought-after residential quarter, overlooking the lake and golf course. Four ensuite bedrooms, a double-height living space, pool and mature garden — on a clean freehold title in a secure, well-run neighbourhood.",
@@ -951,8 +860,6 @@ export const ALL_PROPERTIES: Property[] = [
     agent: AGENTS.mugisha,
     area_guide: AREA.nyarutarama,
     listedOn: "2026-06-27",
-    viewCount: 2380,
-    saveCount: 191,
   },
   {
     id: "p_016",
@@ -985,19 +892,13 @@ export const ALL_PROPERTIES: Property[] = [
       img("1560448204-e02f11c3d0e2"),
     ],
     hasVideo: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-07-04" },
-      { kind: "agent", verifiedOn: "2026-04-12" },
-      { kind: "agency", verifiedOn: "2026-04-12" },
-    ],
+    verified: [],
     boostTier: "featured",
     description:
       "A fully-furnished 2-bed on Toure Drive in Masaki, a short walk to the peninsula's cafés and the ocean. Sea-breeze balcony, air-conditioned bedrooms and access to a shared pool and gym; power and water backed up building-wide.",
     agent: AGENTS.salum,
     area_guide: AREA.masaki,
     listedOn: "2026-07-03",
-    viewCount: 1180,
-    saveCount: 74,
   },
   {
     id: "p_017",
@@ -1030,18 +931,12 @@ export const ALL_PROPERTIES: Property[] = [
       img("1560448204-e02f11c3d0e2"),
     ],
     has3dTour: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-07-05" },
-      { kind: "agent", verifiedOn: "2026-02-18" },
-      { kind: "agency", verifiedOn: "2026-02-18" },
-    ],
+    verified: [],
     description:
       "A smart, move-in-ready 2-bed in Kimihurura, central Kigali — walkable to restaurants and the business district. Neutral finishes, a fitted kitchen and a balcony, in a managed block with a lift, generator and borehole.",
     agent: AGENTS.mugisha,
     area_guide: AREA.kigali,
     listedOn: "2026-07-04",
-    viewCount: 820,
-    saveCount: 51,
   },
 
   // ---- Event venues (§ short-let): spaces owners lease by the day for weddings,
@@ -1089,11 +984,7 @@ export const ALL_PROPERTIES: Property[] = [
     ],
     hasVideo: true,
     hasDrone: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-07-08" },
-      { kind: "agent", verifiedOn: "2026-03-02" },
-      { kind: "agency", verifiedOn: "2026-03-02" },
-    ],
+    verified: [],
     boostTier: "spotlight",
     description:
       "A landscaped one-acre garden in Karen that owners hire out by the day for weddings, graduations and milestone celebrations. Level lawn for up to 500 guests, a bridal suite, marquee and staging, a prep kitchen for your caterer, generator and water backup, and gated parking for 120 cars. Reserve a date with a mobile-money deposit.",
@@ -1101,8 +992,6 @@ export const ALL_PROPERTIES: Property[] = [
     agent: AGENTS.wanjiru,
     area_guide: AREA.karen,
     listedOn: "2026-07-07",
-    viewCount: 2140,
-    saveCount: 176,
   },
   {
     id: "p_019",
@@ -1143,19 +1032,13 @@ export const ALL_PROPERTIES: Property[] = [
       img("1560185007-cde436f6a4d0"),
     ],
     hasVideo: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-07-09" },
-      { kind: "agent", verifiedOn: "2026-04-01" },
-      { kind: "agency", verifiedOn: "2026-04-01" },
-    ],
+    verified: [],
     boostTier: "featured",
     description:
       "A covered rooftop lounge over Westlands, hired by the day for birthdays, graduation parties, baby showers and after-work hangouts. Skyline views, a built-in bar, a DJ booth with sound and ambient lighting, comfortably holds 150 guests. Generator-backed with lift access straight to the deck.",
     agent: AGENTS.achieng,
     area_guide: AREA.westlands,
     listedOn: "2026-07-08",
-    viewCount: 1560,
-    saveCount: 121,
   },
   {
     id: "p_020",
@@ -1196,18 +1079,12 @@ export const ALL_PROPERTIES: Property[] = [
       img("1560448204-e02f11c3d0e2"),
     ],
     hasVideo: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-07-06" },
-      { kind: "agent", verifiedOn: "2026-03-05" },
-      { kind: "agency", verifiedOn: "2026-03-05" },
-    ],
+    verified: [],
     description:
       "An air-conditioned banquet hall on Acacia Avenue, Kololo, leased by the day for graduations, weddings, conferences and corporate galas. Seats 400 with a stage, podium, projector and full catering kitchen; tables and chairs included. Generator backup and secure parking for 80 cars.",
     agent: AGENTS.nakato,
     area_guide: AREA.kololo,
     listedOn: "2026-07-05",
-    viewCount: 980,
-    saveCount: 63,
   },
   {
     id: "p_021",
@@ -1249,19 +1126,13 @@ export const ALL_PROPERTIES: Property[] = [
     ],
     hasVideo: true,
     hasDrone: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-07-07" },
-      { kind: "agent", verifiedOn: "2026-03-05" },
-      { kind: "agency", verifiedOn: "2026-03-05" },
-    ],
+    verified: [],
     boostTier: "featured",
     description:
       "A sweeping lakefront lawn at Munyonyo on the shores of Lake Victoria, available by the day for large weddings, graduations, concerts and corporate festivals. Room for 700 guests, marquee and staging, generator power and standby water, boat access and parking for 200.",
     agent: AGENTS.nakato,
     area_guide: AREA.munyonyo,
     listedOn: "2026-07-06",
-    viewCount: 1720,
-    saveCount: 138,
   },
   {
     id: "p_022",
@@ -1303,19 +1174,13 @@ export const ALL_PROPERTIES: Property[] = [
     ],
     hasVideo: true,
     hasDrone: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-07-08" },
-      { kind: "agent", verifiedOn: "2026-04-10" },
-      { kind: "agency", verifiedOn: "2026-04-10" },
-    ],
+    verified: [],
     boostTier: "spotlight",
     description:
       "A private stretch of Nungwi beach on Zanzibar's north coast, hired by the day for beach weddings, sundowner parties, birthdays and corporate retreats. Beach bar, bonfire and lighting, sound system and changing rooms, for up to 250 guests. Generator-backed; secure your date with a mobile-money deposit.",
     agent: AGENTS.salum,
     area_guide: AREA.zanzibar,
     listedOn: "2026-07-07",
-    viewCount: 1310,
-    saveCount: 104,
   },
   {
     id: "p_023",
@@ -1357,19 +1222,13 @@ export const ALL_PROPERTIES: Property[] = [
     ],
     hasVideo: true,
     has3dTour: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-07-09" },
-      { kind: "agent", verifiedOn: "2026-02-18" },
-      { kind: "agency", verifiedOn: "2026-02-18" },
-    ],
+    verified: [],
     description:
       "A polished top-floor event space in Kimihurura, central Kigali, leased by the day for conferences, AGMs, product launches, graduations and corporate functions. Tiered seating for 200, stage and podium, projector, fast fibre and a breakout lounge. Generator-backed with parking for 60.",
     aiAssistedDescription: true,
     agent: AGENTS.mugisha,
     area_guide: AREA.kigali,
     listedOn: "2026-07-08",
-    viewCount: 760,
-    saveCount: 48,
   },
 
   // ---- Wedding & outdoor event venues, one pair per East African market ----
@@ -1415,11 +1274,7 @@ export const ALL_PROPERTIES: Property[] = [
     ],
     hasVideo: true,
     hasDrone: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-07-10" },
-      { kind: "agent", verifiedOn: "2026-03-02" },
-      { kind: "agency", verifiedOn: "2026-03-02" },
-    ],
+    verified: [],
     boostTier: "featured",
     description:
       "Rolling lakefront lawns on the shores of Lake Naivasha, a favourite Kenyan destination for outdoor weddings and garden receptions. Hired by the day for up to 600 guests, with a bridal suite, marquee and staging, a caterer's kitchen, generator and water backup, and parking for 150. Reserve a date with a mobile-money deposit.",
@@ -1427,8 +1282,6 @@ export const ALL_PROPERTIES: Property[] = [
     agent: AGENTS.wanjiru,
     area_guide: AREA.naivasha,
     listedOn: "2026-07-09",
-    viewCount: 1480,
-    saveCount: 129,
   },
   {
     id: "p_025",
@@ -1470,18 +1323,12 @@ export const ALL_PROPERTIES: Property[] = [
     ],
     hasVideo: true,
     hasDrone: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-07-10" },
-      { kind: "agent", verifiedOn: "2026-03-05" },
-      { kind: "agency", verifiedOn: "2026-03-05" },
-    ],
+    verified: [],
     description:
       "A lakeside lawn set among Entebbe's botanical gardens on the edge of Lake Victoria — one of Uganda's most-booked outdoor wedding settings. Room for 500 guests, a bridal suite, marquee and staging, a prep kitchen for your caterer, and generator and water backup, with parking for 120.",
     agent: AGENTS.nakato,
     area_guide: AREA.entebbe,
     listedOn: "2026-07-09",
-    viewCount: 1240,
-    saveCount: 101,
   },
   {
     id: "p_026",
@@ -1523,18 +1370,12 @@ export const ALL_PROPERTIES: Property[] = [
     ],
     hasVideo: true,
     hasDrone: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-07-10" },
-      { kind: "agent", verifiedOn: "2026-04-10" },
-      { kind: "agency", verifiedOn: "2026-04-10" },
-    ],
+    verified: [],
     description:
       "Terraced highland gardens in Arusha with a Mount Meru backdrop — a cool-climate favourite for outdoor weddings and garden receptions, and a natural base for safari-season celebrations. Seats 400 outdoors with a bridal suite, marquee and staging, caterer's kitchen, and generator and water backup; parking for 90.",
     agent: AGENTS.salum,
     area_guide: AREA.arusha,
     listedOn: "2026-07-09",
-    viewCount: 990,
-    saveCount: 72,
   },
   {
     id: "p_027",
@@ -1576,11 +1417,7 @@ export const ALL_PROPERTIES: Property[] = [
     ],
     hasVideo: true,
     has3dTour: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-07-10" },
-      { kind: "agent", verifiedOn: "2026-02-18" },
-      { kind: "agency", verifiedOn: "2026-02-18" },
-    ],
+    verified: [],
     boostTier: "featured",
     description:
       "A manicured hillside garden in Nyarutarama, Kigali's smartest quarter, overlooking the golf course and city — a serene outdoor setting for weddings and garden receptions. Holds 450 guests with a bridal suite, marquee and staging, caterer's kitchen and generator backup; parking for 80.",
@@ -1588,8 +1425,6 @@ export const ALL_PROPERTIES: Property[] = [
     agent: AGENTS.mugisha,
     area_guide: AREA.nyarutarama,
     listedOn: "2026-07-09",
-    viewCount: 1060,
-    saveCount: 84,
   },
   {
     id: "p_028",
@@ -1632,19 +1467,13 @@ export const ALL_PROPERTIES: Property[] = [
     ],
     hasVideo: true,
     hasDrone: true,
-    verified: [
-      { kind: "listing", verifiedOn: "2026-07-10" },
-      { kind: "agent", verifiedOn: "2026-02-18" },
-      { kind: "agency", verifiedOn: "2026-02-18" },
-    ],
+    verified: [],
     boostTier: "spotlight",
     description:
       "An open lakefront lawn with a private beach on Lake Kivu at Rubavu — Rwanda's premier outdoor setting for weddings, concerts, festivals and corporate retreats. Room for 600 guests, marquee and staging, jetty access, generator and water backup, and parking for 150.",
     agent: AGENTS.mugisha,
     area_guide: AREA.kivu,
     listedOn: "2026-07-09",
-    viewCount: 1390,
-    saveCount: 118,
   },
 ];
 
@@ -1682,7 +1511,7 @@ export function getTrending(limit = 6, excludeIds: string[] = []): Property[] {
   const exclude = new Set(excludeIds);
   return [...PROPERTIES]
     .filter((p) => p.status === "active" && !exclude.has(p.id))
-    .sort((a, b) => b.viewCount + b.saveCount * 4 - (a.viewCount + a.saveCount * 4))
+    .sort((a, b) => b.listedOn.localeCompare(a.listedOn))
     .slice(0, limit);
 }
 

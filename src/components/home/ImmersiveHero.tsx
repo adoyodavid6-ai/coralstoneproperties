@@ -36,11 +36,11 @@ export function ImmersiveHero({ properties }: { properties: Property[] }) {
               data-animate="fade"
             >
               <CheckShield className="h-3.5 w-3.5 text-verified" />
-              Every agent, listing &amp; title — checked
+              Every listing reviewed before it goes live
             </span>
 
             <SplitHeading as="h1" className="display-1 mt-4 text-primary">
-              Explore East Africa&apos;s verified homes in motion.
+              Explore East Africa&apos;s homes in motion.
             </SplitHeading>
 
             <p
@@ -48,7 +48,7 @@ export function ImmersiveHero({ properties }: { properties: Property[] }) {
               data-animate="fade"
               data-animate-delay="0.25"
             >
-              Drag through a living gallery of verified listings — houses, land,
+              Drag through a living gallery of listings — houses, land,
               off-plan and short-lets across Kenya.
               Then dive into the true cost, the neighbourhood truth and the title.
             </p>

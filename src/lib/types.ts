@@ -54,10 +54,8 @@ export interface Agent {
   name: string;
   agency: string;
   avatarUrl: string;
-  verified: VerificationKind[];
-  /** Median first-response time in minutes — an earned stat. */
-  responseMins: number;
-  completedDeals: number;
+  /** Derived from verification records, never set by hand. */
+  verified: VerifiedBadgeInfo[];
   phone: string;
   whatsapp: string;
 }
@@ -118,7 +116,10 @@ export interface Property {
   has3dTour?: boolean;
   hasDrone?: boolean;
 
+  /** Derived from verification records, never set by hand. */
   verified: VerifiedBadgeInfo[];
+  /** Date of the free basic review. Shown as "Reviewed", not as a badge. */
+  reviewedOn?: string;
   boostTier?: "featured" | "spotlight";
 
   description: string;
@@ -129,8 +130,6 @@ export interface Property {
   area_guide: AreaGuide;
 
   listedOn: string; // ISO date
-  viewCount: number;
-  saveCount: number;
 
   /** Off-plan only. */
   completionPercent?: number;

@@ -1,5 +1,6 @@
-import type { VerificationKind } from "@/lib/types";
-import { VERIFICATION_META } from "@/lib/labels";
+import type { VerificationKind, VerifiedBadgeInfo } from "@/lib/types";
+import { REVIEWED_META, VERIFICATION_META } from "@/lib/labels";
+import { formatDate } from "@/lib/format";
 import { CheckShield } from "./icons";
 import { cn } from "@/lib/cn";
 
@@ -9,24 +10,32 @@ import { cn } from "@/lib/cn";
  */
 export function VerifiedBadge({
   kind,
+  checkedOn,
   size = "md",
 }: {
-  kind: VerificationKind;
+  kind: VerificationKind | "reviewed";
+  /** ISO date of the check. Omit only where the badge is being explained, not awarded. */
+  checkedOn?: string;
   size?: "sm" | "md";
 }) {
-  const meta = VERIFICATION_META[kind];
+  const reviewed = kind === "reviewed";
+  const meta = reviewed ? REVIEWED_META : VERIFICATION_META[kind];
+  const checked = checkedOn ? `Checked on ${formatDate(checkedOn)}.` : "";
   return (
     <span className="group/badge relative inline-flex">
       <span
         tabIndex={0}
         role="img"
-        aria-label={`${meta.label}. ${meta.guarantee}`}
+        aria-label={`${meta.label}. ${meta.guarantee} ${checked}`.trim()}
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-full bg-verified-soft font-medium text-verified ring-1 ring-verified/20",
+          "inline-flex items-center gap-1.5 rounded-full font-medium ring-1",
+          reviewed
+            ? "bg-surface-muted text-ink-soft ring-line-strong"
+            : "bg-verified-soft text-verified ring-verified/20",
           size === "sm" ? "px-2 py-0.5 text-[11px]" : "px-2.5 py-1 text-xs",
         )}
       >
-        <CheckShield className={size === "sm" ? "h-3 w-3" : "h-3.5 w-3.5"} />
+        {!reviewed && <CheckShield className={size === "sm" ? "h-3 w-3" : "h-3.5 w-3.5"} />}
         {meta.label}
       </span>
       {/* Tooltip */}
@@ -36,6 +45,7 @@ export function VerifiedBadge({
       >
         <span className="mb-0.5 block font-semibold">{meta.label}</span>
         {meta.guarantee}
+        {checked && <span className="mt-1 block font-medium">{checked}</span>}
       </span>
     </span>
   );
@@ -43,19 +53,19 @@ export function VerifiedBadge({
 
 /** The verified strip shown on cards and PDPs. */
 export function VerifiedStrip({
-  kinds,
+  badges,
   size = "md",
   max,
   vertical = false,
 }: {
-  kinds: VerificationKind[];
+  badges: VerifiedBadgeInfo[];
   size?: "sm" | "md";
   max?: number;
   /** Stack badges one above the other instead of wrapping in a row. */
   vertical?: boolean;
 }) {
-  const shown = max ? kinds.slice(0, max) : kinds;
-  const rest = kinds.length - shown.length;
+  const shown = max ? badges.slice(0, max) : badges;
+  const rest = badges.length - shown.length;
   return (
     <div
       className={cn(
@@ -63,8 +73,8 @@ export function VerifiedStrip({
         vertical ? "flex-col items-start" : "flex-wrap items-center",
       )}
     >
-      {shown.map((k) => (
-        <VerifiedBadge key={k} kind={k} size={size} />
+      {shown.map((b) => (
+        <VerifiedBadge key={b.kind} kind={b.kind} checkedOn={b.verifiedOn} size={size} />
       ))}
       {rest > 0 && (
         <span className="text-xs font-medium text-ink-soft">+{rest} more</span>

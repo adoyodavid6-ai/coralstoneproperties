@@ -82,8 +82,8 @@ export async function Documentation({ property }: { property: Property }) {
           <h2 className="font-serif text-xl text-primary">Documentation</h2>
           <p className="mt-1 text-sm text-ink-soft">
             Everything needed to buy this {property.type === "land" ? "plot" : "property"} with
-            confidence. CoralStones verifies the ownership documents; you securely upload your own
-            paperwork and track its progress.
+            confidence. You can securely upload your own paperwork and track its
+            progress. Ownership documents are checked only where the listing shows a Title verified badge.
           </p>
         </div>
       </div>

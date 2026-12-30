@@ -339,7 +339,7 @@ export function docsForProperty(property: Property): RequiredDoc[] {
 export const PROVIDER_LABEL: Record<DocProvider, string> = {
   buyer: "You provide",
   seller: "Seller provides",
-  coralstones: "CoralStones verifies",
+  coralstones: "Handled during the sale",
 };
 
 function dedupe(docs: RequiredDoc[]): RequiredDoc[] {

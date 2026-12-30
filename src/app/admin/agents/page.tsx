@@ -1,16 +1,12 @@
 "use client";
 
 import { useAdmin } from "@/lib/admin/AdminStore";
-import type { VerificationKind } from "@/lib/types";
-import { VERIFICATION_META } from "@/lib/labels";
 import { Avatar } from "@/components/ui/Avatar";
-import { Panel, inputClass } from "@/components/admin/ui";
-import { cn } from "@/lib/cn";
-
-const AGENT_KINDS: VerificationKind[] = ["agent", "agency", "developer"];
+import { VerifiedStrip } from "@/components/ui/VerifiedBadge";
+import { Panel } from "@/components/admin/ui";
 
 export default function AdminAgents() {
-  const { agents, properties, updateAgent, toggleAgentVerification } = useAdmin();
+  const { agents, properties } = useAdmin();
 
   const listingCount = (agentId: string) => properties.filter((p) => p.agent.id === agentId).length;
 
@@ -19,7 +15,7 @@ export default function AdminAgents() {
       <div>
         <h1 className="font-serif text-2xl font-semibold text-primary">Agents &amp; agencies</h1>
         <p className="mt-1 text-sm text-ink-soft">
-          Grant or revoke verification and adjust the earned response/deal stats.
+          Badges come from completed verification records and can&apos;t be switched on here.
         </p>
       </div>
 
@@ -30,8 +26,6 @@ export default function AdminAgents() {
               <tr>
                 <th className="px-3 py-3 font-medium">Agent</th>
                 <th className="px-3 py-3 font-medium">Verification</th>
-                <th className="px-3 py-3 font-medium">Response (min)</th>
-                <th className="px-3 py-3 font-medium">Deals</th>
                 <th className="px-3 py-3 font-medium">Listings</th>
               </tr>
             </thead>
@@ -50,40 +44,7 @@ export default function AdminAgents() {
                     </div>
                   </td>
                   <td className="px-3 py-3">
-                    <div className="flex flex-wrap gap-1.5">
-                      {AGENT_KINDS.map((k) => {
-                        const on = a.verified.includes(k);
-                        return (
-                          <button
-                            key={k}
-                            onClick={() => toggleAgentVerification(a.id, k)}
-                            title={VERIFICATION_META[k].guarantee}
-                            className={cn(
-                              "rounded-full px-2.5 py-1 text-xs font-medium transition-colors",
-                              on ? "bg-verified text-white" : "border border-line-strong text-ink-soft hover:border-verified hover:text-verified",
-                            )}
-                          >
-                            {on ? "✓ " : ""}{k}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </td>
-                  <td className="px-3 py-3">
-                    <input
-                      className={cn(inputClass, "figure w-20")}
-                      inputMode="numeric"
-                      value={a.responseMins}
-                      onChange={(e) => updateAgent(a.id, { responseMins: Number(e.target.value) || 0 })}
-                    />
-                  </td>
-                  <td className="px-3 py-3">
-                    <input
-                      className={cn(inputClass, "figure w-20")}
-                      inputMode="numeric"
-                      value={a.completedDeals}
-                      onChange={(e) => updateAgent(a.id, { completedDeals: Number(e.target.value) || 0 })}
-                    />
+                    <VerifiedStrip badges={a.verified} size="sm" />
                   </td>
                   <td className="px-3 py-3">
                     <span className="figure text-primary">{listingCount(a.id)}</span>

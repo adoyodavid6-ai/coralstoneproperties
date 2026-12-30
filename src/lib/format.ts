@@ -68,14 +68,35 @@ export function formatNumber(n: number): string {
   return n.toLocaleString("en-KE");
 }
 
-/** "3 days ago" / "Today" — for days-on-market and listed dates. */
-export function daysOnMarket(isoDate: string, now = new Date("2026-07-09")): number {
-  const then = new Date(isoDate).getTime();
-  return Math.max(0, Math.round((now.getTime() - then) / 86_400_000));
+/** "1 December 2026" */
+export function formatDate(isoDate: string): string {
+  return new Date(isoDate).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Africa/Nairobi",
+  });
 }
 
-export function relativeDays(isoDate: string): string {
-  const d = daysOnMarket(isoDate);
+/** How many days a listing keeps its "New" label. */
+export const NEW_LISTING_DAYS = 14;
+
+/** Calendar day in Nairobi, as a day count, so ages change at local midnight. */
+function nairobiDay(date: Date): number {
+  return Math.floor((date.getTime() + 3 * 3_600_000) / 86_400_000);
+}
+
+/** Whole days since a listing's date, measured against the real clock. */
+export function daysOnMarket(isoDate: string, now = new Date()): number {
+  return Math.max(0, nairobiDay(now) - nairobiDay(new Date(isoDate)));
+}
+
+export function isNewListing(isoDate: string, now = new Date()): boolean {
+  return daysOnMarket(isoDate, now) < NEW_LISTING_DAYS;
+}
+
+export function relativeDays(isoDate: string, now = new Date()): string {
+  const d = daysOnMarket(isoDate, now);
   if (d === 0) return "Today";
   if (d === 1) return "Yesterday";
   if (d < 7) return `${d} days ago`;

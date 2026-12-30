@@ -25,10 +25,10 @@ export const metadata: Metadata = {
     template: "%s · CoralStones Properties Listings",
   },
   description:
-    "Buy, rent, and invest with confidence across East Africa. Every agent, agency, listing and title on CoralStones Properties Listings is checked — so you never chase a ghost listing again.",
+    "Buy, rent, and invest with confidence across East Africa. Our team reviews every listing on CoralStones Properties Listings before it goes live, and badges show which extra checks were done.",
   keywords: [
     "East Africa property",
-    "verified listings",
+    "reviewed listings",
     "houses for sale Nairobi",
     "apartments to rent Mombasa",
     "property for sale Kisumu",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "CoralStones Properties Listings",
     description:
-      "East Africa's trust-first property portal. Verified agents, listings and titles — launching in Kenya.",
+      "East Africa's trust-first property portal. Every listing is reviewed before it goes live — launching in Kenya.",
     type: "website",
     siteName: "CoralStones Properties Listings",
     locale: "en_KE",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "CoralStones Properties Listings",
     description:
-      "East Africa's trust-first property portal. Verified agents, listings and titles — launching in Kenya.",
+      "East Africa's trust-first property portal. Every listing is reviewed before it goes live — launching in Kenya.",
   },
 };
 

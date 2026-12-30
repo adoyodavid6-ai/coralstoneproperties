@@ -20,7 +20,7 @@ const BOOST_TIERS = [
     period: "forever",
     blurb: "Get your property in front of buyers — no card needed.",
     highlight: false,
-    features: ["1 active listing", "Appears in search", "Enquiry inbox", "Basic analytics"],
+    features: ["1 active listing", "Free review before it goes live", "Appears in search", "Enquiry inbox", "Basic analytics"],
     cta: "List for free",
     ctaVariant: "outline" as const,
   },
@@ -31,7 +31,7 @@ const BOOST_TIERS = [
     period: "per 7 days",
     blurb: "Move up the results and onto the homepage featured rail.",
     highlight: true,
-    features: ["Priority in search results", "Homepage featured rail", "Up to 20 photos", "Seen by verified buyers first"],
+    features: ["Priority in search results", "Homepage featured rail", "Up to 20 photos", "Shown ahead of standard listings"],
     cta: "Boost a listing",
     ctaVariant: "coral" as const,
   },
@@ -50,9 +50,9 @@ const BOOST_TIERS = [
 
 // ── Verification tiers ───────────────────────────────────────────────────────
 const VERIF_TIERS: { label: string; price: string; kind: VerificationKind; blurb: string }[] = [
-  { label: "Basic", price: "KSh 1,000", kind: "listing", blurb: "Photos, location and property details confirmed as real." },
+  { label: "Listing", price: "KSh 1,000", kind: "listing", blurb: "Photos, location and property details confirmed as real." },
   { label: "Standard", price: "KSh 2,500", kind: "agent", blurb: "Adds agent identity and licence credential checks." },
-  { label: "Full Title", price: "KSh 5,000", kind: "title", blurb: "Title-deed search and ownership confirmed. Required for land." },
+  { label: "Full Title", price: "KSh 5,000", kind: "title", blurb: "Title-deed search and ownership confirmed. Recommended for land." },
 ];
 
 // ── Agent & agency plans ─────────────────────────────────────────────────────
@@ -221,10 +221,14 @@ export default function PricingPage() {
           <div className="rounded-2xl border border-line bg-surface-raised p-6 shadow-card sm:p-8">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <p className="eyebrow">Optional · get verified</p>
+                <p className="eyebrow">Optional paid checks</p>
                 <h3 className="mt-2 font-serif text-xl font-semibold text-primary">
                   Earn the trust badges buyers look for
                 </h3>
+                <p className="mt-2 max-w-md text-sm text-ink-soft">
+                  Every listing gets a free review and is marked &ldquo;Reviewed&rdquo;. These paid
+                  checks add verified badges.
+                </p>
               </div>
               <a href="/verification" className="text-sm font-semibold text-accent hover:brightness-90">
                 How verification works →

@@ -5,19 +5,19 @@ import { CheckShield, Users, Globe, Trend, Sparkle } from "@/components/ui/icons
 
 export const metadata: Metadata = {
   title: "About CoralStones Properties Listings",
-  description: "We built CoralStones to end ghost listings and property fraud in East Africa — one verified listing at a time.",
+  description: "We built CoralStones to end ghost listings and property fraud in East Africa — one reviewed listing at a time.",
 };
 
 const VALUES = [
   {
     icon: <CheckShield className="h-6 w-6 text-accent" />,
-    title: "Verification is not optional",
-    body: "Every agent, agency, listing and title is checked before it reaches a buyer. Verification is the moat — not a footnote.",
+    title: "We check before you pay",
+    body: "Our team reviews every listing before it goes live, free of charge. Paid checks on the listing, the agent and the title add verified badges.",
   },
   {
     icon: <Users className="h-6 w-6 text-accent" />,
     title: "Buyers come first",
-    body: "We earn from agents and sellers — but our duty is to protect the buyer. If a listing fails our checks, it does not go live.",
+    body: "We earn from agents and sellers — but our duty is to protect the buyer. If a listing fails our review, it does not go live.",
   },
   {
     icon: <Globe className="h-6 w-6 text-accent" />,
@@ -42,7 +42,7 @@ export default function AboutPage() {
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/65">
           We built CoralStones after watching buyers lose savings to ghost listings, fake agents
-          and forged title deeds. Our answer: verify everything before a single buyer sees it.
+          and forged title deeds. Our answer: a person reviews every listing before a buyer sees it.
         </p>
       </section>
 
@@ -60,10 +60,9 @@ export default function AboutPage() {
               deposits and disappear. Forged title deeds transfer land that was never for sale.
             </p>
             <p>
-              CoralStones Properties Listings was created with one goal: make verified, trustworthy
-              property listings the norm — not the exception. We do this by checking the agent,
-              the agency, the listing, and for land, the title deed, before any property goes live
-              on our platform.
+              CoralStones Properties Listings was created with one goal: make trustworthy
+              property listings the norm — not the exception. Our team reviews every listing before it
+              goes live, and listers can order deeper checks on the listing, the agent and the title.
             </p>
             <p>
               We&apos;re starting in Kenya — working with legal partners and licensed conveyancers —
@@ -99,7 +98,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-3xl">
           <p className="eyebrow">How we verify</p>
           <h2 className="mt-3 font-serif text-3xl font-semibold text-primary">
-            Four layers of checks.
+            Four checks behind our badges.
           </h2>
           <div className="mt-8 space-y-5">
             {[
@@ -146,7 +145,7 @@ export default function AboutPage() {
           ))}
         </div>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <ButtonLink href="/search" variant="coral">Browse verified listings</ButtonLink>
+          <ButtonLink href="/search" variant="coral">Browse listings</ButtonLink>
           <ButtonLink href="/contact" variant="inverse">Get in touch</ButtonLink>
         </div>
       </section>

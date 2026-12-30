@@ -1,6 +1,6 @@
 import type { Agent } from "@/lib/types";
 
-// Vetted agents — response time and completed deals are *earned* stats (§9).
+// Fictional sample agents, for local development only. They carry no badges.
 export const AGENTS: Record<string, Agent> = {
   wanjiru: {
     id: "ag_wanjiru",
@@ -8,9 +8,7 @@ export const AGENTS: Record<string, Agent> = {
     agency: "Acacia Prime Realty",
     avatarUrl:
       "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=70",
-    verified: ["agent", "agency"],
-    responseMins: 14,
-    completedDeals: 63,
+    verified: [],
     phone: "+254700100200",
     whatsapp: "254700100200",
   },
@@ -20,9 +18,7 @@ export const AGENTS: Record<string, Agent> = {
     agency: "Lakebridge Properties",
     avatarUrl:
       "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=70",
-    verified: ["agent", "agency"],
-    responseMins: 22,
-    completedDeals: 41,
+    verified: [],
     phone: "+254711220330",
     whatsapp: "254711220330",
   },
@@ -32,9 +28,7 @@ export const AGENTS: Record<string, Agent> = {
     agency: "Coastline Homes",
     avatarUrl:
       "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=70",
-    verified: ["agent", "agency"],
-    responseMins: 9,
-    completedDeals: 88,
+    verified: [],
     phone: "+254722330440",
     whatsapp: "254722330440",
   },
@@ -44,9 +38,7 @@ export const AGENTS: Record<string, Agent> = {
     agency: "Highland Land & Survey",
     avatarUrl:
       "https://images.unsplash.com/photo-1566492031773-4f4e44671857?auto=format&fit=crop&w=200&q=70",
-    verified: ["agent"],
-    responseMins: 35,
-    completedDeals: 27,
+    verified: [],
     phone: "+254733440550",
     whatsapp: "254733440550",
   },
@@ -56,9 +48,7 @@ export const AGENTS: Record<string, Agent> = {
     agency: "Riverbourne Developments EA",
     avatarUrl:
       "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=200&q=70",
-    verified: ["developer", "agency"],
-    responseMins: 48,
-    completedDeals: 12,
+    verified: [],
     phone: "+255744550660",
     whatsapp: "255744550660",
   },
@@ -68,9 +58,7 @@ export const AGENTS: Record<string, Agent> = {
     agency: "Pearl Estates Kampala",
     avatarUrl:
       "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=200&q=70",
-    verified: ["agent", "agency"],
-    responseMins: 18,
-    completedDeals: 54,
+    verified: [],
     phone: "+256772100200",
     whatsapp: "256772100200",
   },
@@ -80,9 +68,7 @@ export const AGENTS: Record<string, Agent> = {
     agency: "Kigali Prime Realty",
     avatarUrl:
       "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=70",
-    verified: ["agent", "agency"],
-    responseMins: 12,
-    completedDeals: 47,
+    verified: [],
     phone: "+250788330440",
     whatsapp: "250788330440",
   },
@@ -92,9 +78,7 @@ export const AGENTS: Record<string, Agent> = {
     agency: "Zanzibar Coast Homes",
     avatarUrl:
       "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=200&q=70",
-    verified: ["agent", "agency"],
-    responseMins: 15,
-    completedDeals: 72,
+    verified: [],
     phone: "+255715330440",
     whatsapp: "255715330440",
   },

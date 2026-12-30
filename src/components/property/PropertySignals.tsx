@@ -2,22 +2,6 @@ import type { Property } from "@/lib/types";
 import { TITLE_LABEL } from "@/lib/labels";
 import { Pin, Check, CheckShield } from "@/components/ui/icons";
 
-function Bar({ label, value }: { label: string; value: number }) {
-  const tone =
-    value >= 80 ? "bg-verified" : value >= 65 ? "bg-accent" : "bg-warning";
-  return (
-    <div>
-      <div className="mb-1 flex items-center justify-between text-sm">
-        <span className="text-ink-soft">{label}</span>
-        <span className="figure font-semibold text-primary">{value}/100</span>
-      </div>
-      <div className="h-2 overflow-hidden rounded-full bg-line">
-        <div className={`h-full rounded-full ${tone}`} style={{ width: `${value}%` }} />
-      </div>
-    </div>
-  );
-}
-
 export function LocationIntelligence({ property }: { property: Property }) {
   const g = property.area_guide;
   // Approximate coords only (exact address is withheld until enquiry). A neighbourhood-zoom
@@ -32,20 +16,13 @@ export function LocationIntelligence({ property }: { property: Property }) {
   const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${property.lat},${property.lng}`;
   return (
     <section className="rounded-2xl border border-line bg-surface-raised p-6 shadow-card">
-      <h3 className="font-serif text-lg text-primary">Location intelligence</h3>
+      <h3 className="font-serif text-lg text-primary">Location</h3>
       <p className="mt-1 text-sm text-ink-soft">
-        Indicative neighbourhood signals for {g.area}, {g.county} — general estimates for
-        guidance only, not independently audited. Always do your own area research.
+        The approximate area of this property in {g.area}, {g.county}. Always visit and do your
+        own area research.
       </p>
 
-      <div className="mt-5 grid gap-5 sm:grid-cols-2">
-        <div className="space-y-4">
-          <Bar label="Security" value={g.security} />
-          <Bar label="Water reliability" value={g.waterReliability} />
-          <Bar label="Power reliability" value={g.powerReliability} />
-          <Bar label="Road access" value={g.roadAccess} />
-        </div>
-
+      <div className="mt-5">
         {/* Real neighbourhood map (OpenStreetMap, no API key). Approximate pin only.
             The light map is framed as a deliberate "paper" artifact on the dark site. */}
         <div className="relative min-h-44 overflow-hidden rounded-xl ring-1 ring-line">
@@ -84,8 +61,7 @@ export function OffPlanProgress({ property }: { property: Property }) {
         <h3 className="font-serif text-lg text-primary">Construction progress</h3>
       </div>
       <p className="mt-1 text-sm text-ink-soft">
-        Real, developer-verified milestones — not a marketing render. Instalments track
-        against build stage.
+        Progress as reported by the developer. Ask for a site visit before you pay an instalment.
       </p>
 
       <div className="mt-5 flex items-center justify-between">
@@ -128,7 +104,7 @@ export function LandToolkit({ property }: { property: Property }) {
     "Verify beacons on the ground with a licensed surveyor",
     "Check for caveats, charges or pending cases",
     "Confirm rates and land-rent clearance certificates",
-    "Get a sale agreement drawn by a verified conveyancer",
+    "Get a sale agreement drawn by a licensed conveyancer",
   ];
   return (
     <section className="rounded-2xl border border-line bg-surface-raised p-6 shadow-card">

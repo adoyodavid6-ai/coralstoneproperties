@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CookieSettingsButton } from "@/components/layout/CookieSettings";
-import { LEGAL, LEGAL_ADDRESS_ONELINE } from "@/lib/legal";
+import { LEGAL } from "@/lib/legal";
+import { LegalRow } from "@/components/ui/LegalRow";
 
 export const metadata: Metadata = {
   title: "Data protection & privacy — CoralStones",
@@ -58,12 +59,12 @@ export default function DataProtectionPage() {
           <Section title="Who we are">
             <p>
               {LEGAL.entity} is the data controller for all personal data collected through this platform.
-              We are registered in {LEGAL.address.country}.
+              We are registered in {LEGAL.country}.
             </p>
             <ul className="list-disc space-y-1.5 pl-4">
-              <li><strong className="text-primary">Company registration no.:</strong> {LEGAL.registrationNumber}</li>
-              <li><strong className="text-primary">ODPC data-controller registration no.:</strong> {LEGAL.odpcRegistrationNumber}</li>
-              <li><strong className="text-primary">Registered office:</strong> {LEGAL_ADDRESS_ONELINE}</li>
+              <LegalRow label="Company registration no." value={LEGAL.registrationNumber} />
+              <LegalRow label="ODPC data-controller registration no." value={LEGAL.odpcRegistrationNumber} />
+              <LegalRow label="Registered office" value={LEGAL.address} />
             </ul>
             <p>
               Our Data Protection Officer can be reached at{" "}

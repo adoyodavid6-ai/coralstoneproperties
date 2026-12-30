@@ -13,7 +13,7 @@ export default function NotFound() {
         </h1>
         <p className="mt-3 text-ink-soft">
           The listing may have been sold, let, or withdrawn. Let&apos;s get you back to
-          verified properties.
+          properties.
         </p>
         <div className="mt-7 flex justify-center gap-3">
           <ButtonLink href="/search">Browse properties</ButtonLink>

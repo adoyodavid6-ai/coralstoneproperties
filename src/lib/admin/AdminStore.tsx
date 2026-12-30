@@ -12,7 +12,6 @@ import type {
   Agent,
   Property,
   PropertyStatus,
-  VerificationKind,
 } from "@/lib/types";
 import { PROPERTIES } from "@/lib/data/properties";
 import { AGENTS } from "@/lib/data/agents";
@@ -57,14 +56,12 @@ export interface AdminApi extends AdminState {
   updateListing: (id: string, patch: Partial<Property>, detail?: string) => void;
   setStatus: (id: string, status: PropertyStatus) => void;
   setBoost: (id: string, tier: "featured" | "spotlight" | null) => void;
-  toggleVerification: (id: string, kind: VerificationKind) => void;
   addListing: (input: NewListingInput) => string;
   deleteListing: (id: string) => void;
   // reports / moderation
   resolveReport: (id: string, action: "dismiss" | "takedown") => void;
   // agents
   updateAgent: (id: string, patch: Partial<Agent>) => void;
-  toggleAgentVerification: (id: string, kind: VerificationKind) => void;
   // pricing
   updateBoostTier: (id: string, patch: Partial<BoostTier>) => void;
   updatePlan: (id: string, patch: Partial<SubscriptionPlan>) => void;
@@ -185,27 +182,6 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  const toggleVerification = useCallback<AdminApi["toggleVerification"]>((id, kind) => {
-    setState((prev) => {
-      const title = nameOf(prev, id);
-      let added = false;
-      const next = mapProp(prev, id, (p) => {
-        const has = p.verified.some((v) => v.kind === kind);
-        added = !has;
-        return {
-          ...p,
-          verified: has
-            ? p.verified.filter((v) => v.kind !== kind)
-            : [...p.verified, { kind, verifiedOn: today() }],
-        };
-      });
-      return {
-        ...next,
-        audit: [entry("listing.verify", title, `${added ? "Granted" : "Revoked"} ${kind} badge`), ...next.audit],
-      };
-    });
-  }, []);
-
   const addListing = useCallback<AdminApi["addListing"]>((input) => {
     const id = `p_${Date.now().toString(36)}`;
     setState((prev) => {
@@ -250,9 +226,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
           roadAccess: 70,
         },
         listedOn: today(),
-        viewCount: 0,
-        saveCount: 0,
-      };
+            };
       return {
         ...prev,
         properties: [p, ...prev.properties],
@@ -308,27 +282,6 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         ...prev,
         agents: prev.agents.map((a) => (a.id === id ? { ...a, ...patch } : a)),
         audit: [entry("agent.update", agent?.name ?? id, `Edited ${Object.keys(patch).join(", ")}`), ...prev.audit],
-      };
-    });
-  }, []);
-
-  const toggleAgentVerification = useCallback<AdminApi["toggleAgentVerification"]>((id, kind) => {
-    setState((prev) => {
-      const agent = prev.agents.find((a) => a.id === id);
-      let added = false;
-      const agents = prev.agents.map((a) => {
-        if (a.id !== id) return a;
-        const has = a.verified.includes(kind);
-        added = !has;
-        return {
-          ...a,
-          verified: has ? a.verified.filter((k) => k !== kind) : [...a.verified, kind],
-        };
-      });
-      return {
-        ...prev,
-        agents,
-        audit: [entry("agent.verify", agent?.name ?? id, `${added ? "Granted" : "Revoked"} ${kind}`), ...prev.audit],
       };
     });
   }, []);
@@ -453,12 +406,10 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     updateListing,
     setStatus,
     setBoost,
-    toggleVerification,
     addListing,
     deleteListing,
     resolveReport,
     updateAgent,
-    toggleAgentVerification,
     updateBoostTier,
     updatePlan,
     addPlan,

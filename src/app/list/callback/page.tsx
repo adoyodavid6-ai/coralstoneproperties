@@ -53,7 +53,7 @@ export default async function ListVerificationCallbackPage({
       </p>
       <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-soft">
         Thank you — your listing is now queued for verification. Our team will review the details
-        and, once the checks pass, publish it with a verified badge. We&apos;ll email you at each step.
+        and, once the checks pass, publish it with the badges those checks support. We&apos;ll email you at each step.
       </p>
       <div className="mt-8 flex gap-3">
         <Link

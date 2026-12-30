@@ -11,9 +11,9 @@ import { Pagination } from "@/components/search/Pagination";
 import { SearchViewToggle } from "@/components/search/SearchViewToggle";
 import { parseFilters, searchProperties, locationOptions } from "@/lib/search";
 import { getActiveListings } from "@/lib/data/listings";
-import { ButtonLink } from "@/components/ui/Button";
+import { LaunchState } from "@/components/ui/LaunchState";
 import type { ListingIntent } from "@/lib/types";
-import { Search as SearchIcon, CheckShield } from "@/components/ui/icons";
+import { Search as SearchIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 
 // Kenya is live; the rest are on the roadmap (see src/lib/countries.ts).
@@ -26,7 +26,7 @@ const SALE_COUNTRIES = [
 ];
 
 export const metadata: Metadata = {
-  title: "Search verified properties",
+  title: "Search properties",
 };
 
 export default async function SearchPage({
@@ -67,14 +67,14 @@ export default async function SearchPage({
     <div className="container-page py-8">
       {/* Editorial header */}
       <header className="mb-6">
-        <p className="eyebrow">Verified search</p>
+        <p className="eyebrow">Property search</p>
         <h1 className="mt-2 font-serif text-3xl font-semibold text-primary sm:text-4xl">
           {q ? (
             <>
               Results for <span className="italic text-accent">&ldquo;{q}&rdquo;</span>
             </>
           ) : (
-            "Every listing, checked."
+            "Every listing, reviewed."
           )}
         </h1>
       </header>
@@ -92,7 +92,7 @@ export default async function SearchPage({
           </div>
         </aside>
 
-        <section>
+        <section className="min-w-0">
           {/* Country tabs — only when browsing for sale */}
           {intent === "sale" && (
             <div className="mb-5 flex flex-wrap gap-2">
@@ -154,27 +154,7 @@ export default async function SearchPage({
 
           {results.length === 0 ? (
             all.length === 0 ? (
-              /* Launch state — there is no inventory yet at all */
-              <div className="rounded-2xl border border-dashed border-line-strong bg-surface-raised p-14 text-center">
-                <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-accent-soft text-accent">
-                  <CheckShield className="h-7 w-7" />
-                </span>
-                <h2 className="mt-5 font-serif text-xl text-primary">
-                  Verified listings are arriving soon
-                </h2>
-                <p className="mx-auto mt-2 max-w-sm text-sm text-ink-soft">
-                  Every listing is checked before it goes live. Selling or
-                  letting? Be among the first on the platform.
-                </p>
-                <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                  <ButtonLink href="/list" variant="coral" size="sm">
-                    List your property
-                  </ButtonLink>
-                  <ButtonLink href="/verification" variant="outline" size="sm">
-                    How verification works
-                  </ButtonLink>
-                </div>
-              </div>
+              <LaunchState />
             ) : (
               <div className="rounded-2xl border border-dashed border-line-strong bg-surface-raised p-14 text-center">
                 <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-accent-soft text-accent">

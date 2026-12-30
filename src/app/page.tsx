@@ -1,10 +1,11 @@
 import type { ComponentType } from "react";
 import Link from "next/link";
 import { PropertyCard } from "@/components/ui/PropertyCard";
+import { LaunchState } from "@/components/ui/LaunchState";
 import { ButtonLink } from "@/components/ui/Button";
 import { SplitHeading } from "@/lib/motion/SplitHeading";
 import { Magnetic } from "@/lib/motion/Magnetic";
-import { getFeatured, getTrending } from "@/lib/data/listings";
+import { getFeatured, getNewest } from "@/lib/data/listings";
 import { Chevron, Calendar, Users, Bed, Star, Area, Cube } from "@/components/ui/icons";
 import { HeroSlideshow } from "@/components/home/HeroSlideshow";
 
@@ -48,7 +49,7 @@ const CATEGORIES: {
   },
   {
     name: "Land & plots",
-    tagline: "Verified titles, ready to build",
+    tagline: "Residential and commercial plots",
     href: "/search?type=land",
     Icon: Area,
   },
@@ -62,11 +63,11 @@ const CATEGORIES: {
 
 export default async function HomePage() {
   // Fill a 4×4 showcase (16): boosted/featured listings first, then top up with
-  // other active verified listings so the block reads full.
+  // the newest listings so the block reads full.
   const boosted = await getFeatured(16);
   const topUp =
     boosted.length < 16
-      ? await getTrending(16 - boosted.length, boosted.map((p) => p.id))
+      ? await getNewest(16 - boosted.length, boosted.map((p) => p.id))
       : [];
   const featured = [...boosted, ...topUp].slice(0, 16);
 
@@ -91,7 +92,7 @@ export default async function HomePage() {
         {/* Content */}
         <div className="container-page relative w-full py-24 text-center [text-shadow:0_1px_14px_rgba(0,0,0,0.35)] sm:py-32">
           <p className="eyebrow text-accent" data-animate="fade">
-            East Africa&apos;s verified property platform
+            East Africa&apos;s trust-first property platform
           </p>
           <SplitHeading className="mt-5 font-serif text-4xl font-semibold text-white sm:text-5xl lg:text-[3.75rem]">
             Find. Verify. Own.
@@ -100,8 +101,8 @@ export default async function HomePage() {
             className="mx-auto mt-5 max-w-md text-[1.05rem] leading-relaxed text-white/80"
             data-animate="fade"
           >
-            Trusted agents, confirmed listings, clear titles — now live across
-            Kenya.
+            Property for sale and rent in Kenya. Our team reviews every listing
+            before it goes live.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Magnetic>
@@ -164,39 +165,19 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Featured — 3 verified picks, or the launch state while inventory is empty */}
+      {/* Featured picks, or the launch state while inventory is empty */}
       <section className="container-page py-14 sm:py-18">
         {featured.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-line-strong bg-surface-raised px-6 py-14 text-center">
-            <p className="eyebrow" data-animate="fade">
-              Verified &amp; featured
-            </p>
-            <SplitHeading className="mt-3 font-serif text-3xl font-semibold text-primary sm:text-4xl">
-              Verified listings are arriving soon
-            </SplitHeading>
-            <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-ink-soft">
-              Every property on CoralStones is checked — the agent, the listing
-              and the title — before it goes live. Selling or letting? Be among
-              the first on the platform.
-            </p>
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-              <ButtonLink href="/list" variant="coral">
-                List your property
-              </ButtonLink>
-              <ButtonLink href="/verification" variant="outline">
-                How verification works
-              </ButtonLink>
-            </div>
-          </div>
+          <LaunchState />
         ) : (
           <>
             <div className="mb-7 flex items-end justify-between gap-4">
               <div>
                 <p className="eyebrow" data-animate="fade">
-                  Verified &amp; featured
+                  Featured
                 </p>
                 <SplitHeading className="mt-2 font-serif text-3xl font-semibold text-primary sm:text-4xl">
-                  Handpicked homes you can trust
+                  Homes reviewed by our team
                 </SplitHeading>
               </div>
               <Link
@@ -229,10 +210,10 @@ export default async function HomePage() {
         <div className="container-page flex flex-col items-center gap-5 text-center sm:flex-row sm:justify-between sm:text-left">
           <div>
             <p className="font-semibold text-white">
-              Selling or letting? List where trust already lives.
+              Selling or letting? List with CoralStones.
             </p>
             <p className="mt-1 text-sm text-white/50">
-              Verified agents get more enquiries, faster.
+              Every listing gets a free review before it goes live.
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-3">

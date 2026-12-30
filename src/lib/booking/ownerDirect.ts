@@ -44,10 +44,13 @@ export async function requestBooking(input: RequestBookingInput): Promise<Reques
 
   const { data: prop } = await sb
     .from("properties")
-    .select("owner_id")
+    .select("owner_id, status")
     .eq("id", input.propertyId)
     .maybeSingle();
-  const ownerId = (prop?.owner_id as string | null) ?? null;
+  if (prop?.status !== "active") {
+    return { ok: false, error: "This listing isn't available to book." };
+  }
+  const ownerId = (prop.owner_id as string | null) ?? null;
 
   const { data, error } = await sb
     .from("bookings")
